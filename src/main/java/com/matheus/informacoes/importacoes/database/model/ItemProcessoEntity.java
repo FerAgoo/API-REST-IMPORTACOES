@@ -35,4 +35,7 @@ public class ItemProcessoEntity {
     @JoinColumn(name = "id_produto")
     private ProdutosEntity produtos;
 
+    @OneToMany(mappedBy = "itemProcesso")
+    private Set<EspecificacoesConfiguracaoEntity> especificacoesConfiguracao;
+
 }
