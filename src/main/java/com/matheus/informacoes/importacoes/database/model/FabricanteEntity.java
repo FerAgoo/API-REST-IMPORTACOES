@@ -24,8 +24,8 @@ public class FabricanteEntity {
     private String nome;
 
     @OneToMany(mappedBy = "fabricante")
-    private Set<ProcessoEntity> processo = new HashSet<>();
+    private Set<ProcessoEntity> idProcesso = new HashSet<>();
 
     @OneToMany(mappedBy = "fabricante")
-    private Set<ProdutosEntity> produtos = new HashSet<>();
+    private Set<ProdutosEntity> idProdutos = new HashSet<>();
 }
