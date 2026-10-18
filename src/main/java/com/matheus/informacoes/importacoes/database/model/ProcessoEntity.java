@@ -36,5 +36,9 @@ public class ProcessoEntity {
     @OneToMany(mappedBy = "processo")
     private Set<ProformaInvoiceEntity> invoice = new HashSet<>();
 
+    @OneToMany(mappedBy = "processo")
+    private Set<NotaFiscalEntity> NF = new HashSet<>();
+
+
 
 }

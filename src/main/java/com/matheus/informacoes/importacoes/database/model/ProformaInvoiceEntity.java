@@ -7,7 +7,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 @Entity
-@Table(name = "Proforma_invoice")
+@Table(name = "proforma_invoice")
 @NoArgsConstructor
 @AllArgsConstructor
 @Getter
