@@ -1,0 +1,17 @@
+package com.matheus.informacoes.importacoes.dto;
+
+import jakarta.validation.constraints.NotBlank;
+import lombok.*;
+
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@ToString
+@Builder
+
+public class FabricanteDto {
+
+    @NotBlank
+    private String nome;
+}
