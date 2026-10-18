@@ -4,6 +4,8 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.math.BigDecimal;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Table(name = "produtos")
@@ -42,6 +44,9 @@ public class ProdutosEntity {
     @ManyToOne
     @JoinColumn(name = "id_fabricante")
     private FabricanteEntity fabricante;
+
+    @OneToMany(mappedBy = "produtos")
+    private Set<ItemProcessoEntity> itemProcesso = new HashSet<>();
 
 
 

@@ -34,11 +34,13 @@ public class ProcessoEntity {
     private FabricanteEntity fabricante;
 
     @OneToMany(mappedBy = "processo")
-    private Set<ProformaInvoiceEntity> invoice = new HashSet<>();
+    private Set<ProformaInvoiceEntity> proformaInvoice = new HashSet<>();
 
     @OneToMany(mappedBy = "processo")
-    private Set<NotaFiscalEntity> NF = new HashSet<>();
+    private Set<NotaFiscalEntity> notaFiscal = new HashSet<>();
 
+    @OneToMany(mappedBy = "processo")
+    private Set<ItemProcessoEntity> itemProcesso = new HashSet<>();
 
 
 }
