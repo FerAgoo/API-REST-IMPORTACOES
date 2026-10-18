@@ -3,6 +3,9 @@ package com.matheus.informacoes.importacoes.database.model;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.HashSet;
+import java.util.Set;
+
 @Entity
 @Table(name = "processo")
 @NoArgsConstructor
@@ -29,6 +32,9 @@ public class ProcessoEntity {
     @ManyToOne
     @JoinColumn(name = "id_Fabricante")
     private FabricanteEntity fabricante;
+
+    @OneToMany(mappedBy = "processo")
+    private Set<ProformaInvoiceEntity> invoice = new HashSet<>();
 
 
 }
