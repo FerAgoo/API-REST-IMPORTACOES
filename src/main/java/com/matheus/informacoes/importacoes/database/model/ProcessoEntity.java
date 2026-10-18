@@ -18,7 +18,7 @@ public class ProcessoEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    private Integer idProcesso;
 
     @Column(nullable = false, unique = true)
     private String codigoProcesso;
