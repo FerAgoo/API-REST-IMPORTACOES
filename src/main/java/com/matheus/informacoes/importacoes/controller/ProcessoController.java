@@ -31,5 +31,11 @@ public class ProcessoController {
     public void criarProcesso(@Valid @RequestBody ProcessoDto processoDto) throws BadRequestException, NotFoundException {
         processoService.criarProcesso(processoDto);
     }
+
+    @GetMapping("/{codigoProcesso}")
+    @ResponseStatus(HttpStatus.OK)
+    public ProcessoEntity getProcessoByCodigo(@PathVariable String codigoProcesso) throws NotFoundException {
+        return processoService.getProcessoByCodigo(codigoProcesso);
+    }
 }
 
