@@ -34,8 +34,7 @@ public class ProcessoController {
 
     @GetMapping("/{codigoProcesso}")
     @ResponseStatus(HttpStatus.OK)
-    public ProcessoEntity getProcessoByCodigo(@PathVariable String codigoProcesso) throws NotFoundException {
+    public ProcessoDto getProcessoByCodigo(@PathVariable String codigoProcesso) throws NotFoundException {
         return processoService.getProcessoByCodigo(codigoProcesso);
     }
 }
-

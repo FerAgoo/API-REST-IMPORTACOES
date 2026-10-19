@@ -39,9 +39,16 @@ public class ProcessoService {
                         .fabricante(fabricante)
                         .build());
     }
-    public ProcessoEntity getProcessoByCodigo(String codigoProcesso) throws NotFoundException {
-        return processoRepository.findByCodigoProcesso(codigoProcesso)
+    public ProcessoDto getProcessoByCodigo(String codigoProcesso) throws NotFoundException {
+         ProcessoEntity processo = processoRepository.findByCodigoProcesso(codigoProcesso)
                 .orElseThrow(() -> new NotFoundException("Processo não encontrado"));
+
+         return ProcessoDto.builder()
+                 .codigoProcesso(processo.getCodigoProcesso())
+                 .modal(processo.getModal())
+                 .trade(processo.getTrade())
+                 .fabricante(processo.getFabricante().getIdFabricante())
+                 .build();
     }
 
 }
