@@ -26,10 +26,10 @@ public class EspecificacaoTecnicaEntity {
     private BigDecimal pixelGabinete;
 
     @Column
-    private BigDecimal tamanhoModulo;
+    private String tamanhoModulo;
 
     @Column
-    private BigDecimal tamanhoGabinete;
+    private String tamanhoGabinete;
 
     @Column
     private Integer nits;

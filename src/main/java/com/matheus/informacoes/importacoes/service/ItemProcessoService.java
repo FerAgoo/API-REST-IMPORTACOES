@@ -1,0 +1,37 @@
+package com.matheus.informacoes.importacoes.service;
+
+import com.matheus.informacoes.importacoes.database.model.ItemProcessoEntity;
+import com.matheus.informacoes.importacoes.database.model.ProcessoEntity;
+import com.matheus.informacoes.importacoes.database.model.ProdutosEntity;
+import com.matheus.informacoes.importacoes.database.repository.IItemProcessoRepository;
+import com.matheus.informacoes.importacoes.database.repository.IProcessoRepository;
+import com.matheus.informacoes.importacoes.database.repository.IProdutoRepository;
+import com.matheus.informacoes.importacoes.dto.ItemProcessoDto;
+import com.matheus.informacoes.importacoes.exception.NotFoundException;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+@Service
+@RequiredArgsConstructor
+public class ItemProcessoService {
+
+    private final IItemProcessoRepository itemProcessoRepository;
+    private final IProcessoRepository  processoRepository;
+    private final IProdutoRepository produtoRepository;
+
+    public void criarItemProcesso(ItemProcessoDto itemProcessoDto) throws NotFoundException {
+
+        ProcessoEntity processo = processoRepository.findById(itemProcessoDto.getIdProcesso())
+                .orElseThrow(() -> new NotFoundException("Id do processo não encontrado"));
+
+        ProdutosEntity produtos = produtoRepository.findById(itemProcessoDto.getIdProduto())
+                .orElseThrow(() -> new NotFoundException("O produto não existe"));
+
+        itemProcessoRepository.save(ItemProcessoEntity.builder()
+                        .quantidadeUnidades(itemProcessoDto.getQuantidadeUnidades())
+                        .quantidadeM2(itemProcessoDto.getQuantidadeM2())
+                        .processo(processo)
+                        .produtos(produtos)
+                        .build());
+    }
+}

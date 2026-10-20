@@ -22,10 +22,10 @@ public class ItemProcessoEntity {
     private Integer iditem;
 
     @Column(nullable = false)
-    private Integer quantidade_unidades;
+    private Integer quantidadeUnidades;
 
     @Column(nullable = false)
-    private BigDecimal quantidade_M2;
+    private BigDecimal quantidadeM2;
 
     @ManyToOne
     @JoinColumn(name = "id_processo")
