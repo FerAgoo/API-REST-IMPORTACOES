@@ -10,7 +10,7 @@
 </p>
 
 ## Sobre o Projeto
-Este projeto é uma API REST desenvolvida em **Java (Spring Boot)** para o gerenciamento completo de processos e informações relacionadas a importações. O sistema centraliza dados essenciais para o fluxo de importação, permitindo o controle de processos, fabricantes, produtos, itens de processo, proforma invoices, notas fiscais e especificações técnicas.
+Este projeto é uma API REST desenvolvida em **Java (Spring Boot)** para o gerenciamento completo de processos e informações relacionadas a importações. O sistema centraliza dados essenciais para o fluxo de importação, permitindo o controle de processos, fabricantes, produtos, itens de processo, proforma invoices, notas fiscais, especificações técnicas e datasheets.
 
 ## Tecnologias Utilizadas
 - **Java 17** [![Java](https://img.shields.io/badge/Java-17-%23ED8B00?style=flat&logo=openjdk&logoColor=white)](https://www.oracle.com/java/)
@@ -32,6 +32,7 @@ A aplicação expõe os seguintes recursos principais sob o prefixo `/v1`:
 - **Proforma Invoice (`/v1/proformainvoice`):** Gestão de faturas pró-forma.
 - **Nota Fiscal (`/v1/notafiscal`):** Controle de notas fiscais de importação.
 - **Especificação Técnica (`/v1/especificacaotecnica`):** Registro de especificações técnicas.
+- **Datasheet (`/v1/datasheet`):** Gerenciamento de fichas técnicas (datasheets).
 
 ---
 
