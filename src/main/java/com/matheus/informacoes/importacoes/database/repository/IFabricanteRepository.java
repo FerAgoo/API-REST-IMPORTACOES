@@ -14,9 +14,11 @@ public interface IFabricanteRepository extends JpaRepository<FabricanteEntity, I
 
     @NativeQuery(value = """
     Select id_fabricante,
-           nome as nomeFabricante
+           nome
     from qualidade.fabricante
 """)
-    List<FabricanteProjection> getAllFabricante();
+    List<FabricanteProjection> findAllFabricante();
+
+    Optional<FabricanteProjection> findProjectedByIdFabricante(Integer id);
 
 }

@@ -30,7 +30,7 @@ public class ProdutosEntity {
     private String tipo;
 
     @Column
-    private String tipo_forma;
+    private String tipoForma;
 
     @Column(nullable = false)
     private String serie;

@@ -2,8 +2,10 @@ package com.matheus.informacoes.importacoes.controller;
 
 
 import com.matheus.informacoes.importacoes.database.model.FabricanteEntity;
-import com.matheus.informacoes.importacoes.dto.request.FabricanteDto;
+import com.matheus.informacoes.importacoes.dto.projection.FabricanteProjection;
+import com.matheus.informacoes.importacoes.dto.request.FabricanteRequestDto;
 import com.matheus.informacoes.importacoes.exception.BadRequestException;
+import com.matheus.informacoes.importacoes.exception.NotFoundException;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -24,14 +26,22 @@ public class FabricanteController {
 
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
-    public List<FabricanteEntity> getAll(){
-        return fabricanteService.getAllFabricante();
+    public List<FabricanteProjection> getAll(){
+        return fabricanteService.findAllFabricante();
+    }
+
+    @GetMapping("/{id}")
+    @ResponseStatus(HttpStatus.OK)
+    public FabricanteProjection findById(@PathVariable Integer id) throws NotFoundException {
+        return fabricanteService.findByIdFabricante(id);
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public void criarFabricante(@Valid @RequestBody FabricanteDto fabricanteDto) throws BadRequestException{
-        fabricanteService.criarFabricante(fabricanteDto);
+    public void criarFabricante(@Valid @RequestBody FabricanteRequestDto fabricanteRequestDto) throws BadRequestException{
+        fabricanteService.criarFabricante(fabricanteRequestDto);
     }
+
+
 }
 

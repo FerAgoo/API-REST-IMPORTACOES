@@ -4,11 +4,14 @@ import com.matheus.informacoes.importacoes.database.model.FabricanteEntity;
 import com.matheus.informacoes.importacoes.database.model.ProdutosEntity;
 import com.matheus.informacoes.importacoes.database.repository.IFabricanteRepository;
 import com.matheus.informacoes.importacoes.database.repository.IProdutoRepository;
+import com.matheus.informacoes.importacoes.dto.projection.ProdutosProjection;
 import com.matheus.informacoes.importacoes.dto.request.ProdutosDto;
 import com.matheus.informacoes.importacoes.exception.BadRequestException;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 @AllArgsConstructor
@@ -32,11 +35,26 @@ public class ProdutosService {
                         .codigoAtual(produtosDto.getCodigoAtual())
                         .nome(produtosDto.getNome())
                         .tipo(produtosDto.getTipo())
-                        .tipo_forma(produtosDto.getTipo_forma())
+                        .tipoForma(produtosDto.getTipo_forma())
                         .serie(produtosDto.getSerie())
                         .largura(produtosDto.getLargura())
                         .altura(produtosDto.getAltura())
                         .fabricante(fabricante)
                 .build());
+    }
+
+    public List<ProdutosProjection> findAll(){
+        return produtoRepository.findAllProdutos();
+    }
+
+    public ProdutosProjection findById(Integer id) throws NotFoundException {
+       return produtoRepository.findByIdProduto(id)
+               .orElseThrow(() -> new NotFoundException("Id do produto não encontrado"));
+    }
+
+    public List<ProdutosProjection> findByFabricante(Integer id) throws NotFoundException {
+        return produtoRepository.findByIdFabricante(id);
+
+
     }
 }

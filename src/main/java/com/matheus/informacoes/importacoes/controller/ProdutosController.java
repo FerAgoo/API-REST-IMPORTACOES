@@ -1,6 +1,8 @@
 package com.matheus.informacoes.importacoes.controller;
 
 
+import com.matheus.informacoes.importacoes.database.model.ProdutosEntity;
+import com.matheus.informacoes.importacoes.dto.projection.ProdutosProjection;
 import com.matheus.informacoes.importacoes.dto.request.ProdutosDto;
 import com.matheus.informacoes.importacoes.exception.BadRequestException;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
@@ -10,6 +12,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/v1/produtos")
@@ -24,6 +28,24 @@ public class ProdutosController {
     @ResponseStatus(HttpStatus.CREATED)
     public void criarProduto(@Valid @RequestBody ProdutosDto produtosDto) throws BadRequestException, NotFoundException {
         produtosService.criarProduto(produtosDto);
+    }
+
+    @GetMapping
+    @ResponseStatus(HttpStatus.OK)
+    public List<ProdutosProjection> findAll() {
+        return produtosService.findAll();
+    }
+
+    @GetMapping("/{id}")
+    @ResponseStatus(HttpStatus.OK)
+    public ProdutosProjection findById(@PathVariable Integer id) throws NotFoundException {
+        return produtosService.findById(id);
+    }
+
+    @GetMapping(params = "id_fabricante")
+    @ResponseStatus(HttpStatus.OK)
+    public List<ProdutosProjection> findByFabricante(@RequestParam(value = "id_fabricante", required = true)Integer id) throws NotFoundException {
+       return produtosService.findByFabricante(id);
     }
 
 
