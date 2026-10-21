@@ -4,14 +4,11 @@ import com.matheus.informacoes.importacoes.database.model.FabricanteEntity;
 import com.matheus.informacoes.importacoes.database.model.ProcessoEntity;
 import com.matheus.informacoes.importacoes.database.repository.IFabricanteRepository;
 import com.matheus.informacoes.importacoes.database.repository.IProcessoRepository;
-import com.matheus.informacoes.importacoes.dto.FabricanteDto;
-import com.matheus.informacoes.importacoes.dto.ProcessoDto;
+import com.matheus.informacoes.importacoes.dto.request.ProcessoDto;
 import com.matheus.informacoes.importacoes.exception.BadRequestException;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor

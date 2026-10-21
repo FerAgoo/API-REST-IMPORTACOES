@@ -1,6 +1,5 @@
-package com.matheus.informacoes.importacoes.dto;
+package com.matheus.informacoes.importacoes.dto.request;
 
-import jakarta.persistence.Column;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
 
@@ -13,7 +12,7 @@ import lombok.*;
 public class EspecificacaoConfiguracaoDto {
 
     @NotNull
-    private String Lote;
+    private String lote;
 
     @NotNull
     private String modeloReceiver;

@@ -2,8 +2,7 @@ package com.matheus.informacoes.importacoes.controller;
 
 
 import com.matheus.informacoes.importacoes.database.model.FabricanteEntity;
-import com.matheus.informacoes.importacoes.dto.FabricanteDto;
-import com.matheus.informacoes.importacoes.dto.FabricanteProjection;
+import com.matheus.informacoes.importacoes.dto.request.FabricanteDto;
 import com.matheus.informacoes.importacoes.exception.BadRequestException;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -25,7 +24,7 @@ public class FabricanteController {
 
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
-    public List<FabricanteProjection> getAll(){
+    public List<FabricanteEntity> getAll(){
         return fabricanteService.getAllFabricante();
     }
 

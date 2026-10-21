@@ -1,6 +1,5 @@
-package com.matheus.informacoes.importacoes.dto;
+package com.matheus.informacoes.importacoes.dto.request;
 
-import jakarta.persistence.Column;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
 

@@ -6,7 +6,7 @@ import com.matheus.informacoes.importacoes.database.model.ProdutosEntity;
 import com.matheus.informacoes.importacoes.database.repository.IItemProcessoRepository;
 import com.matheus.informacoes.importacoes.database.repository.IProcessoRepository;
 import com.matheus.informacoes.importacoes.database.repository.IProdutoRepository;
-import com.matheus.informacoes.importacoes.dto.ItemProcessoDto;
+import com.matheus.informacoes.importacoes.dto.request.ItemProcessoDto;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

@@ -1,7 +1,6 @@
 package com.matheus.informacoes.importacoes.controller;
 
-import com.matheus.informacoes.importacoes.database.model.ItemProcessoEntity;
-import com.matheus.informacoes.importacoes.dto.ItemProcessoDto;
+import com.matheus.informacoes.importacoes.dto.request.ItemProcessoDto;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
 import com.matheus.informacoes.importacoes.service.ItemProcessoService;
 import lombok.RequiredArgsConstructor;

@@ -1,6 +1,6 @@
 package com.matheus.informacoes.importacoes.controller;
 
-import com.matheus.informacoes.importacoes.dto.DatasheetDto;
+import com.matheus.informacoes.importacoes.dto.request.DatasheetDto;
 import com.matheus.informacoes.importacoes.exception.BadRequestException;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
 import com.matheus.informacoes.importacoes.service.DatasheetService;

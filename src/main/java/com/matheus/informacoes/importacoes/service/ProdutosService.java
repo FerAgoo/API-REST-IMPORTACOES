@@ -4,7 +4,7 @@ import com.matheus.informacoes.importacoes.database.model.FabricanteEntity;
 import com.matheus.informacoes.importacoes.database.model.ProdutosEntity;
 import com.matheus.informacoes.importacoes.database.repository.IFabricanteRepository;
 import com.matheus.informacoes.importacoes.database.repository.IProdutoRepository;
-import com.matheus.informacoes.importacoes.dto.ProdutosDto;
+import com.matheus.informacoes.importacoes.dto.request.ProdutosDto;
 import com.matheus.informacoes.importacoes.exception.BadRequestException;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
 import lombok.AllArgsConstructor;

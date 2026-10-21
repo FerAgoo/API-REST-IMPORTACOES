@@ -1,11 +1,9 @@
 package com.matheus.informacoes.importacoes.controller;
 
 
-import com.matheus.informacoes.importacoes.dto.ProcessoDto;
-import com.matheus.informacoes.importacoes.dto.ProdutosDto;
+import com.matheus.informacoes.importacoes.dto.request.ProdutosDto;
 import com.matheus.informacoes.importacoes.exception.BadRequestException;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
-import com.matheus.informacoes.importacoes.service.ProcessoService;
 import com.matheus.informacoes.importacoes.service.ProdutosService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

@@ -1,15 +1,10 @@
 package com.matheus.informacoes.importacoes.service;
 
-import com.matheus.informacoes.importacoes.database.model.FabricanteEntity;
 import com.matheus.informacoes.importacoes.database.model.NotaFiscalEntity;
 import com.matheus.informacoes.importacoes.database.model.ProcessoEntity;
-import com.matheus.informacoes.importacoes.database.model.ProdutosEntity;
-import com.matheus.informacoes.importacoes.database.repository.IFabricanteRepository;
 import com.matheus.informacoes.importacoes.database.repository.INotaFiscalRepository;
 import com.matheus.informacoes.importacoes.database.repository.IProcessoRepository;
-import com.matheus.informacoes.importacoes.database.repository.IProdutoRepository;
-import com.matheus.informacoes.importacoes.dto.NotaFiscalDto;
-import com.matheus.informacoes.importacoes.dto.ProdutosDto;
+import com.matheus.informacoes.importacoes.dto.request.NotaFiscalDto;
 import com.matheus.informacoes.importacoes.exception.BadRequestException;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
 import lombok.AllArgsConstructor;

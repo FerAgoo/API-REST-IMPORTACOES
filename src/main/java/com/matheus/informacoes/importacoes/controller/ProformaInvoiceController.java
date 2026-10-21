@@ -1,9 +1,8 @@
 package com.matheus.informacoes.importacoes.controller;
 
-import com.matheus.informacoes.importacoes.dto.ProformaInvoiceDto;
+import com.matheus.informacoes.importacoes.dto.request.ProformaInvoiceDto;
 import com.matheus.informacoes.importacoes.exception.BadRequestException;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
-import com.matheus.informacoes.importacoes.service.ProcessoService;
 import com.matheus.informacoes.importacoes.service.ProformaInvoiceService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

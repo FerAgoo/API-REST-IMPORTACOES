@@ -4,7 +4,7 @@ import com.matheus.informacoes.importacoes.database.model.ProcessoEntity;
 import com.matheus.informacoes.importacoes.database.model.ProformaInvoiceEntity;
 import com.matheus.informacoes.importacoes.database.repository.IProcessoRepository;
 import com.matheus.informacoes.importacoes.database.repository.IProformaInvoiceRepository;
-import com.matheus.informacoes.importacoes.dto.ProformaInvoiceDto;
+import com.matheus.informacoes.importacoes.dto.request.ProformaInvoiceDto;
 import com.matheus.informacoes.importacoes.exception.BadRequestException;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
 import lombok.AllArgsConstructor;

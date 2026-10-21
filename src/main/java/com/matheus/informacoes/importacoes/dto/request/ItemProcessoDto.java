@@ -1,4 +1,4 @@
-package com.matheus.informacoes.importacoes.dto;
+package com.matheus.informacoes.importacoes.dto.request;
 
 import jakarta.validation.constraints.NotNull;
 import lombok.*;

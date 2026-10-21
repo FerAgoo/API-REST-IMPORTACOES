@@ -1,7 +1,7 @@
 package com.matheus.informacoes.importacoes.database.repository;
 
 import com.matheus.informacoes.importacoes.database.model.FabricanteEntity;
-import com.matheus.informacoes.importacoes.dto.FabricanteProjection;
+import com.matheus.informacoes.importacoes.dto.projection.FabricanteProjection;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.NativeQuery;
 
