@@ -1,9 +1,12 @@
 package com.matheus.informacoes.importacoes.service;
 
+import com.matheus.informacoes.importacoes.database.model.EspecificacaoTecnicaEntity;
 import com.matheus.informacoes.importacoes.database.model.FabricanteEntity;
 import com.matheus.informacoes.importacoes.database.model.ProdutosEntity;
+import com.matheus.informacoes.importacoes.database.repository.IEspecificacaoTecnicaRepository;
 import com.matheus.informacoes.importacoes.database.repository.IFabricanteRepository;
 import com.matheus.informacoes.importacoes.database.repository.IProdutoRepository;
+import com.matheus.informacoes.importacoes.dto.projection.EspecificacaoTecnicaProjection;
 import com.matheus.informacoes.importacoes.dto.projection.ProdutosProjection;
 import com.matheus.informacoes.importacoes.dto.request.ProdutosDto;
 import com.matheus.informacoes.importacoes.exception.BadRequestException;
@@ -19,6 +22,7 @@ public class ProdutosService {
 
     private final IProdutoRepository produtoRepository;
     private final IFabricanteRepository fabricanteRepository;
+    private final IEspecificacaoTecnicaRepository especificacaoTecnicaRepository;
 
     public void criarProduto(ProdutosDto produtosDto) throws BadRequestException, NotFoundException {
         FabricanteEntity fabricante = fabricanteRepository.findById(produtosDto.getId_fabricante())
@@ -54,7 +58,15 @@ public class ProdutosService {
 
     public List<ProdutosProjection> findByFabricante(Integer id) throws NotFoundException {
         return produtoRepository.findByIdFabricante(id);
+    }
 
+    public EspecificacaoTecnicaProjection getEspecificacaoTecnica(Integer id) throws NotFoundException {
+        ProdutosEntity produto = produtoRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Produto não existente"));
 
+        EspecificacaoTecnicaProjection especificacaoTecnica = especificacaoTecnicaRepository.findProjectedByProdutos(produto.getIdProduto())
+                .orElseThrow(() -> new NotFoundException("O produto não tem especificação técinica cadastrada"));
+
+        return especificacaoTecnica;
     }
 }

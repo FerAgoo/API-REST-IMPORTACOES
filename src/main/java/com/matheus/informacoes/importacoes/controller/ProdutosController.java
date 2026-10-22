@@ -1,7 +1,9 @@
 package com.matheus.informacoes.importacoes.controller;
 
 
+import com.matheus.informacoes.importacoes.database.model.EspecificacaoTecnicaEntity;
 import com.matheus.informacoes.importacoes.database.model.ProdutosEntity;
+import com.matheus.informacoes.importacoes.dto.projection.EspecificacaoTecnicaProjection;
 import com.matheus.informacoes.importacoes.dto.projection.ProdutosProjection;
 import com.matheus.informacoes.importacoes.dto.request.ProdutosDto;
 import com.matheus.informacoes.importacoes.exception.BadRequestException;
@@ -46,6 +48,12 @@ public class ProdutosController {
     @ResponseStatus(HttpStatus.OK)
     public List<ProdutosProjection> findByFabricante(@RequestParam(value = "id_fabricante", required = true)Integer id) throws NotFoundException {
        return produtosService.findByFabricante(id);
+    }
+
+    @GetMapping("/{id}/especificacao")
+    @ResponseStatus(HttpStatus.OK)
+    public EspecificacaoTecnicaProjection getEspecificacao(@PathVariable Integer id) throws NotFoundException {
+        return produtosService.getEspecificacaoTecnica(id);
     }
 
 
