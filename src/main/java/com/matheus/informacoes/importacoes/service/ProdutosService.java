@@ -3,9 +3,11 @@ package com.matheus.informacoes.importacoes.service;
 import com.matheus.informacoes.importacoes.database.model.EspecificacaoTecnicaEntity;
 import com.matheus.informacoes.importacoes.database.model.FabricanteEntity;
 import com.matheus.informacoes.importacoes.database.model.ProdutosEntity;
+import com.matheus.informacoes.importacoes.database.repository.IDatasheetRepository;
 import com.matheus.informacoes.importacoes.database.repository.IEspecificacaoTecnicaRepository;
 import com.matheus.informacoes.importacoes.database.repository.IFabricanteRepository;
 import com.matheus.informacoes.importacoes.database.repository.IProdutoRepository;
+import com.matheus.informacoes.importacoes.dto.projection.DatasheetProjection;
 import com.matheus.informacoes.importacoes.dto.projection.EspecificacaoTecnicaProjection;
 import com.matheus.informacoes.importacoes.dto.projection.ProdutosProjection;
 import com.matheus.informacoes.importacoes.dto.request.ProdutosDto;
@@ -23,6 +25,7 @@ public class ProdutosService {
     private final IProdutoRepository produtoRepository;
     private final IFabricanteRepository fabricanteRepository;
     private final IEspecificacaoTecnicaRepository especificacaoTecnicaRepository;
+    private final IDatasheetRepository datasheetRepository;
 
     public void criarProduto(ProdutosDto produtosDto) throws BadRequestException, NotFoundException {
         FabricanteEntity fabricante = fabricanteRepository.findById(produtosDto.getId_fabricante())
@@ -68,5 +71,15 @@ public class ProdutosService {
                 .orElseThrow(() -> new NotFoundException("O produto não tem especificação técinica cadastrada"));
 
         return especificacaoTecnica;
+    }
+
+    public DatasheetProjection getDatasheet(Integer id) throws NotFoundException {
+        ProdutosEntity produto = produtoRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Produto não existente"));
+
+        DatasheetProjection datasheet = datasheetRepository.findProjectedByProdutos(produto.getIdProduto())
+                .orElseThrow(() -> new NotFoundException("O produto não possui Datasheet cadastrado"));
+
+        return datasheet;
     }
 }

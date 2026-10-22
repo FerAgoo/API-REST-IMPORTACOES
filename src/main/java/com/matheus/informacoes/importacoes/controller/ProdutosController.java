@@ -3,6 +3,7 @@ package com.matheus.informacoes.importacoes.controller;
 
 import com.matheus.informacoes.importacoes.database.model.EspecificacaoTecnicaEntity;
 import com.matheus.informacoes.importacoes.database.model.ProdutosEntity;
+import com.matheus.informacoes.importacoes.dto.projection.DatasheetProjection;
 import com.matheus.informacoes.importacoes.dto.projection.EspecificacaoTecnicaProjection;
 import com.matheus.informacoes.importacoes.dto.projection.ProdutosProjection;
 import com.matheus.informacoes.importacoes.dto.request.ProdutosDto;
@@ -54,6 +55,12 @@ public class ProdutosController {
     @ResponseStatus(HttpStatus.OK)
     public EspecificacaoTecnicaProjection getEspecificacao(@PathVariable Integer id) throws NotFoundException {
         return produtosService.getEspecificacaoTecnica(id);
+    }
+
+    @GetMapping("/{id}/datasheet")
+    @ResponseStatus(HttpStatus.OK)
+    public DatasheetProjection getDatasheet(@PathVariable Integer id) throws NotFoundException {
+        return produtosService.getDatasheet(id);
     }
 
 
