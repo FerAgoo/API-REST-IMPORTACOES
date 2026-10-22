@@ -2,9 +2,12 @@ package com.matheus.informacoes.importacoes.controller;
 
 
 import com.matheus.informacoes.importacoes.dto.projection.FabricanteProjection;
+import com.matheus.informacoes.importacoes.dto.projection.ProcessoProjection;
+import com.matheus.informacoes.importacoes.dto.projection.ProdutosProjection;
 import com.matheus.informacoes.importacoes.dto.request.FabricanteRequestDto;
 import com.matheus.informacoes.importacoes.exception.BadRequestException;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
+import com.matheus.informacoes.importacoes.service.ProdutosService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -22,6 +25,7 @@ import java.util.List;
 public class FabricanteController {
 
     private final FabricanteService fabricanteService;
+    private final ProdutosService  produtoService;
 
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
@@ -33,6 +37,18 @@ public class FabricanteController {
     @ResponseStatus(HttpStatus.OK)
     public FabricanteProjection findById(@PathVariable Integer id) throws NotFoundException {
         return fabricanteService.findByIdFabricante(id);
+    }
+
+    @GetMapping("/{id}/produtos")
+    @ResponseStatus(HttpStatus.OK)
+    public List<ProdutosProjection> getProdutosByFabricante(@PathVariable Integer id) throws NotFoundException {
+        return fabricanteService.getProdutosByFabricante(id);
+    }
+
+    @GetMapping("/{id}/processos")
+    @ResponseStatus(HttpStatus.OK)
+    public List<ProcessoProjection> getProcessosByFabricante(@PathVariable Integer id) throws NotFoundException {
+        return fabricanteService.getProcessosByFabricante(id);
     }
 
     @PostMapping

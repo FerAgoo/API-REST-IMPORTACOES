@@ -11,4 +11,6 @@ public interface ProcessoProjection {
     String getCodigoProcesso();
     String getModal();
     String getTrade();
+    String getNome();
+
 }

@@ -2,7 +2,11 @@ package com.matheus.informacoes.importacoes.service;
 
 import com.matheus.informacoes.importacoes.database.model.FabricanteEntity;
 import com.matheus.informacoes.importacoes.database.repository.IFabricanteRepository;
+import com.matheus.informacoes.importacoes.database.repository.IProcessoRepository;
+import com.matheus.informacoes.importacoes.database.repository.IProdutoRepository;
 import com.matheus.informacoes.importacoes.dto.projection.FabricanteProjection;
+import com.matheus.informacoes.importacoes.dto.projection.ProcessoProjection;
+import com.matheus.informacoes.importacoes.dto.projection.ProdutosProjection;
 import com.matheus.informacoes.importacoes.dto.request.FabricanteRequestDto;
 import com.matheus.informacoes.importacoes.exception.BadRequestException;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
@@ -16,6 +20,8 @@ import java.util.List;
 public class FabricanteService {
 
     private final IFabricanteRepository fabricanteRepository;
+    private final IProdutoRepository produtoRepository;
+    private final IProcessoRepository processoRepository;
 
     public void criarFabricante(FabricanteRequestDto fabricanteRequestDto)throws BadRequestException{
         FabricanteEntity fabricante = fabricanteRepository.findByNome(fabricanteRequestDto.getNome())
@@ -59,6 +65,13 @@ public class FabricanteService {
             throw new BadRequestException("Não é possível excluir um fabricante com produtos ou processos vinculados");
         }
         fabricanteRepository.delete(fabricante);
+    }
+    public List<ProdutosProjection> getProdutosByFabricante(Integer idFabricante) throws NotFoundException {
+        return produtoRepository.findByIdFabricante(idFabricante);
+    }
+
+    public List<ProcessoProjection> getProcessosByFabricante(Integer idFabricante) throws NotFoundException {
+        return processoRepository.findByIdFabricante(idFabricante);
     }
 
 }
