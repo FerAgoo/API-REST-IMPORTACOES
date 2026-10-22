@@ -2,7 +2,9 @@ package com.matheus.informacoes.importacoes.controller;
 
 
 import com.matheus.informacoes.importacoes.dto.projection.ItemProcessoProjection;
+import com.matheus.informacoes.importacoes.dto.projection.NotaFiscalProjection;
 import com.matheus.informacoes.importacoes.dto.projection.ProcessoProjection;
+import com.matheus.informacoes.importacoes.dto.projection.ProformaInvoiceProjection;
 import com.matheus.informacoes.importacoes.dto.request.ProcessoDto;
 import com.matheus.informacoes.importacoes.exception.BadRequestException;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
@@ -46,5 +48,17 @@ public class ProcessoController {
     @ResponseStatus(HttpStatus.OK)
     public List<ItemProcessoProjection> getItemProcessos(@PathVariable Integer id) throws NotFoundException {
         return processoService.getItensProcesso(id);
+    }
+
+    @GetMapping("/{id}/invoice")
+    @ResponseStatus(HttpStatus.OK)
+    public List<ProformaInvoiceProjection> getProformaInvoice(@PathVariable Integer id) throws NotFoundException {
+        return processoService.getProformas(id);
+    }
+
+    @GetMapping("/{id}/notafiscal")
+    @ResponseStatus(HttpStatus.OK)
+    public List<NotaFiscalProjection> getNotafiscal(@PathVariable Integer id) throws NotFoundException {
+        return processoService.getNotas(id);
     }
 }
