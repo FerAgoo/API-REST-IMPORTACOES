@@ -39,4 +39,26 @@ public class FabricanteService {
                 .orElseThrow(() -> new NotFoundException("O Id do frabricante informado não existe"));
     }
 
+    public FabricanteProjection atualizar(Integer id, FabricanteRequestDto fabricanteRequestDto) throws NotFoundException {
+        FabricanteEntity fabricante = fabricanteRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Fabricante não encontrado"));
+
+        fabricante.setNome(fabricanteRequestDto.getNome());
+
+        FabricanteEntity fabricanteAtualizado = fabricanteRepository.save(fabricante);
+
+        return fabricanteRepository.findProjectedByIdFabricante(fabricanteAtualizado.getIdFabricante())
+                .orElseThrow(() -> new NotFoundException("Fabricante não encontrado"));
+    }
+
+    public void deletar(Integer id) throws NotFoundException, BadRequestException {
+        FabricanteEntity fabricante = fabricanteRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Fabricante não encontrado"));
+
+        if (!fabricante.getProdutos().isEmpty() || !fabricante.getProcesso().isEmpty()) {
+            throw new BadRequestException("Não é possível excluir um fabricante com produtos ou processos vinculados");
+        }
+        fabricanteRepository.delete(fabricante);
+    }
+
 }

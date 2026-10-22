@@ -1,7 +1,6 @@
 package com.matheus.informacoes.importacoes.controller;
 
 
-import com.matheus.informacoes.importacoes.database.model.FabricanteEntity;
 import com.matheus.informacoes.importacoes.dto.projection.FabricanteProjection;
 import com.matheus.informacoes.importacoes.dto.request.FabricanteRequestDto;
 import com.matheus.informacoes.importacoes.exception.BadRequestException;
@@ -40,6 +39,18 @@ public class FabricanteController {
     @ResponseStatus(HttpStatus.CREATED)
     public void criarFabricante(@Valid @RequestBody FabricanteRequestDto fabricanteRequestDto) throws BadRequestException{
         fabricanteService.criarFabricante(fabricanteRequestDto);
+    }
+
+    @PutMapping("/{id}")
+    @ResponseStatus(HttpStatus.OK)
+    public FabricanteProjection atualizar(@PathVariable Integer id, @Valid @RequestBody FabricanteRequestDto fabricanteRequestDto) throws NotFoundException {
+        return fabricanteService.atualizar(id,fabricanteRequestDto);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deletarFabricante(@PathVariable Integer id) throws NotFoundException, BadRequestException {
+        fabricanteService.deletar(id);
     }
 
 

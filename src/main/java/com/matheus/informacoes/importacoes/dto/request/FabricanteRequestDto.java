@@ -12,6 +12,6 @@ import lombok.*;
 
 public class FabricanteRequestDto {
 
-    @NotBlank
+    @NotBlank(message = "O nome do fabricante é obrigatorio")
     private String nome;
 }
