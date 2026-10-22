@@ -7,13 +7,16 @@ import com.matheus.informacoes.importacoes.database.repository.IDatasheetReposit
 import com.matheus.informacoes.importacoes.database.repository.IEspecificacaoTecnicaRepository;
 import com.matheus.informacoes.importacoes.database.repository.IFabricanteRepository;
 import com.matheus.informacoes.importacoes.database.repository.IProdutoRepository;
+import com.matheus.informacoes.importacoes.database.specification.ProdutoSpecification;
 import com.matheus.informacoes.importacoes.dto.projection.DatasheetProjection;
 import com.matheus.informacoes.importacoes.dto.projection.EspecificacaoTecnicaProjection;
 import com.matheus.informacoes.importacoes.dto.projection.ProdutosProjection;
 import com.matheus.informacoes.importacoes.dto.request.ProdutosDto;
+import com.matheus.informacoes.importacoes.dto.response.ProdutosResponseDto;
 import com.matheus.informacoes.importacoes.exception.BadRequestException;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
 import lombok.AllArgsConstructor;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -59,10 +62,28 @@ public class ProdutosService {
                .orElseThrow(() -> new NotFoundException("Id do produto não encontrado"));
     }
 
-    public List<ProdutosProjection> findByFabricante(Integer id) throws NotFoundException {
-        return produtoRepository.findByIdFabricante(id);
-    }
+    //public List<ProdutosProjection> findByFabricante(Integer id) throws NotFoundException {
+     //   return produtoRepository.findByIdFabricante(id);
+   // }
+    public List<ProdutosResponseDto> listar(Integer idFabricante, String tipo, String codigoAtual) {
+        Specification<ProdutosEntity> spec = ProdutoSpecification.comFiltros(idFabricante, tipo, codigoAtual);
 
+        List<ProdutosEntity> produtos = produtoRepository.findAll(spec);
+
+        return produtos.stream()
+                .map(p -> ProdutosResponseDto.builder()
+                        .idProduto(p.getIdProduto())
+                        .codigoAtual(p.getCodigoAtual())
+                        .nome(p.getNome())
+                        .tipo(p.getTipo())
+                        .tipoForma(p.getTipoForma()) // ajuste o getter conforme o nome real do campo na entidade
+                        .serie(p.getSerie())
+                        .largura(p.getLargura())
+                        .altura(p.getAltura())
+                        .nomeFabricante(p.getFabricante().getNome())
+                        .build())
+                .toList();
+    }
     public EspecificacaoTecnicaProjection getEspecificacaoTecnica(Integer id) throws NotFoundException {
         ProdutosEntity produto = produtoRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Produto não existente"));

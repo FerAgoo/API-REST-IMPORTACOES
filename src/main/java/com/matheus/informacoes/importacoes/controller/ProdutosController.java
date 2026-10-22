@@ -7,6 +7,7 @@ import com.matheus.informacoes.importacoes.dto.projection.DatasheetProjection;
 import com.matheus.informacoes.importacoes.dto.projection.EspecificacaoTecnicaProjection;
 import com.matheus.informacoes.importacoes.dto.projection.ProdutosProjection;
 import com.matheus.informacoes.importacoes.dto.request.ProdutosDto;
+import com.matheus.informacoes.importacoes.dto.response.ProdutosResponseDto;
 import com.matheus.informacoes.importacoes.exception.BadRequestException;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
 import com.matheus.informacoes.importacoes.service.ProdutosService;
@@ -33,23 +34,32 @@ public class ProdutosController {
         produtosService.criarProduto(produtosDto);
     }
 
-    @GetMapping
-    @ResponseStatus(HttpStatus.OK)
-    public List<ProdutosProjection> findAll() {
-        return produtosService.findAll();
-    }
+    //@GetMapping
+    //@ResponseStatus(HttpStatus.OK)
+    //public List<ProdutosProjection> findAll() {
+       // return produtosService.findAll();
+    //}
 
     @GetMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
     public ProdutosProjection findById(@PathVariable Integer id) throws NotFoundException {
         return produtosService.findById(id);
     }
-
-    @GetMapping(params = "id_fabricante")
+    @GetMapping
     @ResponseStatus(HttpStatus.OK)
-    public List<ProdutosProjection> findByFabricante(@RequestParam(value = "id_fabricante", required = true)Integer id) throws NotFoundException {
-       return produtosService.findByFabricante(id);
+    public List<ProdutosResponseDto> listar(
+            @RequestParam(value = "id_fabricante", required = false) Integer idFabricante,
+            @RequestParam(value = "tipo", required = false) String tipo,
+            @RequestParam(value = "codigo_atual", required = false) String codigoAtual) {
+
+        return produtosService.listar(idFabricante, tipo, codigoAtual);
     }
+
+    //@GetMapping(params = {"id_fabricante","tipo"})
+    //@ResponseStatus(HttpStatus.OK)
+    //public List<ProdutosProjection> findByFabricante(@RequestParam(value = "id_fabricante", required = true)Integer id) throws NotFoundException {
+      // return produtosService.findByFabricante(id);
+    //}
 
     @GetMapping("/{id}/especificacao")
     @ResponseStatus(HttpStatus.OK)
