@@ -3,12 +3,18 @@ package com.matheus.informacoes.importacoes.service;
 import com.matheus.informacoes.importacoes.database.model.FabricanteEntity;
 import com.matheus.informacoes.importacoes.database.model.ProcessoEntity;
 import com.matheus.informacoes.importacoes.database.repository.IFabricanteRepository;
+import com.matheus.informacoes.importacoes.database.repository.IItemProcessoRepository;
 import com.matheus.informacoes.importacoes.database.repository.IProcessoRepository;
+import com.matheus.informacoes.importacoes.database.repository.IProdutoRepository;
+import com.matheus.informacoes.importacoes.dto.projection.ItemProcessoProjection;
+import com.matheus.informacoes.importacoes.dto.projection.ProcessoProjection;
 import com.matheus.informacoes.importacoes.dto.request.ProcessoDto;
 import com.matheus.informacoes.importacoes.exception.BadRequestException;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -16,6 +22,7 @@ public class ProcessoService {
 
     private final IProcessoRepository processoRepository;
     private final IFabricanteRepository fabricanteRepository;
+    private final IItemProcessoRepository  itemProcessoRepository;
 
     public void criarProcesso(ProcessoDto processoDto) throws BadRequestException, NotFoundException {
         FabricanteEntity fabricante = fabricanteRepository.findById(processoDto.getFabricante())
@@ -46,6 +53,19 @@ public class ProcessoService {
                  .trade(processo.getTrade())
                  .fabricante(processo.getFabricante().getIdFabricante())
                  .build();
+    }
+
+    public List<ProcessoProjection> getAllProcessos() {
+        return processoRepository.findAllProcessos();
+    }
+
+    public List<ItemProcessoProjection> getItensProcesso(Integer idProcesso) throws NotFoundException {
+        ProcessoEntity processo = processoRepository.findById(idProcesso)
+                .orElseThrow(() -> new NotFoundException("Processo não existente"));
+
+        List<ItemProcessoProjection> itemProcesso = itemProcessoRepository.findByProcesso(processo.getIdProcesso());
+
+                return itemProcesso;
     }
 
 }
