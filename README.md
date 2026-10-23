@@ -23,17 +23,49 @@ Este projeto é uma API REST desenvolvida em **Java (Spring Boot)** para o geren
 - **Project Lombok** [![Lombok](https://img.shields.io/badge/Lombok-BC3020?style=flat&logo=lombok&logoColor=white)](https://projectlombok.org/)
 
 ## Módulos e Endpoints da API
-A aplicação expõe os seguintes recursos principais sob o prefixo `/v1`:
+A aplicação expõe os seguintes recursos e métodos HTTP sob o prefixo `/v1`:
 
-- **Processos (`/v1/processo`):** Cadastro e consulta de processos de importação por código.
-- **Fabricantes (`/v1/fabricante`):** Cadastro e listagem de fabricantes.
-- **Produtos (`/v1/produtos`):** Cadastro de produtos vinculados aos processos.
-- **Itens de Processo (`/v1/itemprocesso`):** Gerenciamento de itens de processo de importação.
-- **Proforma Invoice (`/v1/proformainvoice`):** Gestão de faturas pró-forma.
-- **Nota Fiscal (`/v1/notafiscal`):** Controle de notas fiscais de importação.
-- **Especificação Técnica (`/v1/especificacaotecnica`):** Registro de especificações técnicas.
-- **Especificação de Configuração (`/v1/especificacaoconfiguracao`):** Registro de especificações de configuração.
-- **Datasheet (`/v1/datasheet`):** Gerenciamento de fichas técnicas (datasheets).
+### 1. Processos (`/v1/processo`)
+- `POST /v1/processo` - Cadastro de um novo processo de importação.
+- `GET /v1/processo` - Listagem de todos os processos.
+- `GET /v1/processo/{codigoProcesso}` - Consulta de processo por código.
+- `GET /v1/processo/{id}/itens` - Lista os itens vinculados ao processo.
+- `GET /v1/processo/{id}/invoice` - Lista as faturas pró-forma do processo.
+- `GET /v1/processo/{id}/notafiscal` - Lista as notas fiscais do processo.
+
+### 2. Fabricantes (`/v1/fabricante`)
+- `POST /v1/fabricante` - Cadastro de um novo fabricante.
+- `GET /v1/fabricante` - Listagem de todos os fabricantes.
+- `GET /v1/fabricante/{id}` - Busca de fabricante por ID.
+- `GET /v1/fabricante/{id}/produtos` - Lista produtos vinculados ao fabricante.
+- `GET /v1/fabricante/{id}/processos` - Lista processos vinculados ao fabricante.
+- `PUT /v1/fabricante/{id}` - Atualização de um fabricante existente.
+- `DELETE /v1/fabricante/{id}` - Remoção de um fabricante.
+
+### 3. Produtos (`/v1/produtos`)
+- `POST /v1/produtos` - Cadastro de um novo produto.
+- `GET /v1/produtos` - Listagem de produtos (com filtros opcionais: `id_fabricante`, `tipo`, `codigo_atual`).
+- `GET /v1/produtos/{id}` - Busca de produto por ID.
+- `GET /v1/produtos/{id}/especificacao` - Consulta a especificação técnica do produto.
+- `GET /v1/produtos/{id}/datasheet` - Consulta o datasheet do produto.
+
+### 4. Itens de Processo (`/v1/itemprocesso`)
+- `POST /v1/itemprocesso` - Cadastro e gerenciamento de item de processo.
+
+### 5. Proforma Invoice (`/v1/proformainvoice`)
+- `POST /v1/proformainvoice` - Cadastro de fatura pró-forma.
+
+### 6. Nota Fiscal (`/v1/notafiscal`)
+- `POST /v1/notafiscal` - Cadastro de nota fiscal de importação.
+
+### 7. Especificação Técnica (`/v1/especificacaotecnica`)
+- `POST /v1/especificacaotecnica` - Registro de especificação técnica.
+
+### 8. Especificação de Configuração (`/v1/especificacaoconfiguracao`)
+- `POST /v1/especificacaoconfiguracao` - Registro de especificação de configuração.
+
+### 9. Datasheet (`/v1/datasheet`)
+- `POST /v1/datasheet` - Cadastro de ficha técnica (datasheet).
 
 ---
 
