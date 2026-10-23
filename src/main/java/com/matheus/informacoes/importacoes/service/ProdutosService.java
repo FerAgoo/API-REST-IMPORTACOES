@@ -76,7 +76,7 @@ public class ProdutosService {
                         .codigoAtual(p.getCodigoAtual())
                         .nome(p.getNome())
                         .tipo(p.getTipo())
-                        .tipoForma(p.getTipoForma()) // ajuste o getter conforme o nome real do campo na entidade
+                        .tipoForma(p.getTipoForma())
                         .serie(p.getSerie())
                         .largura(p.getLargura())
                         .altura(p.getAltura())
