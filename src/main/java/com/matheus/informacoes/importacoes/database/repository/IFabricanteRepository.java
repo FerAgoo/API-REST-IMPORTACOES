@@ -11,14 +11,6 @@ import java.util.Optional;
 public interface IFabricanteRepository extends JpaRepository<FabricanteEntity, Integer> {
 
     Optional<FabricanteEntity> findByNome(String nome);
-
-    @NativeQuery(value = """
-    Select id_fabricante,
-           nome
-    from qualidade.fabricante
-""")
-    List<FabricanteProjection> findAllFabricante();
-
-    Optional<FabricanteProjection> findProjectedByIdFabricante(Integer id);
+    Optional<FabricanteEntity> findByIdFabricante(Integer id);
 
 }

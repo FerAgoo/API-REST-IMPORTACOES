@@ -1,10 +1,10 @@
 package com.matheus.informacoes.importacoes.controller;
 
 
-import com.matheus.informacoes.importacoes.dto.projection.FabricanteProjection;
 import com.matheus.informacoes.importacoes.dto.projection.ProcessoProjection;
 import com.matheus.informacoes.importacoes.dto.projection.ProdutosProjection;
 import com.matheus.informacoes.importacoes.dto.request.FabricanteRequestDto;
+import com.matheus.informacoes.importacoes.dto.response.FabricanteResponseDto;
 import com.matheus.informacoes.importacoes.exception.BadRequestException;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
 import com.matheus.informacoes.importacoes.service.ProdutosService;
@@ -29,14 +29,32 @@ public class FabricanteController {
 
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
-    public List<FabricanteProjection> getAll(){
+    public List<FabricanteResponseDto> getAll(){
         return fabricanteService.findAllFabricante();
     }
 
     @GetMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
-    public FabricanteProjection findById(@PathVariable Integer id) throws NotFoundException {
+    public FabricanteResponseDto findById(@PathVariable Integer id) throws NotFoundException {
         return fabricanteService.findByIdFabricante(id);
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public FabricanteResponseDto criarFabricante(@Valid @RequestBody FabricanteRequestDto fabricanteRequestDto) throws BadRequestException{
+        return fabricanteService.criarFabricante(fabricanteRequestDto);
+    }
+
+    @PutMapping("/{id}")
+    @ResponseStatus(HttpStatus.OK)
+    public FabricanteResponseDto atualizar(@PathVariable Integer id, @Valid @RequestBody FabricanteRequestDto fabricanteRequestDto){
+        return fabricanteService.atualizar(id,fabricanteRequestDto);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deletarFabricante(@PathVariable Integer id) throws NotFoundException, BadRequestException {
+        fabricanteService.deletar(id);
     }
 
     @GetMapping("/{id}/produtos")
@@ -49,24 +67,6 @@ public class FabricanteController {
     @ResponseStatus(HttpStatus.OK)
     public List<ProcessoProjection> getProcessosByFabricante(@PathVariable Integer id) throws NotFoundException {
         return fabricanteService.getProcessosByFabricante(id);
-    }
-
-    @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
-    public void criarFabricante(@Valid @RequestBody FabricanteRequestDto fabricanteRequestDto) throws BadRequestException{
-        fabricanteService.criarFabricante(fabricanteRequestDto);
-    }
-
-    @PutMapping("/{id}")
-    @ResponseStatus(HttpStatus.OK)
-    public FabricanteProjection atualizar(@PathVariable Integer id, @Valid @RequestBody FabricanteRequestDto fabricanteRequestDto) throws NotFoundException {
-        return fabricanteService.atualizar(id,fabricanteRequestDto);
-    }
-
-    @DeleteMapping("/{id}")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void deletarFabricante(@PathVariable Integer id) throws NotFoundException, BadRequestException {
-        fabricanteService.deletar(id);
     }
 
 

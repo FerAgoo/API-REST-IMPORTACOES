@@ -4,12 +4,14 @@ import com.matheus.informacoes.importacoes.database.model.FabricanteEntity;
 import com.matheus.informacoes.importacoes.database.repository.IFabricanteRepository;
 import com.matheus.informacoes.importacoes.database.repository.IProcessoRepository;
 import com.matheus.informacoes.importacoes.database.repository.IProdutoRepository;
-import com.matheus.informacoes.importacoes.dto.projection.FabricanteProjection;
 import com.matheus.informacoes.importacoes.dto.projection.ProcessoProjection;
 import com.matheus.informacoes.importacoes.dto.projection.ProdutosProjection;
 import com.matheus.informacoes.importacoes.dto.request.FabricanteRequestDto;
+import com.matheus.informacoes.importacoes.dto.response.FabricanteResponseDto;
 import com.matheus.informacoes.importacoes.exception.BadRequestException;
+import com.matheus.informacoes.importacoes.exception.ConflictException;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
+import com.matheus.informacoes.importacoes.mapper.FabricanteMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -19,45 +21,47 @@ import java.util.List;
 @RequiredArgsConstructor
 public class FabricanteService {
 
+    private final FabricanteMapper mapper;
     private final IFabricanteRepository fabricanteRepository;
     private final IProdutoRepository produtoRepository;
     private final IProcessoRepository processoRepository;
 
-    public void criarFabricante(FabricanteRequestDto fabricanteRequestDto)throws BadRequestException{
+    public FabricanteResponseDto criarFabricante(FabricanteRequestDto fabricanteRequestDto) {
         FabricanteEntity fabricante = fabricanteRepository.findByNome(fabricanteRequestDto.getNome())
                 .orElse(null);
 
-        if(fabricante != null){
-            throw new BadRequestException("Fabricante ja cadastrado");
+        if (fabricante != null) {
+            throw new ConflictException("Fabricante ja cadastrado");
         }
 
-        fabricanteRepository.save(FabricanteEntity.builder()
-                .nome(fabricanteRequestDto.getNome())
-                .build());
+        FabricanteEntity entity = mapper.toEntity(fabricanteRequestDto);
+        FabricanteEntity savedEntity = fabricanteRepository.save(entity);
+        return mapper.toResponse(savedEntity);
     }
 
-    public List<FabricanteProjection> findAllFabricante(){
-        return fabricanteRepository.findAllFabricante();
+    public List<FabricanteResponseDto> findAllFabricante() {
+        return mapper.toResponseList(fabricanteRepository.findAll());
     }
 
-    public FabricanteProjection findByIdFabricante(Integer id) throws NotFoundException {
-        return fabricanteRepository.findProjectedByIdFabricante(id)
-                .orElseThrow(() -> new NotFoundException("O Id do frabricante informado não existe"));
+    public FabricanteResponseDto findByIdFabricante(Integer id) {
+        return mapper.toResponse(fabricanteRepository.findByIdFabricante(id)
+                .orElseThrow(() -> new NotFoundException("O Id do frabricante informado não existe")));
+
     }
 
-    public FabricanteProjection atualizar(Integer id, FabricanteRequestDto fabricanteRequestDto) throws NotFoundException {
+    public FabricanteResponseDto atualizar(Integer id, FabricanteRequestDto fabricanteRequestDto){
         FabricanteEntity fabricante = fabricanteRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Fabricante não encontrado"));
 
-        fabricante.setNome(fabricanteRequestDto.getNome());
+        mapper.updateEntityFromDto(fabricanteRequestDto, fabricante);
 
         FabricanteEntity fabricanteAtualizado = fabricanteRepository.save(fabricante);
 
-        return fabricanteRepository.findProjectedByIdFabricante(fabricanteAtualizado.getIdFabricante())
-                .orElseThrow(() -> new NotFoundException("Fabricante não encontrado"));
+        FabricanteEntity savedEntity = fabricanteRepository.save(fabricanteAtualizado);
+        return mapper.toResponse(savedEntity);
     }
 
-    public void deletar(Integer id) throws NotFoundException, BadRequestException {
+    public void deletar(Integer id){
         FabricanteEntity fabricante = fabricanteRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Fabricante não encontrado"));
 
@@ -66,6 +70,7 @@ public class FabricanteService {
         }
         fabricanteRepository.delete(fabricante);
     }
+
     public List<ProdutosProjection> getProdutosByFabricante(Integer idFabricante) throws NotFoundException {
         return produtoRepository.findByIdFabricante(idFabricante);
     }
