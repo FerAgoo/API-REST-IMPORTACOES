@@ -19,7 +19,7 @@ public class DatasheetService {
     private final IProdutoRepository produtoRepository;
 
     public void criarDatasheet(DatasheetDto datasheetDto) throws NotFoundException, BadRequestException {
-        ProdutosEntity produto = produtoRepository.findById(datasheetDto.getIdProduto())
+        ProdutosEntity produto = produtoRepository.findByIdProduto(datasheetDto.getIdProduto())
             .orElseThrow(() -> new NotFoundException("O id de produto informado não existe"));
 
         DatasheetEntity datasheet = datasheetRepository.findById(datasheetDto.getIdProduto())

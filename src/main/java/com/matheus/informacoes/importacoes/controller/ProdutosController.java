@@ -30,8 +30,8 @@ public class ProdutosController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public void criarProduto(@Valid @RequestBody ProdutosDto produtosDto) throws BadRequestException, NotFoundException {
-        produtosService.criarProduto(produtosDto);
+    public ProdutosResponseDto criarProduto(@Valid @RequestBody ProdutosDto produtosDto) throws BadRequestException, NotFoundException {
+       return produtosService.criarProduto(produtosDto);
     }
 
     @GetMapping
@@ -46,7 +46,7 @@ public class ProdutosController {
 
     @GetMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
-    public ProdutosProjection findById(@PathVariable Integer id) throws NotFoundException {
+    public ProdutosResponseDto findById(@PathVariable Integer id) throws NotFoundException {
         return produtosService.findById(id);
     }
 

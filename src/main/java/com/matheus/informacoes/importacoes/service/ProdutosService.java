@@ -15,6 +15,7 @@ import com.matheus.informacoes.importacoes.dto.request.ProdutosDto;
 import com.matheus.informacoes.importacoes.dto.response.ProdutosResponseDto;
 import com.matheus.informacoes.importacoes.exception.BadRequestException;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
+import com.matheus.informacoes.importacoes.mapper.ProdutosMapper;
 import lombok.AllArgsConstructor;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
@@ -29,8 +30,9 @@ public class ProdutosService {
     private final IFabricanteRepository fabricanteRepository;
     private final IEspecificacaoTecnicaRepository especificacaoTecnicaRepository;
     private final IDatasheetRepository datasheetRepository;
+    private final ProdutosMapper mapper;
 
-    public void criarProduto(ProdutosDto produtosDto) throws BadRequestException, NotFoundException {
+    public ProdutosResponseDto criarProduto(ProdutosDto produtosDto) {
         FabricanteEntity fabricante = fabricanteRepository.findById(produtosDto.getId_fabricante())
                 .orElseThrow(() -> new NotFoundException("Fabricante nao encontrado"));
 
@@ -41,48 +43,23 @@ public class ProdutosService {
             throw new BadRequestException("Codigo do produto já existente");
         }
 
-        produtoRepository.save(ProdutosEntity.builder()
-                        .codigoAtual(produtosDto.getCodigoAtual())
-                        .nome(produtosDto.getNome())
-                        .tipo(produtosDto.getTipo())
-                        .tipoForma(produtosDto.getTipo_forma())
-                        .serie(produtosDto.getSerie())
-                        .largura(produtosDto.getLargura())
-                        .altura(produtosDto.getAltura())
-                        .fabricante(fabricante)
-                .build());
+        ProdutosEntity entity = mapper.toEntity(produtosDto);
+        ProdutosEntity savedEntity = produtoRepository.save(entity);
+        return mapper.toResponse(savedEntity);
+
     }
 
-    public List<ProdutosProjection> findAll(){
-        return produtoRepository.findAllProdutos();
+    public ProdutosResponseDto findById(Integer id) {
+        return mapper.toResponse(produtoRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("O id informado não existe")));
     }
 
-    public ProdutosProjection findById(Integer id) throws NotFoundException {
-       return produtoRepository.findByIdProduto(id)
-               .orElseThrow(() -> new NotFoundException("Id do produto não encontrado"));
-    }
-
-    //public List<ProdutosProjection> findByFabricante(Integer id) throws NotFoundException {
-     //   return produtoRepository.findByIdFabricante(id);
-   // }
     public List<ProdutosResponseDto> listar(Integer idFabricante, String tipo, String codigoAtual) {
         Specification<ProdutosEntity> spec = ProdutoSpecification.comFiltros(idFabricante, tipo, codigoAtual);
 
         List<ProdutosEntity> produtos = produtoRepository.findAll(spec);
 
-        return produtos.stream()
-                .map(p -> ProdutosResponseDto.builder()
-                        .idProduto(p.getIdProduto())
-                        .codigoAtual(p.getCodigoAtual())
-                        .nome(p.getNome())
-                        .tipo(p.getTipo())
-                        .tipoForma(p.getTipoForma())
-                        .serie(p.getSerie())
-                        .largura(p.getLargura())
-                        .altura(p.getAltura())
-                        .nomeFabricante(p.getFabricante().getNome())
-                        .build())
-                .toList();
+        return mapper.toResponseList(produtos);
     }
     public EspecificacaoTecnicaProjection getEspecificacaoTecnica(Integer id) throws NotFoundException {
         ProdutosEntity produto = produtoRepository.findById(id)
