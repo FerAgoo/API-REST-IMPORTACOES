@@ -7,7 +7,9 @@ import com.matheus.informacoes.importacoes.database.repository.IItemProcessoRepo
 import com.matheus.informacoes.importacoes.database.repository.IProcessoRepository;
 import com.matheus.informacoes.importacoes.database.repository.IProdutoRepository;
 import com.matheus.informacoes.importacoes.dto.request.ItemProcessoDto;
+import com.matheus.informacoes.importacoes.dto.response.ItemProcessoResponseDto;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
+import com.matheus.informacoes.importacoes.mapper.ItemProcessoMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -18,8 +20,9 @@ public class ItemProcessoService {
     private final IItemProcessoRepository itemProcessoRepository;
     private final IProcessoRepository  processoRepository;
     private final IProdutoRepository produtoRepository;
+    private final ItemProcessoMapper mapper;
 
-    public void criarItemProcesso(ItemProcessoDto itemProcessoDto) throws NotFoundException {
+    public ItemProcessoResponseDto criarItemProcesso(ItemProcessoDto itemProcessoDto) {
 
         ProcessoEntity processo = processoRepository.findById(itemProcessoDto.getIdProcesso())
                 .orElseThrow(() -> new NotFoundException("Id do processo não encontrado"));
@@ -27,11 +30,10 @@ public class ItemProcessoService {
         ProdutosEntity produtos = produtoRepository.findById(itemProcessoDto.getIdProduto())
                 .orElseThrow(() -> new NotFoundException("O produto não existe"));
 
-        itemProcessoRepository.save(ItemProcessoEntity.builder()
-                        .quantidadeUnidades(itemProcessoDto.getQuantidadeUnidades())
-                        .quantidadeM2(itemProcessoDto.getQuantidadeM2())
-                        .processo(processo)
-                        .produtos(produtos)
-                        .build());
+        ItemProcessoEntity entity = mapper.toEntity(itemProcessoDto);
+        entity.setProdutos(produtos);
+        entity.setProcesso(processo);
+        ItemProcessoEntity savedEntity = itemProcessoRepository.save(entity);
+        return mapper.toResponse(savedEntity);
     }
 }

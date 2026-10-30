@@ -1,6 +1,7 @@
 package com.matheus.informacoes.importacoes.controller;
 
 import com.matheus.informacoes.importacoes.dto.request.ItemProcessoDto;
+import com.matheus.informacoes.importacoes.dto.response.ItemProcessoResponseDto;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
 import com.matheus.informacoes.importacoes.service.ItemProcessoService;
 import lombok.RequiredArgsConstructor;
@@ -18,7 +19,7 @@ public class ItemProcessoController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public void criaItemProcesso(@Validated @RequestBody ItemProcessoDto itemProcessoDto) throws NotFoundException {
-        itemProcessoService.criarItemProcesso(itemProcessoDto);
+    public ItemProcessoResponseDto criarItemProcesso(@Validated @RequestBody ItemProcessoDto itemProcessoDto) {
+        return itemProcessoService.criarItemProcesso(itemProcessoDto);
     }
 }

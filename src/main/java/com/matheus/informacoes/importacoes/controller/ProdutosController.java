@@ -27,7 +27,7 @@ public class ProdutosController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public ProdutosResponseDto criarProduto(@Valid @RequestBody ProdutosRequestDto produtosRequestDto) throws BadRequestException, NotFoundException {
+    public ProdutosResponseDto criarProduto(@Valid @RequestBody ProdutosRequestDto produtosRequestDto){
        return produtosService.criarProduto(produtosRequestDto);
     }
 
@@ -50,13 +50,13 @@ public class ProdutosController {
 
     @GetMapping("/{id}/especificacao")
     @ResponseStatus(HttpStatus.OK)
-    public EspecificacaoTecnicaResponseDto getEspecificacao(@PathVariable Integer id) throws NotFoundException {
+    public EspecificacaoTecnicaResponseDto getEspecificacao(@PathVariable Integer id){
         return produtosService.getEspecificacaoTecnica(id);
     }
 
     @GetMapping("/{id}/datasheet")
     @ResponseStatus(HttpStatus.OK)
-    public DatasheetResponseDto getDatasheet(@PathVariable Integer id) throws NotFoundException {
+    public DatasheetResponseDto getDatasheet(@PathVariable Integer id){
         return produtosService.getDatasheet(id);
     }
 

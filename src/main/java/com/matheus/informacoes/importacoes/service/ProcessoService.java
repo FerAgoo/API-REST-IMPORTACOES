@@ -1,17 +1,18 @@
 package com.matheus.informacoes.importacoes.service;
 
-import com.matheus.informacoes.importacoes.database.model.FabricanteEntity;
-import com.matheus.informacoes.importacoes.database.model.ProcessoEntity;
+import com.matheus.informacoes.importacoes.database.model.*;
 import com.matheus.informacoes.importacoes.database.repository.*;
-import com.matheus.informacoes.importacoes.dto.projection.ItemProcessoProjection;
-import com.matheus.informacoes.importacoes.dto.projection.NotaFiscalProjection;
-import com.matheus.informacoes.importacoes.dto.projection.ProformaInvoiceProjection;
 import com.matheus.informacoes.importacoes.dto.request.ProcessoRequestDto;
+import com.matheus.informacoes.importacoes.dto.response.ItemProcessoResponseDto;
+import com.matheus.informacoes.importacoes.dto.response.NotaFiscalResponseDto;
 import com.matheus.informacoes.importacoes.dto.response.ProcessoResponseDto;
-import com.matheus.informacoes.importacoes.exception.BadRequestException;
+import com.matheus.informacoes.importacoes.dto.response.ProformaInvoiceResponseDto;
 import com.matheus.informacoes.importacoes.exception.ConflictException;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
+import com.matheus.informacoes.importacoes.mapper.ItemProcessoMapper;
+import com.matheus.informacoes.importacoes.mapper.NotaFiscalMapper;
 import com.matheus.informacoes.importacoes.mapper.ProcessoMapper;
+import com.matheus.informacoes.importacoes.mapper.ProformaInvoiceMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -27,6 +28,9 @@ public class ProcessoService {
     private final IProformaInvoiceRepository   proformaInvoiceRepository;
     private final INotaFiscalRepository  notaFiscalRepository;
     private final ProcessoMapper mapper;
+    private final ItemProcessoMapper itemProcessoMapper;
+    private final NotaFiscalMapper notaFiscalMapper;
+    private final ProformaInvoiceMapper  proformaInvoiceMapper;
 
     public ProcessoResponseDto criarProcesso(ProcessoRequestDto processoRequestDto) {
         FabricanteEntity fabricante = fabricanteRepository.findById(processoRequestDto.getFabricante())
@@ -57,30 +61,29 @@ public class ProcessoService {
         return mapper.toResponseList(processoEntities);
     }
 
-    public List<ItemProcessoProjection> getItensProcesso(Integer idProcesso) throws NotFoundException {
+    public List<ItemProcessoResponseDto> getItensProcesso(Integer idProcesso) {
         ProcessoEntity processo = processoRepository.findById(idProcesso)
                 .orElseThrow(() -> new NotFoundException("Processo não existente"));
 
-        List<ItemProcessoProjection> itemProcesso = itemProcessoRepository.findByProcesso(processo.getIdProcesso());
-
-                return itemProcesso;
+        List<ItemProcessoEntity> itemProcesso = itemProcessoRepository.findByProcesso_IdProcesso(processo.getIdProcesso());
+        return itemProcessoMapper.toResponseList(itemProcesso);
     }
 
-    public List<ProformaInvoiceProjection>getProformas(Integer idProcesso) throws NotFoundException {
+    public List<ProformaInvoiceResponseDto>getProformas(Integer idProcesso) {
         ProcessoEntity processo = processoRepository.findById(idProcesso)
                 .orElseThrow(() -> new NotFoundException("Processo não existente"));
 
-        List<ProformaInvoiceProjection> proformaInvoice = proformaInvoiceRepository.findByIdProcesso(processo.getIdProcesso());
+        List<ProformaInvoiceEntity> proformaInvoice = proformaInvoiceRepository.findByProcesso_IdProcesso(processo.getIdProcesso());
 
-        return proformaInvoice;
+        return proformaInvoiceMapper.toResponseList(proformaInvoice);
     }
 
-    public List<NotaFiscalProjection>getNotas(Integer idProcesso) throws NotFoundException {
+    public List<NotaFiscalResponseDto>getNotas(Integer idProcesso) {
         ProcessoEntity processo = processoRepository.findById(idProcesso)
                 .orElseThrow(() -> new NotFoundException("Processo não existente"));
 
-        List<NotaFiscalProjection> notaFiscal = notaFiscalRepository.findByIdProcesso(processo.getIdProcesso());
-        return notaFiscal;
+        List<NotaFiscalEntity> notaFiscal = notaFiscalRepository.findByProcesso_IdProcesso(processo.getIdProcesso());
+        return notaFiscalMapper.toResponseList(notaFiscal);
     }
 
 }

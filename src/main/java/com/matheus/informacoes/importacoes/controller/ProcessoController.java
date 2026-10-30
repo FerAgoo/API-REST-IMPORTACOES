@@ -1,11 +1,11 @@
 package com.matheus.informacoes.importacoes.controller;
 
 
-import com.matheus.informacoes.importacoes.dto.projection.ItemProcessoProjection;
-import com.matheus.informacoes.importacoes.dto.projection.NotaFiscalProjection;
-import com.matheus.informacoes.importacoes.dto.projection.ProformaInvoiceProjection;
 import com.matheus.informacoes.importacoes.dto.request.ProcessoRequestDto;
+import com.matheus.informacoes.importacoes.dto.response.ItemProcessoResponseDto;
+import com.matheus.informacoes.importacoes.dto.response.NotaFiscalResponseDto;
 import com.matheus.informacoes.importacoes.dto.response.ProcessoResponseDto;
+import com.matheus.informacoes.importacoes.dto.response.ProformaInvoiceResponseDto;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
 import com.matheus.informacoes.importacoes.service.ProcessoService;
 import jakarta.validation.Valid;
@@ -45,19 +45,19 @@ public class ProcessoController {
 
     @GetMapping("/{id}/itens")
     @ResponseStatus(HttpStatus.OK)
-    public List<ItemProcessoProjection> getItemProcessos(@PathVariable Integer id) throws NotFoundException {
+    public List<ItemProcessoResponseDto> getItemProcessos(@PathVariable Integer id){
         return processoService.getItensProcesso(id);
     }
 
     @GetMapping("/{id}/invoice")
     @ResponseStatus(HttpStatus.OK)
-    public List<ProformaInvoiceProjection> getProformaInvoice(@PathVariable Integer id) throws NotFoundException {
+    public List<ProformaInvoiceResponseDto> getProformaInvoice(@PathVariable Integer id) {
         return processoService.getProformas(id);
     }
 
     @GetMapping("/{id}/notafiscal")
     @ResponseStatus(HttpStatus.OK)
-    public List<NotaFiscalProjection> getNotafiscal(@PathVariable Integer id) throws NotFoundException {
+    public List<NotaFiscalResponseDto> getNotafiscal(@PathVariable Integer id){
         return processoService.getNotas(id);
     }
 }

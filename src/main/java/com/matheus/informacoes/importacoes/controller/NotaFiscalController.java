@@ -1,6 +1,7 @@
 package com.matheus.informacoes.importacoes.controller;
 
 import com.matheus.informacoes.importacoes.dto.request.NotaFiscalDto;
+import com.matheus.informacoes.importacoes.dto.response.NotaFiscalResponseDto;
 import com.matheus.informacoes.importacoes.exception.BadRequestException;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
 import com.matheus.informacoes.importacoes.service.NotaFiscalService;
@@ -20,7 +21,7 @@ public class NotaFiscalController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public void criarNotaFiscal(@Valid @RequestBody NotaFiscalDto notaFiscalDto) throws BadRequestException, NotFoundException {
-        notaFiscalService.criarNotaFiscal(notaFiscalDto);
+    public NotaFiscalResponseDto criarNotaFiscal(@Valid @RequestBody NotaFiscalDto notaFiscalDto){
+        return notaFiscalService.criarNotaFiscal(notaFiscalDto);
     }
 }

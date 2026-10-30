@@ -5,7 +5,9 @@ import com.matheus.informacoes.importacoes.database.model.ItemProcessoEntity;
 import com.matheus.informacoes.importacoes.database.repository.IEspecificacoesConfiguracaoRepository;
 import com.matheus.informacoes.importacoes.database.repository.IItemProcessoRepository;
 import com.matheus.informacoes.importacoes.dto.request.EspecificacaoConfiguracaoDto;
+import com.matheus.informacoes.importacoes.dto.response.EspecificacoesConfiguracaoResponseDto;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
+import com.matheus.informacoes.importacoes.mapper.EspecificacoesConfiguracaoMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -15,22 +17,15 @@ import org.springframework.stereotype.Service;
 public class EspecificacaoConfiguracaoService {
     private final IEspecificacoesConfiguracaoRepository especificacoesConfiguracaoRepository;
     private final IItemProcessoRepository itemProcessoRepository;
+    private final EspecificacoesConfiguracaoMapper mapper;
 
-    public void criarEspecificacaoConfiguracao(EspecificacaoConfiguracaoDto especificacaoConfiguracaoDto) throws NotFoundException {
+    public EspecificacoesConfiguracaoResponseDto criarEspecificacaoConfiguracao(EspecificacaoConfiguracaoDto especificacaoConfiguracaoDto) {
         ItemProcessoEntity itemProcesso = itemProcessoRepository.findById(especificacaoConfiguracaoDto.getItemProcessoId())
                 .orElseThrow(() -> new NotFoundException("O Id do item/Processo informado não existe"));
 
-        especificacoesConfiguracaoRepository.save(EspecificacoesConfiguracaoEntity.builder()
-                .lote(especificacaoConfiguracaoDto.getLote())
-                .modeloReceiver(especificacaoConfiguracaoDto.getModeloReceiver())
-                .scan(especificacaoConfiguracaoDto.getScan())
-                .versaoFirmware(especificacaoConfiguracaoDto.getVersaoFirmware())
-                .versaoNovaLCT(especificacaoConfiguracaoDto.getVersaoNovaLCT())
-                .rcfgx(especificacaoConfiguracaoDto.getRcfgx())
-                .itemProcesso(itemProcesso)
-                .build());
-
-
-
+        EspecificacoesConfiguracaoEntity entity = mapper.toEntity(especificacaoConfiguracaoDto);
+        entity.setItemProcesso(itemProcesso);
+        EspecificacoesConfiguracaoEntity savedEntity = especificacoesConfiguracaoRepository.save(entity);
+        return mapper.toResponse(savedEntity);
     }
 }

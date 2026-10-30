@@ -1,6 +1,7 @@
 package com.matheus.informacoes.importacoes.controller;
 
 import com.matheus.informacoes.importacoes.dto.request.ProformaInvoiceDto;
+import com.matheus.informacoes.importacoes.dto.response.ProformaInvoiceResponseDto;
 import com.matheus.informacoes.importacoes.exception.BadRequestException;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
 import com.matheus.informacoes.importacoes.service.ProformaInvoiceService;
@@ -21,7 +22,7 @@ public class ProformaInvoiceController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public void criarProformaInvoice(@Valid @RequestBody ProformaInvoiceDto proformaInvoiceDto) throws NotFoundException, BadRequestException {
-        proformaInvoiceService.criarProformaInvoice(proformaInvoiceDto);
+    public ProformaInvoiceResponseDto criarProformaInvoice(@Valid @RequestBody ProformaInvoiceDto proformaInvoiceDto) {
+        return proformaInvoiceService.criarProformaInvoice(proformaInvoiceDto);
     }
 }

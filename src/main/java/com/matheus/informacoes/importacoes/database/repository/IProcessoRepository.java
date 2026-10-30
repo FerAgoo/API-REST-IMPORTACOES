@@ -10,7 +10,6 @@ import java.util.List;
 import java.util.Optional;
 
 public interface IProcessoRepository extends JpaRepository<ProcessoEntity, Integer>, JpaSpecificationExecutor<ProdutosEntity> {
-
     Optional<ProcessoEntity> findByCodigoProcesso(String codigo);
     List<ProcessoEntity> findByFabricante_IdFabricante(@Param("id_fabricante")Integer idFabricante);
 

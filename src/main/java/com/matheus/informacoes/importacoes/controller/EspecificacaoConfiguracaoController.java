@@ -1,6 +1,7 @@
 package com.matheus.informacoes.importacoes.controller;
 
 import com.matheus.informacoes.importacoes.dto.request.EspecificacaoConfiguracaoDto;
+import com.matheus.informacoes.importacoes.dto.response.EspecificacoesConfiguracaoResponseDto;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
 import com.matheus.informacoes.importacoes.service.EspecificacaoConfiguracaoService;
 import lombok.RequiredArgsConstructor;
@@ -18,7 +19,7 @@ public class EspecificacaoConfiguracaoController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public void criarEspecificacaoConfiguracao(@Validated @RequestBody EspecificacaoConfiguracaoDto especificacaoConfiguracaoDto) throws NotFoundException {
-        especificacaoConfiguracaoService.criarEspecificacaoConfiguracao(especificacaoConfiguracaoDto);
+    public EspecificacoesConfiguracaoResponseDto criarEspecificacaoConfiguracao(@Validated @RequestBody EspecificacaoConfiguracaoDto especificacaoConfiguracaoDto){
+        return especificacaoConfiguracaoService.criarEspecificacaoConfiguracao(especificacaoConfiguracaoDto);
     }
 }

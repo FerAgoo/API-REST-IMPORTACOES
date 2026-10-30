@@ -41,7 +41,7 @@ public class FabricanteController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public FabricanteResponseDto criarFabricante(@Valid @RequestBody FabricanteRequestDto fabricanteRequestDto) throws BadRequestException{
+    public FabricanteResponseDto criarFabricante(@Valid @RequestBody FabricanteRequestDto fabricanteRequestDto) {
         return fabricanteService.criarFabricante(fabricanteRequestDto);
     }
 
@@ -65,7 +65,7 @@ public class FabricanteController {
 
     @GetMapping("/{id}/processos")
     @ResponseStatus(HttpStatus.OK)
-    public List<ProcessoResponseDto> getProcessosByFabricante(@PathVariable Integer id) throws NotFoundException {
+    public List<ProcessoResponseDto> getProcessosByFabricante(@PathVariable Integer id){
         return fabricanteService.getProcessosByFabricante(id);
     }
 
