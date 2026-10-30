@@ -1,7 +1,7 @@
 package com.matheus.informacoes.importacoes.mapper;
 
 import com.matheus.informacoes.importacoes.database.model.ProformaInvoiceEntity;
-import com.matheus.informacoes.importacoes.dto.request.ProformaInvoiceDto;
+import com.matheus.informacoes.importacoes.dto.request.ProformaInvoiceRequestDto;
 import com.matheus.informacoes.importacoes.dto.response.ProformaInvoiceResponseDto;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -12,7 +12,7 @@ import java.util.List;
 @Mapper(componentModel = "spring")
 public interface ProformaInvoiceMapper {
 
-    ProformaInvoiceEntity toEntity(ProformaInvoiceDto dto);
+    ProformaInvoiceEntity toEntity(ProformaInvoiceRequestDto dto);
 
     @Mappings({
             @Mapping(source = "processo.codigoProcesso", target = "codigoProcesso"),

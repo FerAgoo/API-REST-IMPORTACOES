@@ -10,7 +10,7 @@ import lombok.*;
 @ToString
 @Builder
 
-public class DatasheetDto {
+public class DatasheetRequestDto {
 
 
     private String dsTipoLed;

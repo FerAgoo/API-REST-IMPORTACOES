@@ -6,7 +6,7 @@ import com.matheus.informacoes.importacoes.database.model.ProdutosEntity;
 import com.matheus.informacoes.importacoes.database.repository.IItemProcessoRepository;
 import com.matheus.informacoes.importacoes.database.repository.IProcessoRepository;
 import com.matheus.informacoes.importacoes.database.repository.IProdutoRepository;
-import com.matheus.informacoes.importacoes.dto.request.ItemProcessoDto;
+import com.matheus.informacoes.importacoes.dto.request.ItemProcessoRequestDto;
 import com.matheus.informacoes.importacoes.dto.response.ItemProcessoResponseDto;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
 import com.matheus.informacoes.importacoes.mapper.ItemProcessoMapper;
@@ -22,15 +22,15 @@ public class ItemProcessoService {
     private final IProdutoRepository produtoRepository;
     private final ItemProcessoMapper mapper;
 
-    public ItemProcessoResponseDto criarItemProcesso(ItemProcessoDto itemProcessoDto) {
+    public ItemProcessoResponseDto criarItemProcesso(ItemProcessoRequestDto itemProcessoRequestDto) {
 
-        ProcessoEntity processo = processoRepository.findById(itemProcessoDto.getIdProcesso())
+        ProcessoEntity processo = processoRepository.findById(itemProcessoRequestDto.getIdProcesso())
                 .orElseThrow(() -> new NotFoundException("Id do processo não encontrado"));
 
-        ProdutosEntity produtos = produtoRepository.findById(itemProcessoDto.getIdProduto())
+        ProdutosEntity produtos = produtoRepository.findById(itemProcessoRequestDto.getIdProduto())
                 .orElseThrow(() -> new NotFoundException("O produto não existe"));
 
-        ItemProcessoEntity entity = mapper.toEntity(itemProcessoDto);
+        ItemProcessoEntity entity = mapper.toEntity(itemProcessoRequestDto);
         entity.setProdutos(produtos);
         entity.setProcesso(processo);
         ItemProcessoEntity savedEntity = itemProcessoRepository.save(entity);

@@ -1,28 +1,21 @@
 package com.matheus.informacoes.importacoes.dto.request;
 
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
 
-import java.math.BigDecimal;
-
 @Getter
 @Setter
-@ToString
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+@ToString
+public class ProformaInvoiceRequestDto {
 
-public class ItemProcessoDto{
-
+    @NotBlank
+    private String codigo;
     @NotNull
-    private Integer quantidadeUnidades;
-
-    @NotNull
-    private BigDecimal quantidadeM2;
-
+    private Integer Invoice;
     @NotNull
     private Integer idProcesso;
-
-    @NotNull
-    private Integer idProduto;
 }

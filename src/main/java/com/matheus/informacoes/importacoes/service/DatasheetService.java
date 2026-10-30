@@ -4,9 +4,8 @@ import com.matheus.informacoes.importacoes.database.model.DatasheetEntity;
 import com.matheus.informacoes.importacoes.database.model.ProdutosEntity;
 import com.matheus.informacoes.importacoes.database.repository.IDatasheetRepository;
 import com.matheus.informacoes.importacoes.database.repository.IProdutoRepository;
-import com.matheus.informacoes.importacoes.dto.request.DatasheetDto;
+import com.matheus.informacoes.importacoes.dto.request.DatasheetRequestDto;
 import com.matheus.informacoes.importacoes.dto.response.DatasheetResponseDto;
-import com.matheus.informacoes.importacoes.exception.BadRequestException;
 import com.matheus.informacoes.importacoes.exception.ConflictException;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
 import com.matheus.informacoes.importacoes.mapper.DatasheetMapper;
@@ -22,18 +21,18 @@ public class DatasheetService {
     private final IProdutoRepository produtoRepository;
     private final DatasheetMapper mapper;
 
-    public DatasheetResponseDto criarDatasheet(DatasheetDto datasheetDto){
-        ProdutosEntity produto = produtoRepository.findByIdProduto(datasheetDto.getIdProduto())
+    public DatasheetResponseDto criarDatasheet(DatasheetRequestDto datasheetRequestDto){
+        ProdutosEntity produto = produtoRepository.findByIdProduto(datasheetRequestDto.getIdProduto())
             .orElseThrow(() -> new NotFoundException("O id de produto informado não existe"));
 
-        DatasheetEntity datasheet = datasheetRepository.findById(datasheetDto.getIdProduto())
+        DatasheetEntity datasheet = datasheetRepository.findById(datasheetRequestDto.getIdProduto())
                 .orElse(null);
 
             if (datasheet != null) {
                 throw new ConflictException("O produto já possui um datasheet cadastrado");
             }
 
-        DatasheetEntity entity = mapper.toEntity(datasheetDto);
+        DatasheetEntity entity = mapper.toEntity(datasheetRequestDto);
         entity.setProdutos(produto);
         DatasheetEntity savedEntity = datasheetRepository.save(entity);
         return mapper.toResponse(savedEntity);

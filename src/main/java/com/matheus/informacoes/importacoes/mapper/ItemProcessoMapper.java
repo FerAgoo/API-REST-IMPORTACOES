@@ -1,12 +1,11 @@
 package com.matheus.informacoes.importacoes.mapper;
 
 import com.matheus.informacoes.importacoes.database.model.ItemProcessoEntity;
-import com.matheus.informacoes.importacoes.dto.request.ItemProcessoDto;
+import com.matheus.informacoes.importacoes.dto.request.ItemProcessoRequestDto;
 import com.matheus.informacoes.importacoes.dto.response.ItemProcessoResponseDto;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.Mappings;
-import org.mapstruct.ReportingPolicy;
 
 import java.util.List;
 
@@ -18,7 +17,7 @@ public interface ItemProcessoMapper {
             @Mapping(target = "produtos", ignore = true),
             @Mapping(target = "especificacoesConfiguracao", ignore = true)
     })
-    ItemProcessoEntity toEntity(ItemProcessoDto dto);
+    ItemProcessoEntity toEntity(ItemProcessoRequestDto dto);
 
     @Mappings({
             @Mapping(source = "processo.idProcesso", target = "idProcesso"),

@@ -9,7 +9,7 @@ import lombok.*;
 @AllArgsConstructor
 @ToString
 @Builder
-public class EspecificacaoConfiguracaoDto {
+public class EspecificacaoConfiguracaoRequestDto {
 
     @NotNull
     private String lote;

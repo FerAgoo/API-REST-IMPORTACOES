@@ -1,8 +1,7 @@
 package com.matheus.informacoes.importacoes.controller;
 
-import com.matheus.informacoes.importacoes.dto.request.ItemProcessoDto;
+import com.matheus.informacoes.importacoes.dto.request.ItemProcessoRequestDto;
 import com.matheus.informacoes.importacoes.dto.response.ItemProcessoResponseDto;
-import com.matheus.informacoes.importacoes.exception.NotFoundException;
 import com.matheus.informacoes.importacoes.service.ItemProcessoService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -19,7 +18,7 @@ public class ItemProcessoController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public ItemProcessoResponseDto criarItemProcesso(@Validated @RequestBody ItemProcessoDto itemProcessoDto) {
-        return itemProcessoService.criarItemProcesso(itemProcessoDto);
+    public ItemProcessoResponseDto criarItemProcesso(@Validated @RequestBody ItemProcessoRequestDto itemProcessoRequestDto) {
+        return itemProcessoService.criarItemProcesso(itemProcessoRequestDto);
     }
 }

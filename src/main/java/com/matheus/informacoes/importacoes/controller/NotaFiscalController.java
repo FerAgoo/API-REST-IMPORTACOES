@@ -1,9 +1,7 @@
 package com.matheus.informacoes.importacoes.controller;
 
-import com.matheus.informacoes.importacoes.dto.request.NotaFiscalDto;
+import com.matheus.informacoes.importacoes.dto.request.NotaFiscalRequestDto;
 import com.matheus.informacoes.importacoes.dto.response.NotaFiscalResponseDto;
-import com.matheus.informacoes.importacoes.exception.BadRequestException;
-import com.matheus.informacoes.importacoes.exception.NotFoundException;
 import com.matheus.informacoes.importacoes.service.NotaFiscalService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -21,7 +19,7 @@ public class NotaFiscalController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public NotaFiscalResponseDto criarNotaFiscal(@Valid @RequestBody NotaFiscalDto notaFiscalDto){
-        return notaFiscalService.criarNotaFiscal(notaFiscalDto);
+    public NotaFiscalResponseDto criarNotaFiscal(@Valid @RequestBody NotaFiscalRequestDto notaFiscalRequestDto){
+        return notaFiscalService.criarNotaFiscal(notaFiscalRequestDto);
     }
 }

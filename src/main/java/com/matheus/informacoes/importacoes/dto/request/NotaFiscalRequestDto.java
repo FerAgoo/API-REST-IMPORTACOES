@@ -1,21 +1,22 @@
 package com.matheus.informacoes.importacoes.dto.request;
 
+
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
 
 @Getter
 @Setter
+@ToString
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-@ToString
-public class ProformaInvoiceDto {
+
+public class NotaFiscalRequestDto {
 
     @NotBlank
     private String codigo;
-    @NotNull
-    private Integer Invoice;
+
     @NotNull
     private Integer idProcesso;
 }
