@@ -5,11 +5,12 @@ import com.matheus.informacoes.importacoes.database.model.ProcessoEntity;
 import com.matheus.informacoes.importacoes.database.repository.*;
 import com.matheus.informacoes.importacoes.dto.projection.ItemProcessoProjection;
 import com.matheus.informacoes.importacoes.dto.projection.NotaFiscalProjection;
-import com.matheus.informacoes.importacoes.dto.projection.ProcessoProjection;
 import com.matheus.informacoes.importacoes.dto.projection.ProformaInvoiceProjection;
-import com.matheus.informacoes.importacoes.dto.request.ProcessoDto;
+import com.matheus.informacoes.importacoes.dto.request.ProcessoRequestDto;
+import com.matheus.informacoes.importacoes.dto.response.ProcessoResponseDto;
 import com.matheus.informacoes.importacoes.exception.BadRequestException;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
+import com.matheus.informacoes.importacoes.mapper.ProcessoMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -24,40 +25,35 @@ public class ProcessoService {
     private final IItemProcessoRepository  itemProcessoRepository;
     private final IProformaInvoiceRepository   proformaInvoiceRepository;
     private final INotaFiscalRepository  notaFiscalRepository;
+    private final ProcessoMapper mapper;
 
-    public void criarProcesso(ProcessoDto processoDto) throws BadRequestException, NotFoundException {
-        FabricanteEntity fabricante = fabricanteRepository.findById(processoDto.getFabricante())
+    public ProcessoResponseDto criarProcesso(ProcessoRequestDto processoRequestDto) {
+        FabricanteEntity fabricante = fabricanteRepository.findById(processoRequestDto.getFabricante())
                 .orElseThrow(() -> new NotFoundException("Fabricante nao encontrado"));
 
-
-        ProcessoEntity processo = processoRepository.findByCodigoProcesso(processoDto.getCodigoProcesso())
+        ProcessoEntity processo = processoRepository.findByCodigoProcesso(processoRequestDto.getCodigoProcesso())
                 .orElse(null);
 
         if(processo != null){
             throw new BadRequestException("Codigo do processo ja existe");
         }
 
-        processoRepository.save(ProcessoEntity.builder()
-                        .codigoProcesso(processoDto.getCodigoProcesso())
-                        .modal(processoDto.getModal())
-                        .trade(processoDto.getTrade())
-                        .fabricante(fabricante)
-                        .build());
+
+        ProcessoEntity entity = mapper.toEntity(processoRequestDto);
+        entity.setFabricante(fabricante);
+        ProcessoEntity savedEntity = processoRepository.save(entity);
+        return mapper.toResponse(savedEntity);
     }
-    public ProcessoDto getProcessoByCodigo(String codigoProcesso) throws NotFoundException {
+    public ProcessoResponseDto getProcessoByCodigo(String codigoProcesso) {
          ProcessoEntity processo = processoRepository.findByCodigoProcesso(codigoProcesso)
                 .orElseThrow(() -> new NotFoundException("Processo não encontrado"));
 
-         return ProcessoDto.builder()
-                 .codigoProcesso(processo.getCodigoProcesso())
-                 .modal(processo.getModal())
-                 .trade(processo.getTrade())
-                 .fabricante(processo.getFabricante().getIdFabricante())
-                 .build();
+         return mapper.toResponse(processo);
     }
 
-    public List<ProcessoProjection> getAllProcessos() {
-        return processoRepository.findAllProcessos();
+    public List<ProcessoResponseDto> getAllProcessos() {
+        List<ProcessoEntity> processoEntities = processoRepository.findAll();
+        return mapper.toResponseList(processoEntities);
     }
 
     public List<ItemProcessoProjection> getItensProcesso(Integer idProcesso) throws NotFoundException {

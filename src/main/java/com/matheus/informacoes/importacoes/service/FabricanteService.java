@@ -1,19 +1,19 @@
 package com.matheus.informacoes.importacoes.service;
 
 import com.matheus.informacoes.importacoes.database.model.FabricanteEntity;
-import com.matheus.informacoes.importacoes.database.model.ProdutosEntity;
+import com.matheus.informacoes.importacoes.database.model.ProcessoEntity;
 import com.matheus.informacoes.importacoes.database.repository.IFabricanteRepository;
 import com.matheus.informacoes.importacoes.database.repository.IProcessoRepository;
 import com.matheus.informacoes.importacoes.database.repository.IProdutoRepository;
-import com.matheus.informacoes.importacoes.dto.projection.ProcessoProjection;
-import com.matheus.informacoes.importacoes.dto.projection.ProdutosProjection;
 import com.matheus.informacoes.importacoes.dto.request.FabricanteRequestDto;
 import com.matheus.informacoes.importacoes.dto.response.FabricanteResponseDto;
+import com.matheus.informacoes.importacoes.dto.response.ProcessoResponseDto;
 import com.matheus.informacoes.importacoes.dto.response.ProdutosResponseDto;
 import com.matheus.informacoes.importacoes.exception.BadRequestException;
 import com.matheus.informacoes.importacoes.exception.ConflictException;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
 import com.matheus.informacoes.importacoes.mapper.FabricanteMapper;
+import com.matheus.informacoes.importacoes.mapper.ProcessoMapper;
 import com.matheus.informacoes.importacoes.mapper.ProdutosMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -26,6 +26,7 @@ public class FabricanteService {
 
     private final FabricanteMapper mapper;
     private final ProdutosMapper produtosMapper;
+    private final ProcessoMapper processoMapper;
     private final IFabricanteRepository fabricanteRepository;
     private final IProdutoRepository produtoRepository;
     private final IProcessoRepository processoRepository;
@@ -79,8 +80,9 @@ public class FabricanteService {
         return produtosMapper.toResponseList(produtoRepository.findByFabricante_IdFabricante(idFabricante));
     }
 
-    public List<ProcessoProjection> getProcessosByFabricante(Integer idFabricante) throws NotFoundException {
-        return processoRepository.findByIdFabricante(idFabricante);
+    public List<ProcessoResponseDto> getProcessosByFabricante(Integer idFabricante){
+        List<ProcessoEntity> processosList = processoRepository.findByFabricante_IdFabricante(idFabricante);
+        return processoMapper.toResponseList(processosList);
     }
 
 }

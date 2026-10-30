@@ -11,7 +11,7 @@ import java.math.BigDecimal;
 @NoArgsConstructor
 @ToString
 @Builder
-public class EspecificacaoTecnicaDto {
+public class EspecificacaoTecnicaRequestDto {
 
 
     private BigDecimal pixelModulo;

@@ -11,7 +11,7 @@ import lombok.*;
 @ToString
 @Builder
 
-public class ProcessoDto {
+public class ProcessoRequestDto {
 
     @NotBlank
     private String codigoProcesso;

@@ -3,10 +3,9 @@ package com.matheus.informacoes.importacoes.controller;
 
 import com.matheus.informacoes.importacoes.dto.projection.ItemProcessoProjection;
 import com.matheus.informacoes.importacoes.dto.projection.NotaFiscalProjection;
-import com.matheus.informacoes.importacoes.dto.projection.ProcessoProjection;
 import com.matheus.informacoes.importacoes.dto.projection.ProformaInvoiceProjection;
-import com.matheus.informacoes.importacoes.dto.request.ProcessoDto;
-import com.matheus.informacoes.importacoes.exception.BadRequestException;
+import com.matheus.informacoes.importacoes.dto.request.ProcessoRequestDto;
+import com.matheus.informacoes.importacoes.dto.response.ProcessoResponseDto;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
 import com.matheus.informacoes.importacoes.service.ProcessoService;
 import jakarta.validation.Valid;
@@ -28,19 +27,19 @@ public class ProcessoController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public void criarProcesso(@Valid @RequestBody ProcessoDto processoDto) throws BadRequestException, NotFoundException {
-        processoService.criarProcesso(processoDto);
+    public ProcessoResponseDto criarProcesso(@Valid @RequestBody ProcessoRequestDto processoRequestDto) {
+        return processoService.criarProcesso(processoRequestDto);
     }
 
     @GetMapping("/{codigoProcesso}")
     @ResponseStatus(HttpStatus.OK)
-    public ProcessoDto getProcessoByCodigo(@PathVariable String codigoProcesso) throws NotFoundException {
+    public ProcessoResponseDto getProcessoByCodigo(@PathVariable String codigoProcesso) {
         return processoService.getProcessoByCodigo(codigoProcesso);
     }
 
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
-    public List<ProcessoProjection> getAllProcessos() {
+    public List<ProcessoResponseDto> getAllProcessos() {
         return processoService.getAllProcessos();
     }
 

@@ -1,10 +1,9 @@
 package com.matheus.informacoes.importacoes.controller;
 
 
-import com.matheus.informacoes.importacoes.dto.projection.ProcessoProjection;
-import com.matheus.informacoes.importacoes.dto.projection.ProdutosProjection;
 import com.matheus.informacoes.importacoes.dto.request.FabricanteRequestDto;
 import com.matheus.informacoes.importacoes.dto.response.FabricanteResponseDto;
+import com.matheus.informacoes.importacoes.dto.response.ProcessoResponseDto;
 import com.matheus.informacoes.importacoes.dto.response.ProdutosResponseDto;
 import com.matheus.informacoes.importacoes.exception.BadRequestException;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
@@ -66,7 +65,7 @@ public class FabricanteController {
 
     @GetMapping("/{id}/processos")
     @ResponseStatus(HttpStatus.OK)
-    public List<ProcessoProjection> getProcessosByFabricante(@PathVariable Integer id) throws NotFoundException {
+    public List<ProcessoResponseDto> getProcessosByFabricante(@PathVariable Integer id) throws NotFoundException {
         return fabricanteService.getProcessosByFabricante(id);
     }
 

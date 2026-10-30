@@ -1,12 +1,10 @@
 package com.matheus.informacoes.importacoes.controller;
 
 
-import com.matheus.informacoes.importacoes.database.model.EspecificacaoTecnicaEntity;
-import com.matheus.informacoes.importacoes.database.model.ProdutosEntity;
 import com.matheus.informacoes.importacoes.dto.projection.DatasheetProjection;
 import com.matheus.informacoes.importacoes.dto.projection.EspecificacaoTecnicaProjection;
-import com.matheus.informacoes.importacoes.dto.projection.ProdutosProjection;
-import com.matheus.informacoes.importacoes.dto.request.ProdutosDto;
+import com.matheus.informacoes.importacoes.dto.request.ProdutosRequestDto;
+import com.matheus.informacoes.importacoes.dto.response.EspecificacaoTecnicaResponseDto;
 import com.matheus.informacoes.importacoes.dto.response.ProdutosResponseDto;
 import com.matheus.informacoes.importacoes.exception.BadRequestException;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
@@ -30,8 +28,8 @@ public class ProdutosController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public ProdutosResponseDto criarProduto(@Valid @RequestBody ProdutosDto produtosDto) throws BadRequestException, NotFoundException {
-       return produtosService.criarProduto(produtosDto);
+    public ProdutosResponseDto criarProduto(@Valid @RequestBody ProdutosRequestDto produtosRequestDto) throws BadRequestException, NotFoundException {
+       return produtosService.criarProduto(produtosRequestDto);
     }
 
     @GetMapping
@@ -53,7 +51,7 @@ public class ProdutosController {
 
     @GetMapping("/{id}/especificacao")
     @ResponseStatus(HttpStatus.OK)
-    public EspecificacaoTecnicaProjection getEspecificacao(@PathVariable Integer id) throws NotFoundException {
+    public EspecificacaoTecnicaResponseDto getEspecificacao(@PathVariable Integer id) throws NotFoundException {
         return produtosService.getEspecificacaoTecnica(id);
     }
 

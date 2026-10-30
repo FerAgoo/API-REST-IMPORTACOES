@@ -1,6 +1,7 @@
 package com.matheus.informacoes.importacoes.controller;
 
-import com.matheus.informacoes.importacoes.dto.request.EspecificacaoTecnicaDto;
+import com.matheus.informacoes.importacoes.dto.request.EspecificacaoTecnicaRequestDto;
+import com.matheus.informacoes.importacoes.dto.response.EspecificacaoTecnicaResponseDto;
 import com.matheus.informacoes.importacoes.exception.BadRequestException;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
 import com.matheus.informacoes.importacoes.service.EspecificacaoTecnicaService;
@@ -21,7 +22,7 @@ public class EspecificacaoTecnicaController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public void criarEspecificacaoTecnica(@Valid @RequestBody EspecificacaoTecnicaDto especificacaoTecnicaDto) throws NotFoundException, BadRequestException {
-        especificacaoTecnicaService.criarEspecificacaoTecnica(especificacaoTecnicaDto);
+    public EspecificacaoTecnicaResponseDto criarEspecificacaoTecnica(@Valid @RequestBody EspecificacaoTecnicaRequestDto especificacaoTecnicaRequestDto) {
+        return especificacaoTecnicaService.criarEspecificacaoTecnica(especificacaoTecnicaRequestDto);
     }
 }

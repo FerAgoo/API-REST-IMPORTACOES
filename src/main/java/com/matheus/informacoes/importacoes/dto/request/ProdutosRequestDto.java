@@ -12,7 +12,7 @@ import java.math.BigDecimal;
 @AllArgsConstructor
 @Builder
 @ToString
-public class ProdutosDto {
+public class ProdutosRequestDto {
 
     @NotBlank
     private String codigoAtual;
@@ -24,7 +24,7 @@ public class ProdutosDto {
     private String tipo;
 
     @NotBlank
-    private String tipo_forma;
+    private String tipoForma;
 
     @NotBlank
     private String serie;

@@ -14,7 +14,7 @@ import lombok.*;
 public class EspecificacoesConfiguracaoEntity {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer idEspecificacoesConfiguracao;
 
     @Column(nullable = false)

@@ -16,6 +16,7 @@ public interface EspecificacaoTecnicaProjection {
     String getGrayScale();
     String getContraste();
     String getMaterialGabinete();
+
     Integer getIdProduto();
     String getCodigoAtual();
     String getNomeProduto();
