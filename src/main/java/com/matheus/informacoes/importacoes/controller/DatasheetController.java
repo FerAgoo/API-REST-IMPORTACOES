@@ -1,6 +1,7 @@
 package com.matheus.informacoes.importacoes.controller;
 
 import com.matheus.informacoes.importacoes.dto.request.DatasheetDto;
+import com.matheus.informacoes.importacoes.dto.response.DatasheetResponseDto;
 import com.matheus.informacoes.importacoes.exception.BadRequestException;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
 import com.matheus.informacoes.importacoes.service.DatasheetService;
@@ -20,8 +21,8 @@ public class DatasheetController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public void criarDatasheet(@Valid @RequestBody DatasheetDto datasheetDto) throws NotFoundException, BadRequestException {
-        datasheetService.criarDatasheet(datasheetDto);
+    public DatasheetResponseDto criarDatasheet(@Valid @RequestBody DatasheetDto datasheetDto) {
+        return datasheetService.criarDatasheet(datasheetDto);
     }
 
 }

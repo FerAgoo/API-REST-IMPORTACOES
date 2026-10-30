@@ -1,5 +1,6 @@
 package com.matheus.informacoes.importacoes.service;
 
+import com.matheus.informacoes.importacoes.database.model.DatasheetEntity;
 import com.matheus.informacoes.importacoes.database.model.EspecificacaoTecnicaEntity;
 import com.matheus.informacoes.importacoes.database.model.FabricanteEntity;
 import com.matheus.informacoes.importacoes.database.model.ProdutosEntity;
@@ -8,13 +9,13 @@ import com.matheus.informacoes.importacoes.database.repository.IEspecificacaoTec
 import com.matheus.informacoes.importacoes.database.repository.IFabricanteRepository;
 import com.matheus.informacoes.importacoes.database.repository.IProdutoRepository;
 import com.matheus.informacoes.importacoes.database.specification.ProdutoSpecification;
-import com.matheus.informacoes.importacoes.dto.projection.DatasheetProjection;
-import com.matheus.informacoes.importacoes.dto.projection.EspecificacaoTecnicaProjection;
 import com.matheus.informacoes.importacoes.dto.request.ProdutosRequestDto;
+import com.matheus.informacoes.importacoes.dto.response.DatasheetResponseDto;
 import com.matheus.informacoes.importacoes.dto.response.EspecificacaoTecnicaResponseDto;
 import com.matheus.informacoes.importacoes.dto.response.ProdutosResponseDto;
-import com.matheus.informacoes.importacoes.exception.BadRequestException;
+import com.matheus.informacoes.importacoes.exception.ConflictException;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
+import com.matheus.informacoes.importacoes.mapper.DatasheetMapper;
 import com.matheus.informacoes.importacoes.mapper.EspecificacaoTecnicaMapper;
 import com.matheus.informacoes.importacoes.mapper.ProdutosMapper;
 import lombok.AllArgsConstructor;
@@ -33,6 +34,7 @@ public class ProdutosService {
     private final IDatasheetRepository datasheetRepository;
     private final ProdutosMapper mapper;
     private final EspecificacaoTecnicaMapper especificacaoTecnicaMapper;
+    private final DatasheetMapper datasheetMapper;
 
     public ProdutosResponseDto criarProduto(ProdutosRequestDto produtosRequestDto) {
         FabricanteEntity fabricante = fabricanteRepository.findById(produtosRequestDto.getId_fabricante())
@@ -42,7 +44,7 @@ public class ProdutosService {
                 .orElse(null);
 
         if (produtoEntity != null) {
-            throw new BadRequestException("Codigo do produto já existente");
+            throw new ConflictException("Codigo do produto já existente");
         }
 
         ProdutosEntity entity = mapper.toEntity(produtosRequestDto);
@@ -74,13 +76,13 @@ public class ProdutosService {
         return especificacaoTecnicaMapper.toResponse(especificacaoTecnica);
     }
 
-    public DatasheetProjection getDatasheet(Integer id) throws NotFoundException {
+    public DatasheetResponseDto getDatasheet(Integer id) {
         ProdutosEntity produto = produtoRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Produto não existente"));
 
-        DatasheetProjection datasheet = datasheetRepository.findProjectedByProdutos(produto.getIdProduto())
+        DatasheetEntity datasheet = datasheetRepository.findByProdutos_IdProduto(produto.getIdProduto())
                 .orElseThrow(() -> new NotFoundException("O produto não possui Datasheet cadastrado"));
 
-        return datasheet;
+        return datasheetMapper.toResponse(datasheet);
     }
 }

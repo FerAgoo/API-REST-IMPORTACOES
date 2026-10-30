@@ -1,9 +1,8 @@
 package com.matheus.informacoes.importacoes.controller;
 
 
-import com.matheus.informacoes.importacoes.dto.projection.DatasheetProjection;
-import com.matheus.informacoes.importacoes.dto.projection.EspecificacaoTecnicaProjection;
 import com.matheus.informacoes.importacoes.dto.request.ProdutosRequestDto;
+import com.matheus.informacoes.importacoes.dto.response.DatasheetResponseDto;
 import com.matheus.informacoes.importacoes.dto.response.EspecificacaoTecnicaResponseDto;
 import com.matheus.informacoes.importacoes.dto.response.ProdutosResponseDto;
 import com.matheus.informacoes.importacoes.exception.BadRequestException;
@@ -57,7 +56,7 @@ public class ProdutosController {
 
     @GetMapping("/{id}/datasheet")
     @ResponseStatus(HttpStatus.OK)
-    public DatasheetProjection getDatasheet(@PathVariable Integer id) throws NotFoundException {
+    public DatasheetResponseDto getDatasheet(@PathVariable Integer id) throws NotFoundException {
         return produtosService.getDatasheet(id);
     }
 

@@ -9,6 +9,7 @@ import com.matheus.informacoes.importacoes.dto.projection.ProformaInvoiceProject
 import com.matheus.informacoes.importacoes.dto.request.ProcessoRequestDto;
 import com.matheus.informacoes.importacoes.dto.response.ProcessoResponseDto;
 import com.matheus.informacoes.importacoes.exception.BadRequestException;
+import com.matheus.informacoes.importacoes.exception.ConflictException;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
 import com.matheus.informacoes.importacoes.mapper.ProcessoMapper;
 import lombok.RequiredArgsConstructor;
@@ -35,7 +36,7 @@ public class ProcessoService {
                 .orElse(null);
 
         if(processo != null){
-            throw new BadRequestException("Codigo do processo ja existe");
+            throw new ConflictException("Codigo do processo ja existe");
         }
 
 
