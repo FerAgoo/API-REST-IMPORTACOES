@@ -12,6 +12,7 @@ import com.matheus.informacoes.importacoes.database.specification.ProdutoSpecifi
 import com.matheus.informacoes.importacoes.dto.request.ProdutosRequestDto;
 import com.matheus.informacoes.importacoes.dto.response.DatasheetResponseDto;
 import com.matheus.informacoes.importacoes.dto.response.EspecificacaoTecnicaResponseDto;
+import com.matheus.informacoes.importacoes.dto.response.ProdutosCompletoResponseDto;
 import com.matheus.informacoes.importacoes.dto.response.ProdutosResponseDto;
 import com.matheus.informacoes.importacoes.exception.ConflictException;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
@@ -84,5 +85,24 @@ public class ProdutosService {
                 .orElseThrow(() -> new NotFoundException("O produto não possui Datasheet cadastrado"));
 
         return datasheetMapper.toResponse(datasheet);
+    }
+
+    public ProdutosCompletoResponseDto getCompleto(Integer id) {
+        ProdutosEntity produto = produtoRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Produto não existente"));
+
+        DatasheetEntity datasheet = datasheetRepository.findByProdutos_IdProduto(produto.getIdProduto())
+                .orElse(null);
+
+        EspecificacaoTecnicaEntity especificacaoTecnica = especificacaoTecnicaRepository.findByProdutos_IdProduto(produto.getIdProduto())
+                .orElse(null);
+        
+            ProdutosCompletoResponseDto completo = ProdutosCompletoResponseDto.builder()
+                .produtos(mapper.toResponse(produto))
+                .datasheet(datasheetMapper.toResponse(datasheet))
+                .especificacaoTecnica(especificacaoTecnicaMapper.toResponse(especificacaoTecnica))
+                .build();
+
+            return completo;
     }
 }
