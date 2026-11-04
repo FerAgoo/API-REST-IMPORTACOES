@@ -5,6 +5,7 @@ import com.matheus.informacoes.importacoes.dto.request.ProdutosRequestDto;
 import com.matheus.informacoes.importacoes.dto.response.ProdutosResponseDto;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
 
 
 import java.util.List;
@@ -20,6 +21,8 @@ public interface ProdutosMapper {
 
     @Mapping(source = "fabricante.nome", target = "nomeFabricante")
     List<ProdutosResponseDto> toResponseList(List<ProdutosEntity> entity);
+
+    void updateEntity(ProdutosRequestDto dto, @MappingTarget ProdutosEntity entity);
 
 
 }

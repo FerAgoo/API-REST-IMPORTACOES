@@ -3,10 +3,7 @@ package com.matheus.informacoes.importacoes.mapper;
 import com.matheus.informacoes.importacoes.database.model.EspecificacaoTecnicaEntity;
 import com.matheus.informacoes.importacoes.dto.request.EspecificacaoTecnicaRequestDto;
 import com.matheus.informacoes.importacoes.dto.response.EspecificacaoTecnicaResponseDto;
-import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
-import org.mapstruct.Mappings;
-import org.mapstruct.ReportingPolicy;
+import org.mapstruct.*;
 
 import java.util.List;
 
@@ -29,4 +26,8 @@ public interface EspecificacaoTecnicaMapper {
             @Mapping(source = "produtos.idProduto", target = "idProduto")
     })
     List<EspecificacaoTecnicaResponseDto> toResponseList(List<EspecificacaoTecnicaEntity> entity);
+
+    @Mapping(target = "produtos", ignore = true)
+    @Mapping(target = "idEspecificacaoTecnica", ignore = true)
+    void updateEntity(EspecificacaoTecnicaRequestDto dto, @MappingTarget EspecificacaoTecnicaEntity entity);
 }

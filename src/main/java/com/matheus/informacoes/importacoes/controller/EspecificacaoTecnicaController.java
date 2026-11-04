@@ -11,6 +11,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/v1/especificacaotecnica")
 @RequiredArgsConstructor
@@ -20,9 +22,15 @@ public class EspecificacaoTecnicaController {
 
     private final EspecificacaoTecnicaService  especificacaoTecnicaService;
 
-    @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
-    public EspecificacaoTecnicaResponseDto criarEspecificacaoTecnica(@Valid @RequestBody EspecificacaoTecnicaRequestDto especificacaoTecnicaRequestDto) {
-        return especificacaoTecnicaService.criarEspecificacaoTecnica(especificacaoTecnicaRequestDto);
+    @GetMapping
+    @ResponseStatus(HttpStatus.OK)
+    public List<EspecificacaoTecnicaResponseDto> getEspecificacoes() {
+        return especificacaoTecnicaService.getEspecificacaoTecnica();
+    }
+
+    @GetMapping("/{id}")
+    @ResponseStatus(HttpStatus.OK)
+    public EspecificacaoTecnicaResponseDto getEspecificacaoTecnicaById(@PathVariable Integer id){
+        return especificacaoTecnicaService.getEspecificacaoTecnicaById(id);
     }
 }

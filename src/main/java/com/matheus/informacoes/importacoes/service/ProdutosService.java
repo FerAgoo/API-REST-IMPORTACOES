@@ -96,7 +96,7 @@ public class ProdutosService {
 
         EspecificacaoTecnicaEntity especificacaoTecnica = especificacaoTecnicaRepository.findByProdutos_IdProduto(produto.getIdProduto())
                 .orElse(null);
-        
+
             ProdutosCompletoResponseDto completo = ProdutosCompletoResponseDto.builder()
                 .produtos(mapper.toResponse(produto))
                 .datasheet(datasheetMapper.toResponse(datasheet))
@@ -104,5 +104,16 @@ public class ProdutosService {
                 .build();
 
             return completo;
+    }
+
+    public ProdutosResponseDto atualizar(Integer id, ProdutosRequestDto produtosRequestDto) {
+        ProdutosEntity produtos = produtoRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Produto não encontrado"));
+
+        mapper.updateEntity(produtosRequestDto, produtos);
+
+        ProdutosEntity produtoAtualizado = produtoRepository.save(produtos);
+        ProdutosEntity  savedEntity = produtoRepository.save(produtoAtualizado);
+        return mapper.toResponse(savedEntity);
     }
 }

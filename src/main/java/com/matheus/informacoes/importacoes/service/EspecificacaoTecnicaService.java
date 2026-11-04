@@ -12,6 +12,10 @@ import com.matheus.informacoes.importacoes.exception.NotFoundException;
 import com.matheus.informacoes.importacoes.mapper.EspecificacaoTecnicaMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.PathVariable;
+
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -21,21 +25,33 @@ public class EspecificacaoTecnicaService {
     private final IProdutoRepository produtoRepository;
     private final EspecificacaoTecnicaMapper mapper;
 
-    public EspecificacaoTecnicaResponseDto criarEspecificacaoTecnica(EspecificacaoTecnicaRequestDto especificacaoTecnicaRequestDto) {
+    @Transactional
+    public EspecificacaoTecnicaResponseDto criarOuAtualizar(Integer idProduto, EspecificacaoTecnicaRequestDto dto) {
 
-        ProdutosEntity produto = produtoRepository.findById(especificacaoTecnicaRequestDto.getIdProduto())
+        ProdutosEntity produto = produtoRepository.findById(idProduto)
                 .orElseThrow(() -> new NotFoundException("O Id do produto informado não existe"));
 
-        EspecificacaoTecnicaEntity especificacaoTecnica = especificacaoTecnicaRepository.findById(especificacaoTecnicaRequestDto.getIdProduto())
-                        .orElse(null);
+        EspecificacaoTecnicaEntity entity = especificacaoTecnicaRepository.findByProdutos_IdProduto(idProduto)
+                .orElseGet(() -> {
+                    EspecificacaoTecnicaEntity nova = new EspecificacaoTecnicaEntity();
+                    nova.setProdutos(produto);
+                    return nova;
+                });
 
-        if (especificacaoTecnica != null) {
-            throw new ConflictException(" O Produto já possui uma especificação técnica");
-        }
+        mapper.updateEntity(dto, entity);
 
-        EspecificacaoTecnicaEntity entity = mapper.toEntity(especificacaoTecnicaRequestDto);
-        entity.setProdutos(produto);
-        EspecificacaoTecnicaEntity savedEntity =  especificacaoTecnicaRepository.save(entity);
+        EspecificacaoTecnicaEntity savedEntity = especificacaoTecnicaRepository.save(entity);
         return mapper.toResponse(savedEntity);
+    }
+
+    public List<EspecificacaoTecnicaResponseDto> getEspecificacaoTecnica(){
+        List<EspecificacaoTecnicaEntity> especificacaoTecnica = especificacaoTecnicaRepository.findAll();
+        return mapper.toResponseList(especificacaoTecnica);
+    }
+
+    public EspecificacaoTecnicaResponseDto getEspecificacaoTecnicaById(Integer id){
+        EspecificacaoTecnicaEntity especificacaoTecnica = especificacaoTecnicaRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Especificacao tecnica nao encontrada"));
+        return mapper.toResponse(especificacaoTecnica);
     }
 }

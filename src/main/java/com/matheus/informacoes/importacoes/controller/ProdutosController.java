@@ -1,19 +1,21 @@
 package com.matheus.informacoes.importacoes.controller;
 
 
+import com.matheus.informacoes.importacoes.dto.request.EspecificacaoTecnicaRequestDto;
 import com.matheus.informacoes.importacoes.dto.request.ProdutosRequestDto;
 import com.matheus.informacoes.importacoes.dto.response.DatasheetResponseDto;
 import com.matheus.informacoes.importacoes.dto.response.EspecificacaoTecnicaResponseDto;
 import com.matheus.informacoes.importacoes.dto.response.ProdutosCompletoResponseDto;
 import com.matheus.informacoes.importacoes.dto.response.ProdutosResponseDto;
-import com.matheus.informacoes.importacoes.exception.BadRequestException;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
+import com.matheus.informacoes.importacoes.service.EspecificacaoTecnicaService;
 import com.matheus.informacoes.importacoes.service.ProdutosService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+
 
 import java.util.List;
 
@@ -24,6 +26,7 @@ import java.util.List;
 public class ProdutosController {
 
     private final ProdutosService produtosService;
+    private final EspecificacaoTecnicaService especificacaoTecnicaService;
 
 
     @PostMapping
@@ -67,5 +70,14 @@ public class ProdutosController {
         return produtosService.getCompleto(id);
     }
 
+    @PutMapping("/{id}")
+    @ResponseStatus(HttpStatus.OK)
+    public ProdutosResponseDto atualizarProduto(@PathVariable Integer id, @Valid @RequestBody ProdutosRequestDto produtosRequestDto){
+        return produtosService.atualizar(id, produtosRequestDto);
+    }
 
+    @PutMapping("/{id}/especificacaotecnica")
+    public EspecificacaoTecnicaResponseDto criarOuAtualizar(@PathVariable Integer id, @Valid @RequestBody EspecificacaoTecnicaRequestDto dto) {
+        return especificacaoTecnicaService.criarOuAtualizar(id, dto);
+    }
 }
