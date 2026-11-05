@@ -1,11 +1,9 @@
 package com.matheus.informacoes.importacoes.controller;
 
 
+import com.matheus.informacoes.importacoes.database.model.ProcessoEntity;
 import com.matheus.informacoes.importacoes.dto.request.ProcessoRequestDto;
-import com.matheus.informacoes.importacoes.dto.response.ItemProcessoResponseDto;
-import com.matheus.informacoes.importacoes.dto.response.NotaFiscalResponseDto;
-import com.matheus.informacoes.importacoes.dto.response.ProcessoResponseDto;
-import com.matheus.informacoes.importacoes.dto.response.ProformaInvoiceResponseDto;
+import com.matheus.informacoes.importacoes.dto.response.*;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
 import com.matheus.informacoes.importacoes.service.ProcessoService;
 import jakarta.validation.Valid;
@@ -39,8 +37,12 @@ public class ProcessoController {
 
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
-    public List<ProcessoResponseDto> getAllProcessos() {
-        return processoService.getAllProcessos();
+    public List<ProcessoResponseDto> listar(
+            @RequestParam(value = "id_Fabricante", required = false) Integer idFabricante,
+            @RequestParam(value = "modal", required = false) String modal,
+            @RequestParam(value = "trade", required = false) String trade) {
+
+        return processoService.listar(idFabricante, modal, trade);
     }
 
     @GetMapping("/{id}/itens")
@@ -60,4 +62,5 @@ public class ProcessoController {
     public List<NotaFiscalResponseDto> getNotafiscal(@PathVariable Integer id){
         return processoService.getNotas(id);
     }
+
 }

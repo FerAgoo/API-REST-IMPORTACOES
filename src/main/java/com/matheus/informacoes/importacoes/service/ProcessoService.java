@@ -2,11 +2,10 @@ package com.matheus.informacoes.importacoes.service;
 
 import com.matheus.informacoes.importacoes.database.model.*;
 import com.matheus.informacoes.importacoes.database.repository.*;
+import com.matheus.informacoes.importacoes.database.specification.ProcessoSpecification;
+import com.matheus.informacoes.importacoes.database.specification.ProdutoSpecification;
 import com.matheus.informacoes.importacoes.dto.request.ProcessoRequestDto;
-import com.matheus.informacoes.importacoes.dto.response.ItemProcessoResponseDto;
-import com.matheus.informacoes.importacoes.dto.response.NotaFiscalResponseDto;
-import com.matheus.informacoes.importacoes.dto.response.ProcessoResponseDto;
-import com.matheus.informacoes.importacoes.dto.response.ProformaInvoiceResponseDto;
+import com.matheus.informacoes.importacoes.dto.response.*;
 import com.matheus.informacoes.importacoes.exception.ConflictException;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
 import com.matheus.informacoes.importacoes.mapper.ItemProcessoMapper;
@@ -14,6 +13,7 @@ import com.matheus.informacoes.importacoes.mapper.NotaFiscalMapper;
 import com.matheus.informacoes.importacoes.mapper.ProcessoMapper;
 import com.matheus.informacoes.importacoes.mapper.ProformaInvoiceMapper;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -43,22 +43,17 @@ public class ProcessoService {
             throw new ConflictException("Codigo do processo ja existe");
         }
 
-
         ProcessoEntity entity = mapper.toEntity(processoRequestDto);
         entity.setFabricante(fabricante);
         ProcessoEntity savedEntity = processoRepository.save(entity);
         return mapper.toResponse(savedEntity);
     }
+
     public ProcessoResponseDto getProcessoByCodigo(String codigoProcesso) {
          ProcessoEntity processo = processoRepository.findByCodigoProcesso(codigoProcesso)
                 .orElseThrow(() -> new NotFoundException("Processo não encontrado"));
 
          return mapper.toResponse(processo);
-    }
-
-    public List<ProcessoResponseDto> getAllProcessos() {
-        List<ProcessoEntity> processoEntities = processoRepository.findAll();
-        return mapper.toResponseList(processoEntities);
     }
 
     public List<ItemProcessoResponseDto> getItensProcesso(Integer idProcesso) {
@@ -84,6 +79,14 @@ public class ProcessoService {
 
         List<NotaFiscalEntity> notaFiscal = notaFiscalRepository.findByProcesso_IdProcesso(processo.getIdProcesso());
         return notaFiscalMapper.toResponseList(notaFiscal);
+    }
+
+    public List<ProcessoResponseDto> listar(Integer idFabricante, String modal, String trade) {
+        Specification<ProcessoEntity> spec = ProcessoSpecification.comFiltros(idFabricante, modal, trade);
+
+        List<ProcessoEntity> processos = processoRepository.findAll(spec);
+
+        return mapper.toResponseList(processos);
     }
 
 }

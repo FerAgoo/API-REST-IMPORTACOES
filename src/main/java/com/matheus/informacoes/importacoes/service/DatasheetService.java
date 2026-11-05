@@ -13,6 +13,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 
@@ -39,5 +42,16 @@ public class DatasheetService {
 
         DatasheetEntity savedEntity = datasheetRepository.save(entity);
         return mapper.toResponse(savedEntity);
+    }
+
+    public List<DatasheetResponseDto> getDatasheet(){
+        List<DatasheetEntity> datasheetList = datasheetRepository.findAll();
+        return mapper.toResponseList(datasheetList);
+    }
+
+    public DatasheetResponseDto getDatasheetById(Integer id){
+        DatasheetEntity datasheetEntity = datasheetRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("O datasheet com id informado não existe"));
+        return mapper.toResponse(datasheetEntity);
     }
 }

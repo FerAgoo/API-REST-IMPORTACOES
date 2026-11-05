@@ -10,7 +10,7 @@ public class ProdutoSpecification {
                 Integer idFabricante, String tipo, String codigoAtual) {
 
             return (root, query, cb) -> {
-                // Evita duplicar o fetch em queries de count (Specification é reusada p/ paginação)
+
                 if (Long.class != query.getResultType() && long.class != query.getResultType()) {
                     root.fetch("fabricante", JoinType.INNER);
                 }
@@ -34,5 +34,8 @@ public class ProdutoSpecification {
 
                 return predicates;
             };
+
+
+
         }
 }
