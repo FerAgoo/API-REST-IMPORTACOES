@@ -15,12 +15,4 @@ import org.springframework.web.bind.annotation.*;
 @Validated
 public class DatasheetController {
 
-    private final DatasheetService datasheetService;
-
-    @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
-    public DatasheetResponseDto criarDatasheet(@Valid @RequestBody DatasheetRequestDto datasheetRequestDto) {
-        return datasheetService.criarDatasheet(datasheetRequestDto);
-    }
-
 }

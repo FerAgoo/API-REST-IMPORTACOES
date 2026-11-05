@@ -41,7 +41,4 @@ public class DatasheetRequestDto {
 
     @NotNull
     private String dsPesoM2;
-
-    @NotNull
-    private Integer idProduto;
 }

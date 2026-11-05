@@ -1,6 +1,7 @@
 package com.matheus.informacoes.importacoes.controller;
 
 
+import com.matheus.informacoes.importacoes.dto.request.DatasheetRequestDto;
 import com.matheus.informacoes.importacoes.dto.request.EspecificacaoTecnicaRequestDto;
 import com.matheus.informacoes.importacoes.dto.request.ProdutosRequestDto;
 import com.matheus.informacoes.importacoes.dto.response.DatasheetResponseDto;
@@ -8,6 +9,7 @@ import com.matheus.informacoes.importacoes.dto.response.EspecificacaoTecnicaResp
 import com.matheus.informacoes.importacoes.dto.response.ProdutosCompletoResponseDto;
 import com.matheus.informacoes.importacoes.dto.response.ProdutosResponseDto;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
+import com.matheus.informacoes.importacoes.service.DatasheetService;
 import com.matheus.informacoes.importacoes.service.EspecificacaoTecnicaService;
 import com.matheus.informacoes.importacoes.service.ProdutosService;
 import jakarta.validation.Valid;
@@ -27,6 +29,7 @@ public class ProdutosController {
 
     private final ProdutosService produtosService;
     private final EspecificacaoTecnicaService especificacaoTecnicaService;
+    private final DatasheetService datasheetService;
 
 
     @PostMapping
@@ -79,5 +82,10 @@ public class ProdutosController {
     @PutMapping("/{id}/especificacaotecnica")
     public EspecificacaoTecnicaResponseDto criarOuAtualizar(@PathVariable Integer id, @Valid @RequestBody EspecificacaoTecnicaRequestDto dto) {
         return especificacaoTecnicaService.criarOuAtualizar(id, dto);
+    }
+
+    @PutMapping("/{id}/datasheet")
+    public DatasheetResponseDto criarOuAtualizar(@PathVariable Integer id, @Valid @RequestBody DatasheetRequestDto dto) {
+        return datasheetService.criarOuAtualizar(id, dto);
     }
 }

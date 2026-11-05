@@ -5,6 +5,7 @@ import com.matheus.informacoes.importacoes.dto.request.DatasheetRequestDto;
 import com.matheus.informacoes.importacoes.dto.response.DatasheetResponseDto;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
 import org.mapstruct.Mappings;
 
 import java.util.List;
@@ -26,4 +27,8 @@ public interface DatasheetMapper {
             @Mapping(source = "produtos.codigoAtual", target = "codigoAtual")
     })
     List<DatasheetResponseDto> toResponseList(List<DatasheetEntity> entities);
+
+    @Mapping(target = "produtos", ignore = true)
+    @Mapping(target = "idDatasheet", ignore = true)
+    void updateEntity(DatasheetRequestDto dto, @MappingTarget DatasheetEntity entity);
 }

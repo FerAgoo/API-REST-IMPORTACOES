@@ -11,6 +11,7 @@ import com.matheus.informacoes.importacoes.exception.NotFoundException;
 import com.matheus.informacoes.importacoes.mapper.DatasheetMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
@@ -21,19 +22,21 @@ public class DatasheetService {
     private final IProdutoRepository produtoRepository;
     private final DatasheetMapper mapper;
 
-    public DatasheetResponseDto criarDatasheet(DatasheetRequestDto datasheetRequestDto){
-        ProdutosEntity produto = produtoRepository.findByIdProduto(datasheetRequestDto.getIdProduto())
-            .orElseThrow(() -> new NotFoundException("O id de produto informado não existe"));
+    @Transactional
+    public DatasheetResponseDto criarOuAtualizar(Integer id, DatasheetRequestDto dto) {
 
-        DatasheetEntity datasheet = datasheetRepository.findById(datasheetRequestDto.getIdProduto())
-                .orElse(null);
+        ProdutosEntity produto = produtoRepository.findByIdProduto(id)
+                .orElseThrow(() -> new NotFoundException("O id de produto informado não existe"));
 
-            if (datasheet != null) {
-                throw new ConflictException("O produto já possui um datasheet cadastrado");
-            }
+        DatasheetEntity entity = datasheetRepository.findByProdutos_IdProduto(id)
+                .orElseGet(() -> {
+                    DatasheetEntity nova = new DatasheetEntity();
+                    nova.setProdutos(produto);
+                    return nova;
+                });
 
-        DatasheetEntity entity = mapper.toEntity(datasheetRequestDto);
-        entity.setProdutos(produto);
+        mapper.updateEntity(dto, entity);
+
         DatasheetEntity savedEntity = datasheetRepository.save(entity);
         return mapper.toResponse(savedEntity);
     }
