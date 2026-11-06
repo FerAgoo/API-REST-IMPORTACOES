@@ -89,4 +89,42 @@ public class ProcessoService {
         return mapper.toResponseList(processos);
     }
 
+    public ProcessoResponseDto atualizar(ProcessoRequestDto processoRequestDto, Integer id) {
+        ProcessoEntity processo = processoRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Id do processo não encontrado"));
+
+        FabricanteEntity fabricante = fabricanteRepository.findById(processoRequestDto.getFabricante())
+                .orElseThrow(() -> new NotFoundException("Id do fabricante não encontrado"));
+
+        mapper.updateEntity(processoRequestDto, processo);
+        processo.setFabricante(fabricante);
+        ProcessoEntity processoAtualizado = processoRepository.save(processo);
+        ProcessoEntity savedEntity = processoRepository.save(processoAtualizado);
+        return mapper.toResponse(savedEntity);
+    }
+
+    public ProcessoCompletoResponseDto getProcessoCompleto(Integer idProcesso) {
+        ProcessoCompletoResponseDto processoCompletoResponseDto = new ProcessoCompletoResponseDto();
+
+        ProcessoEntity processo = processoRepository.findById(idProcesso)
+                .orElseThrow(() -> new NotFoundException("Id do processo não encontrado"));
+
+        List<ItemProcessoEntity> item = itemProcessoRepository.findByProcesso_IdProcesso(idProcesso);
+
+        List<NotaFiscalEntity> notaFiscal = notaFiscalRepository.findByProcesso_IdProcesso(idProcesso);
+
+        List<ProformaInvoiceEntity> proformaInvoice = proformaInvoiceRepository.findByProcesso_IdProcesso(idProcesso);
+
+        processoCompletoResponseDto = processoCompletoResponseDto.builder()
+                .processo(mapper.toResponse(processo))
+                .item(itemProcessoMapper.toResponseList(item))
+                .proformaInvoice(proformaInvoiceMapper.toResponseList(proformaInvoice))
+                .notaFiscal(notaFiscalMapper.toResponseList(notaFiscal))
+                .build();
+
+        return processoCompletoResponseDto;
+
+
+    }
+
 }

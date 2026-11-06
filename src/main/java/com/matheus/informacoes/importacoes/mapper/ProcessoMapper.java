@@ -5,6 +5,7 @@ import com.matheus.informacoes.importacoes.dto.request.ProcessoRequestDto;
 import com.matheus.informacoes.importacoes.dto.response.ProcessoResponseDto;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
 import org.mapstruct.ReportingPolicy;
 
 import java.util.List;
@@ -20,5 +21,8 @@ public interface ProcessoMapper {
 
     @Mapping(source = "fabricante.nome", target = "nomeFabricante")
     List<ProcessoResponseDto> toResponseList(List<ProcessoEntity> entity);
+
+    @Mapping(target = "fabricante", ignore = true)
+    void updateEntity(ProcessoRequestDto dto, @MappingTarget ProcessoEntity entity);
 
 }

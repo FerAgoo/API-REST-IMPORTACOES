@@ -25,6 +25,7 @@ public interface ItemProcessoMapper {
             @Mapping(source = "produtos.codigoAtual", target = "codigoAtual"),
             @Mapping(source = "produtos.idProduto", target = "idProduto"),
             @Mapping(source = "produtos.nome", target = "nomeProduto"),
+            @Mapping(source = "iditem", target = "idItem")
     })
     ItemProcessoResponseDto toResponse(ItemProcessoEntity entity);
 
@@ -34,6 +35,7 @@ public interface ItemProcessoMapper {
             @Mapping(source = "produtos.codigoAtual", target = "codigoAtual"),
             @Mapping(source = "produtos.idProduto", target = "idProduto"),
             @Mapping(source = "produtos.nome", target = "nomeProduto"),
+            @Mapping(source = "iditem", target = "idItem")
     })
     List<ItemProcessoResponseDto> toResponseList(List<ItemProcessoEntity> dto);
 }

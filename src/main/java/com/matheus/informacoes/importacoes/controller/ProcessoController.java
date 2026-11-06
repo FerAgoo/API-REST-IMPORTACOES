@@ -1,10 +1,7 @@
 package com.matheus.informacoes.importacoes.controller;
 
-
-import com.matheus.informacoes.importacoes.database.model.ProcessoEntity;
 import com.matheus.informacoes.importacoes.dto.request.ProcessoRequestDto;
 import com.matheus.informacoes.importacoes.dto.response.*;
-import com.matheus.informacoes.importacoes.exception.NotFoundException;
 import com.matheus.informacoes.importacoes.service.ProcessoService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -57,10 +54,21 @@ public class ProcessoController {
         return processoService.getProformas(id);
     }
 
+    @GetMapping("/{id}/completo")
+    @ResponseStatus(HttpStatus.OK)
+    public ProcessoCompletoResponseDto getProcessoCompleto(@PathVariable Integer id) {
+        return processoService.getProcessoCompleto(id);
+    }
+
     @GetMapping("/{id}/notafiscal")
     @ResponseStatus(HttpStatus.OK)
     public List<NotaFiscalResponseDto> getNotafiscal(@PathVariable Integer id){
         return processoService.getNotas(id);
     }
 
+    @PutMapping("/{id}")
+    @ResponseStatus(HttpStatus.OK)
+    public ProcessoResponseDto atualizarProcesso(@PathVariable Integer id, @RequestBody ProcessoRequestDto processoRequestDto) {
+        return processoService.atualizar(processoRequestDto, id);
+    }
 }
