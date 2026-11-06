@@ -27,11 +27,17 @@ A aplicação expõe os seguintes recursos e métodos HTTP sob o prefixo `/v1`:
 
 ### 1. Processos (`/v1/processo`)
 - `POST /v1/processo` - Cadastro de um novo processo de importação.
-- `GET /v1/processo` - Listagem de todos os processos.
+- `GET /v1/processo` - Listagem de processos (com filtros opcionais: `id_Fabricante`, `modal`, `trade`).
 - `GET /v1/processo/{codigoProcesso}` - Consulta de processo por código.
 - `GET /v1/processo/{id}/itens` - Lista os itens vinculados ao processo.
 - `GET /v1/processo/{id}/invoice` - Lista as faturas pró-forma do processo.
 - `GET /v1/processo/{id}/notafiscal` - Lista as notas fiscais do processo.
+- `GET /v1/processo/{id}/completo` - Retorna o processo com seus itens, faturas pró-forma e notas fiscais em uma única resposta.
+- `PUT /v1/processo/{id}` - Atualização de um processo existente.
+
+> Os filtros `modal` e `trade` não diferenciam maiúsculas de minúsculas. Os filtros podem ser combinados; sem nenhum filtro, todos os processos são retornados.
+>
+> Exemplo: `GET /v1/processo?id_Fabricante=1&modal=aereo`
 
 ### 2. Fabricantes (`/v1/fabricante`)
 - `POST /v1/fabricante` - Cadastro de um novo fabricante.
@@ -48,6 +54,10 @@ A aplicação expõe os seguintes recursos e métodos HTTP sob o prefixo `/v1`:
 - `GET /v1/produtos/{id}` - Busca de produto por ID.
 - `GET /v1/produtos/{id}/especificacao` - Consulta a especificação técnica do produto.
 - `GET /v1/produtos/{id}/datasheet` - Consulta o datasheet do produto.
+- `GET /v1/produtos/{id}/completo` - Retorna o produto com especificação técnica e datasheet em uma única resposta.
+- `PUT /v1/produtos/{id}` - Atualização de um produto existente.
+- `PUT /v1/produtos/{id}/especificacaotecnica` - Cria ou atualiza a especificação técnica do produto.
+- `PUT /v1/produtos/{id}/datasheet` - Cria ou atualiza o datasheet do produto.
 
 ### 4. Itens de Processo (`/v1/itemprocesso`)
 - `POST /v1/itemprocesso` - Cadastro e gerenciamento de item de processo.
@@ -59,20 +69,27 @@ A aplicação expõe os seguintes recursos e métodos HTTP sob o prefixo `/v1`:
 - `POST /v1/notafiscal` - Cadastro de nota fiscal de importação.
 
 ### 7. Especificação Técnica (`/v1/especificacaotecnica`)
-- `POST /v1/especificacaotecnica` - Registro de especificação técnica.
+- `GET /v1/especificacaotecnica` - Listagem de todas as especificações técnicas.
+- `GET /v1/especificacaotecnica/{id}` - Busca de especificação técnica por ID.
+
+> O cadastro e a atualização são feitos por `PUT /v1/produtos/{id}/especificacaotecnica`.
 
 ### 8. Especificação de Configuração (`/v1/especificacaoconfiguracao`)
 - `POST /v1/especificacaoconfiguracao` - Registro de especificação de configuração.
 
 ### 9. Datasheet (`/v1/datasheet`)
-- `POST /v1/datasheet` - Cadastro de ficha técnica (datasheet).
+- `GET /v1/datasheet` - Listagem de todos os datasheets.
+- `GET /v1/datasheet/{id}` - Busca de datasheet por ID.
+
+> O cadastro e a atualização são feitos por `PUT /v1/produtos/{id}/datasheet`.
 
 ---
 
 ## Pré-requisitos
 Antes de executar o projeto, certifique-se de ter instalado:
-- **Java Development Kit (JDK) 17** ou superior.
-- **Apache Maven**.
+- **Java Development Kit (JDK) 17**.
+  - Versões muito novas do JDK (ex.: 27) não são suportadas pela versão do Lombok usada no projeto e causam `ExceptionInInitializerError` na compilação. No IntelliJ, defina o SDK do projeto como 17 em **File → Project Structure → Project**.
+- **Apache Maven** (opcional: o projeto inclui o Maven Wrapper, `mvnw`).
 - **MySQL Server** rodando localmente ou em servidor acessível.
 
 ---
@@ -102,10 +119,15 @@ O banco de dados padrão configurado é `qualidade` (`jdbc:mysql://localhost:330
      export DATABASE_PASSWORD="sua_senha"
      ```
 
-2. **Execute a aplicação via Maven:**
-   ```bash
-   mvn spring-boot:run
-   ```
+2. **Execute a aplicação via Maven Wrapper:**
+   - **Windows:**
+     ```powershell
+     .\mvnw.cmd spring-boot:run
+     ```
+   - **Linux / macOS:**
+     ```bash
+     ./mvnw spring-boot:run
+     ```
 
 3. **Acesse a aplicação:**
    A API estará rodando em `http://localhost:8080`.
