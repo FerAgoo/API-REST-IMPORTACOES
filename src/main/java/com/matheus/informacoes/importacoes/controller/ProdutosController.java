@@ -3,6 +3,7 @@ package com.matheus.informacoes.importacoes.controller;
 
 import com.matheus.informacoes.importacoes.dto.request.DatasheetRequestDto;
 import com.matheus.informacoes.importacoes.dto.request.EspecificacaoTecnicaRequestDto;
+import com.matheus.informacoes.importacoes.dto.request.ProdutosPatchRequestDto;
 import com.matheus.informacoes.importacoes.dto.request.ProdutosRequestDto;
 import com.matheus.informacoes.importacoes.dto.response.DatasheetResponseDto;
 import com.matheus.informacoes.importacoes.dto.response.EspecificacaoTecnicaResponseDto;
@@ -77,6 +78,12 @@ public class ProdutosController {
     @ResponseStatus(HttpStatus.OK)
     public ProdutosResponseDto atualizarProduto(@PathVariable Integer id, @Valid @RequestBody ProdutosRequestDto produtosRequestDto){
         return produtosService.atualizar(id, produtosRequestDto);
+    }
+
+    @PatchMapping("/{id}")
+    @ResponseStatus(HttpStatus.OK)
+    public ProdutosResponseDto atualizarParcialmente(@PathVariable Integer id, @RequestBody ProdutosPatchRequestDto dto) {
+        return produtosService.atualizarParcialmente(id, dto);
     }
 
     @PutMapping("/{id}/especificacaotecnica")

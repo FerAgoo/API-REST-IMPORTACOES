@@ -9,6 +9,7 @@ import com.matheus.informacoes.importacoes.database.repository.IEspecificacaoTec
 import com.matheus.informacoes.importacoes.database.repository.IFabricanteRepository;
 import com.matheus.informacoes.importacoes.database.repository.IProdutoRepository;
 import com.matheus.informacoes.importacoes.database.specification.ProdutoSpecification;
+import com.matheus.informacoes.importacoes.dto.request.ProdutosPatchRequestDto;
 import com.matheus.informacoes.importacoes.dto.request.ProdutosRequestDto;
 import com.matheus.informacoes.importacoes.dto.response.DatasheetResponseDto;
 import com.matheus.informacoes.importacoes.dto.response.EspecificacaoTecnicaResponseDto;
@@ -22,6 +23,7 @@ import com.matheus.informacoes.importacoes.mapper.ProdutosMapper;
 import lombok.AllArgsConstructor;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -115,5 +117,36 @@ public class ProdutosService {
         ProdutosEntity produtoAtualizado = produtoRepository.save(produtos);
         ProdutosEntity  savedEntity = produtoRepository.save(produtoAtualizado);
         return mapper.toResponse(savedEntity);
+    }
+
+    @Transactional
+    public ProdutosResponseDto atualizarParcialmente(Integer id, ProdutosPatchRequestDto dto) {
+        ProdutosEntity produto = produtoRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Produto não encontrado"));
+
+        if (dto.getCodigoAtual() != null) {
+            validarCodigoUnico(dto.getCodigoAtual(), id);
+        }
+
+        mapper.patchEntity(dto, produto);
+
+        if (dto.getIdFabricante() != null) {
+            produto.setFabricante(buscarFabricante(dto.getIdFabricante()));
+        }
+
+        return mapper.toResponse(produtoRepository.save(produto));
+    }
+
+    private FabricanteEntity buscarFabricante(Integer idFabricante) {
+        return fabricanteRepository.findById(idFabricante)
+                .orElseThrow(() -> new NotFoundException("Fabricante não encontrado"));
+    }
+
+    private void validarCodigoUnico(String codigoAtual, Integer idProdutoAtual) {
+        produtoRepository.findByCodigoAtual(codigoAtual)
+                .filter(existente -> !existente.getIdProduto().equals(idProdutoAtual))
+                .ifPresent(existente -> {
+                    throw new ConflictException("Codigo do produto já existente");
+                });
     }
 }
