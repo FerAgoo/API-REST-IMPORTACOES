@@ -3,7 +3,6 @@ package com.matheus.informacoes.importacoes.service;
 import com.matheus.informacoes.importacoes.database.model.*;
 import com.matheus.informacoes.importacoes.database.repository.*;
 import com.matheus.informacoes.importacoes.database.specification.ProcessoSpecification;
-import com.matheus.informacoes.importacoes.database.specification.ProdutoSpecification;
 import com.matheus.informacoes.importacoes.dto.request.ProcessoRequestDto;
 import com.matheus.informacoes.importacoes.dto.response.*;
 import com.matheus.informacoes.importacoes.exception.ConflictException;
