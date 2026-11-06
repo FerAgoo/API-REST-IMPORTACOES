@@ -54,4 +54,12 @@ public class DatasheetService {
                 .orElseThrow(() -> new NotFoundException("O datasheet com id informado não existe"));
         return mapper.toResponse(datasheetEntity);
     }
+
+    @Transactional
+    public void deletar(Integer id) {
+        DatasheetEntity datasheet = datasheetRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("O datasheet com id informado não existe"));
+
+        datasheetRepository.delete(datasheet);
+    }
 }

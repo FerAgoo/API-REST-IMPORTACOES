@@ -28,7 +28,8 @@ A aplicação expõe os seguintes recursos e métodos HTTP sob o prefixo `/v1`:
 ### 1. Processos (`/v1/processo`)
 - `POST /v1/processo` - Cadastro de um novo processo de importação.
 - `GET /v1/processo` - Listagem de processos (com filtros opcionais: `id_Fabricante`, `modal`, `trade`).
-- `GET /v1/processo/{codigoProcesso}` - Consulta de processo por código.
+- `GET /v1/processo/{id}` - Consulta de processo por ID.
+- `GET /v1/processo/codigo/{codigoProcesso}` - Consulta de processo por código.
 - `GET /v1/processo/{id}/itens` - Lista os itens vinculados ao processo.
 - `GET /v1/processo/{id}/invoice` - Lista as faturas pró-forma do processo.
 - `GET /v1/processo/{id}/notafiscal` - Lista as notas fiscais do processo.

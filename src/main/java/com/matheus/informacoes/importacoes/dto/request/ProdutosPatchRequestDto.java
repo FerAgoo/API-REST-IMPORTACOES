@@ -5,9 +5,6 @@ import lombok.*;
 
 import java.math.BigDecimal;
 
-/**
- * Atualização parcial de produto: somente os campos informados (não nulos) são alterados.
- */
 @Getter
 @Setter
 @NoArgsConstructor

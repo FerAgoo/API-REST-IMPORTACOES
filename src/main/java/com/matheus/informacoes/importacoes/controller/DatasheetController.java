@@ -32,4 +32,10 @@ public class DatasheetController {
         return datasheetService.getDatasheetById(id);
     }
 
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deletar(@PathVariable Integer id) {
+        datasheetService.deletar(id);
+    }
+
 }

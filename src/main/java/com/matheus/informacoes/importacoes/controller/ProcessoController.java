@@ -26,7 +26,13 @@ public class ProcessoController {
         return processoService.criarProcesso(processoRequestDto);
     }
 
-    @GetMapping("/{codigoProcesso}")
+    @GetMapping("/{id}")
+    @ResponseStatus(HttpStatus.OK)
+    public ProcessoResponseDto getProcessoById(@PathVariable Integer id) {
+        return processoService.getProcessoById(id);
+    }
+
+    @GetMapping("/codigo/{codigoProcesso}")
     @ResponseStatus(HttpStatus.OK)
     public ProcessoResponseDto getProcessoByCodigo(@PathVariable String codigoProcesso) {
         return processoService.getProcessoByCodigo(codigoProcesso);

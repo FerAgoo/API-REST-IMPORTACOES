@@ -48,6 +48,13 @@ public class ProcessoService {
         return mapper.toResponse(savedEntity);
     }
 
+    public ProcessoResponseDto getProcessoById(Integer id) {
+        ProcessoEntity processo = processoRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Processo não encontrado"));
+
+        return mapper.toResponse(processo);
+    }
+
     public ProcessoResponseDto getProcessoByCodigo(String codigoProcesso) {
          ProcessoEntity processo = processoRepository.findByCodigoProcesso(codigoProcesso)
                 .orElseThrow(() -> new NotFoundException("Processo não encontrado"));
