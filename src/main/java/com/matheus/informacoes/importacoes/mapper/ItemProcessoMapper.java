@@ -5,6 +5,7 @@ import com.matheus.informacoes.importacoes.dto.request.ItemProcessoRequestDto;
 import com.matheus.informacoes.importacoes.dto.response.ItemProcessoResponseDto;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
 import org.mapstruct.Mappings;
 
 import java.util.List;
@@ -18,6 +19,12 @@ public interface ItemProcessoMapper {
             @Mapping(target = "especificacoesConfiguracao", ignore = true)
     })
     ItemProcessoEntity toEntity(ItemProcessoRequestDto dto);
+
+    @Mapping(target = "iditem", ignore = true)
+    @Mapping(target = "processo", ignore = true)
+    @Mapping(target = "produtos", ignore = true)
+    @Mapping(target = "especificacoesConfiguracao", ignore = true)
+    void updateEntity(ItemProcessoRequestDto dto, @MappingTarget ItemProcessoEntity entity);
 
     @Mappings({
             @Mapping(source = "processo.idProcesso", target = "idProcesso"),

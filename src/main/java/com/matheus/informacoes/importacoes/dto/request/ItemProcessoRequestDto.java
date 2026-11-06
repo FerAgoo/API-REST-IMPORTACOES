@@ -21,8 +21,5 @@ public class ItemProcessoRequestDto {
     private BigDecimal quantidadeM2;
 
     @NotNull
-    private Integer idProcesso;
-
-    @NotNull
     private Integer idProduto;
 }

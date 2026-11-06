@@ -22,6 +22,7 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
+@Transactional(readOnly = true)
 public class ProcessoService {
 
     private final IProcessoRepository processoRepository;
@@ -34,6 +35,7 @@ public class ProcessoService {
     private final NotaFiscalMapper notaFiscalMapper;
     private final ProformaInvoiceMapper  proformaInvoiceMapper;
 
+    @Transactional
     public ProcessoResponseDto criarProcesso(ProcessoRequestDto processoRequestDto) {
         FabricanteEntity fabricante = fabricanteRepository.findById(processoRequestDto.getFabricante())
                 .orElseThrow(() -> new NotFoundException("Fabricante nao encontrado"));
@@ -98,6 +100,7 @@ public class ProcessoService {
         return mapper.toResponseList(processos);
     }
 
+    @Transactional
     public ProcessoResponseDto atualizar(ProcessoRequestDto processoRequestDto, Integer id) {
         ProcessoEntity processo = processoRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Id do processo não encontrado"));
@@ -107,9 +110,7 @@ public class ProcessoService {
 
         mapper.updateEntity(processoRequestDto, processo);
         processo.setFabricante(fabricante);
-        ProcessoEntity processoAtualizado = processoRepository.save(processo);
-        ProcessoEntity savedEntity = processoRepository.save(processoAtualizado);
-        return mapper.toResponse(savedEntity);
+        return mapper.toResponse(processoRepository.save(processo));
     }
 
     @Transactional

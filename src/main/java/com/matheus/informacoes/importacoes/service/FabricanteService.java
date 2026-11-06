@@ -17,11 +17,13 @@ import com.matheus.informacoes.importacoes.mapper.ProcessoMapper;
 import com.matheus.informacoes.importacoes.mapper.ProdutosMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 @Service
 @RequiredArgsConstructor
+@Transactional(readOnly = true)
 public class FabricanteService {
 
     private final FabricanteMapper mapper;
@@ -31,6 +33,7 @@ public class FabricanteService {
     private final IProdutoRepository produtoRepository;
     private final IProcessoRepository processoRepository;
 
+    @Transactional
     public FabricanteResponseDto criarFabricante(FabricanteRequestDto fabricanteRequestDto) {
         FabricanteEntity fabricante = fabricanteRepository.findByNome(fabricanteRequestDto.getNome())
                 .orElse(null);
@@ -54,18 +57,17 @@ public class FabricanteService {
 
     }
 
+    @Transactional
     public FabricanteResponseDto atualizar(Integer id, FabricanteRequestDto fabricanteRequestDto){
         FabricanteEntity fabricante = fabricanteRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Fabricante não encontrado"));
 
         mapper.updateEntityFromDto(fabricanteRequestDto, fabricante);
 
-        FabricanteEntity fabricanteAtualizado = fabricanteRepository.save(fabricante);
-
-        FabricanteEntity savedEntity = fabricanteRepository.save(fabricanteAtualizado);
-        return mapper.toResponse(savedEntity);
+        return mapper.toResponse(fabricanteRepository.save(fabricante));
     }
 
+    @Transactional
     public void deletar(Integer id){
         FabricanteEntity fabricante = fabricanteRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Fabricante não encontrado"));

@@ -11,15 +11,18 @@ import com.matheus.informacoes.importacoes.exception.NotFoundException;
 import com.matheus.informacoes.importacoes.mapper.NotaFiscalMapper;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @AllArgsConstructor
+@Transactional(readOnly = true)
 public class NotaFiscalService {
 
     private final INotaFiscalRepository notaFiscalRepository;
     private final IProcessoRepository processoRepository;
     private final NotaFiscalMapper mapper;
 
+    @Transactional
     public NotaFiscalResponseDto criarNotaFiscal(NotaFiscalRequestDto notaFiscalRequestDto) {
         ProcessoEntity processo = processoRepository.findById(notaFiscalRequestDto.getIdProcesso())
                 .orElseThrow(() -> new NotFoundException("Processo não encontrado"));

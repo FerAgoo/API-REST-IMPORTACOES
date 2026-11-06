@@ -9,6 +9,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/v1/proformainvoice")
 @RequiredArgsConstructor
@@ -22,5 +24,11 @@ public class ProformaInvoiceController {
     @ResponseStatus(HttpStatus.CREATED)
     public ProformaInvoiceResponseDto criarProformaInvoice(@Valid @RequestBody ProformaInvoiceRequestDto proformaInvoiceRequestDto) {
         return proformaInvoiceService.criarProformaInvoice(proformaInvoiceRequestDto);
+    }
+
+    @GetMapping
+    @ResponseStatus(HttpStatus.OK)
+    public List<ProformaInvoiceResponseDto> listar() {
+        return proformaInvoiceService.listar();
     }
 }

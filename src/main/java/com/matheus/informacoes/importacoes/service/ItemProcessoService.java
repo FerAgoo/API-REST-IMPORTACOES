@@ -9,16 +9,19 @@ import com.matheus.informacoes.importacoes.database.repository.IProdutoRepositor
 import com.matheus.informacoes.importacoes.database.specification.ItemProcessoSpecification;
 import com.matheus.informacoes.importacoes.dto.request.ItemProcessoRequestDto;
 import com.matheus.informacoes.importacoes.dto.response.ItemProcessoResponseDto;
+import com.matheus.informacoes.importacoes.exception.BadRequestException;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
 import com.matheus.informacoes.importacoes.mapper.ItemProcessoMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 @Service
 @RequiredArgsConstructor
+@Transactional(readOnly = true)
 public class ItemProcessoService {
 
     private final IItemProcessoRepository itemProcessoRepository;
@@ -26,19 +29,42 @@ public class ItemProcessoService {
     private final IProdutoRepository produtoRepository;
     private final ItemProcessoMapper mapper;
 
-    public ItemProcessoResponseDto criarItemProcesso(ItemProcessoRequestDto itemProcessoRequestDto) {
-
-        ProcessoEntity processo = processoRepository.findById(itemProcessoRequestDto.getIdProcesso())
+    @Transactional
+    public ItemProcessoResponseDto criarItemProcesso(Integer idProcesso, ItemProcessoRequestDto dto) {
+        ProcessoEntity processo = processoRepository.findById(idProcesso)
                 .orElseThrow(() -> new NotFoundException("Id do processo não encontrado"));
 
-        ProdutosEntity produtos = produtoRepository.findById(itemProcessoRequestDto.getIdProduto())
-                .orElseThrow(() -> new NotFoundException("O produto não existe"));
+        ItemProcessoEntity item = mapper.toEntity(dto);
+        item.setProcesso(processo);
+        item.setProdutos(buscarProduto(dto.getIdProduto()));
+        return mapper.toResponse(itemProcessoRepository.save(item));
+    }
 
-        ItemProcessoEntity entity = mapper.toEntity(itemProcessoRequestDto);
-        entity.setProdutos(produtos);
-        entity.setProcesso(processo);
-        ItemProcessoEntity savedEntity = itemProcessoRepository.save(entity);
-        return mapper.toResponse(savedEntity);
+    @Transactional
+    public ItemProcessoResponseDto atualizar(Integer id, ItemProcessoRequestDto dto) {
+        ItemProcessoEntity item = itemProcessoRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Item do processo não encontrado"));
+
+        mapper.updateEntity(dto, item);
+        item.setProdutos(buscarProduto(dto.getIdProduto()));
+        return mapper.toResponse(itemProcessoRepository.save(item));
+    }
+
+    @Transactional
+    public void deletar(Integer id) {
+        ItemProcessoEntity item = itemProcessoRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Item do processo não encontrado"));
+
+        if (!item.getEspecificacoesConfiguracao().isEmpty()) {
+            throw new BadRequestException("Não é possível excluir um item de processo com rastreios vinculados");
+        }
+
+        itemProcessoRepository.delete(item);
+    }
+
+    private ProdutosEntity buscarProduto(Integer idProduto) {
+        return produtoRepository.findById(idProduto)
+                .orElseThrow(() -> new NotFoundException("O produto não existe"));
     }
 
     public List<ItemProcessoResponseDto> listar(Integer idProcesso, Integer idProduto) {
@@ -47,5 +73,12 @@ public class ItemProcessoService {
         List<ItemProcessoEntity> itens = itemProcessoRepository.findAll(spec);
 
         return mapper.toResponseList(itens);
+    }
+
+    public ItemProcessoResponseDto buscarPorId(Integer id) {
+        ItemProcessoEntity item = itemProcessoRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Item do processo não encontrado"));
+
+        return mapper.toResponse(item);
     }
 }

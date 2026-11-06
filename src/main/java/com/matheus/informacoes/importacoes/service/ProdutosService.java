@@ -30,6 +30,7 @@ import java.util.List;
 
 @Service
 @AllArgsConstructor
+@Transactional(readOnly = true)
 public class ProdutosService {
 
     private final IProdutoRepository produtoRepository;
@@ -40,6 +41,7 @@ public class ProdutosService {
     private final EspecificacaoTecnicaMapper especificacaoTecnicaMapper;
     private final DatasheetMapper datasheetMapper;
 
+    @Transactional
     public ProdutosResponseDto criarProduto(ProdutosRequestDto produtosRequestDto) {
         FabricanteEntity fabricante = fabricanteRepository.findById(produtosRequestDto.getId_fabricante())
                 .orElseThrow(() -> new NotFoundException("Fabricante nao encontrado"));
@@ -109,15 +111,14 @@ public class ProdutosService {
             return completo;
     }
 
+    @Transactional
     public ProdutosResponseDto atualizar(Integer id, ProdutosRequestDto produtosRequestDto) {
         ProdutosEntity produtos = produtoRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Produto não encontrado"));
 
         mapper.updateEntity(produtosRequestDto, produtos);
 
-        ProdutosEntity produtoAtualizado = produtoRepository.save(produtos);
-        ProdutosEntity  savedEntity = produtoRepository.save(produtoAtualizado);
-        return mapper.toResponse(savedEntity);
+        return mapper.toResponse(produtoRepository.save(produtos));
     }
 
     @Transactional

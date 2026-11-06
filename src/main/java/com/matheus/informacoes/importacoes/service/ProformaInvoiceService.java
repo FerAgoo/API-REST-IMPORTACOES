@@ -12,15 +12,20 @@ import com.matheus.informacoes.importacoes.exception.NotFoundException;
 import com.matheus.informacoes.importacoes.mapper.ProformaInvoiceMapper;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Service
 @AllArgsConstructor
+@Transactional(readOnly = true)
 public class ProformaInvoiceService {
 
     private final IProformaInvoiceRepository proformaInvoiceRepository;
     private final IProcessoRepository processoRepository;
     private final ProformaInvoiceMapper mapper;
 
+    @Transactional
     public ProformaInvoiceResponseDto criarProformaInvoice(ProformaInvoiceRequestDto proformaInvoiceRequestDto) throws BadRequestException, NotFoundException {
         ProformaInvoiceEntity proformaInvoice = proformaInvoiceRepository.findByCodigo(proformaInvoiceRequestDto.getCodigo())
                 .orElse(null);
@@ -36,5 +41,9 @@ public class ProformaInvoiceService {
         entity.setProcesso(processo);
         ProformaInvoiceEntity savedEntity = proformaInvoiceRepository.save(entity);
         return mapper.toResponse(savedEntity);
+    }
+
+    public List<ProformaInvoiceResponseDto> listar() {
+        return mapper.toResponseList(proformaInvoiceRepository.findAll());
     }
 }

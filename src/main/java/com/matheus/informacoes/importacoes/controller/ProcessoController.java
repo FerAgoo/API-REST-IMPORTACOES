@@ -1,8 +1,10 @@
 package com.matheus.informacoes.importacoes.controller;
 
+import com.matheus.informacoes.importacoes.dto.request.ItemProcessoRequestDto;
 import com.matheus.informacoes.importacoes.dto.request.ProcessoPatchRequestDto;
 import com.matheus.informacoes.importacoes.dto.request.ProcessoRequestDto;
 import com.matheus.informacoes.importacoes.dto.response.*;
+import com.matheus.informacoes.importacoes.service.ItemProcessoService;
 import com.matheus.informacoes.importacoes.service.ProcessoService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -19,7 +21,13 @@ import java.util.List;
 public class ProcessoController {
 
     private final ProcessoService processoService;
+    private final ItemProcessoService itemProcessoService;
 
+    @PostMapping("/{id}/itens")
+    @ResponseStatus(HttpStatus.CREATED)
+    public ItemProcessoResponseDto criarItem(@PathVariable Integer id, @Valid @RequestBody ItemProcessoRequestDto dto) {
+        return itemProcessoService.criarItemProcesso(id, dto);
+    }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)

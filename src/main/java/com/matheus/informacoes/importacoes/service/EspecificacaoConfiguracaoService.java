@@ -10,15 +10,19 @@ import com.matheus.informacoes.importacoes.exception.NotFoundException;
 import com.matheus.informacoes.importacoes.mapper.EspecificacoesConfiguracaoMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-
+@Transactional(readOnly = true)
 public class EspecificacaoConfiguracaoService {
     private final IEspecificacoesConfiguracaoRepository especificacoesConfiguracaoRepository;
     private final IItemProcessoRepository itemProcessoRepository;
     private final EspecificacoesConfiguracaoMapper mapper;
 
+    @Transactional
     public EspecificacoesConfiguracaoResponseDto criarEspecificacaoConfiguracao(EspecificacaoConfiguracaoRequestDto especificacaoConfiguracaoRequestDto) {
         ItemProcessoEntity itemProcesso = itemProcessoRepository.findById(especificacaoConfiguracaoRequestDto.getItemProcessoId())
                 .orElseThrow(() -> new NotFoundException("O Id do item/Processo informado não existe"));
@@ -27,5 +31,14 @@ public class EspecificacaoConfiguracaoService {
         entity.setItemProcesso(itemProcesso);
         EspecificacoesConfiguracaoEntity savedEntity = especificacoesConfiguracaoRepository.save(entity);
         return mapper.toResponse(savedEntity);
+    }
+
+    public List<EspecificacoesConfiguracaoResponseDto> listarPorItem(Integer idItem) {
+        if (!itemProcessoRepository.existsById(idItem)) {
+            throw new NotFoundException("Item do processo não encontrado");
+        }
+
+        List<EspecificacoesConfiguracaoEntity> rastreios = especificacoesConfiguracaoRepository.findByItemProcesso_Iditem(idItem);
+        return mapper.toResponseList(rastreios);
     }
 }

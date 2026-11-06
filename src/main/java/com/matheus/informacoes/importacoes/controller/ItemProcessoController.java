@@ -1,8 +1,11 @@
 package com.matheus.informacoes.importacoes.controller;
 
 import com.matheus.informacoes.importacoes.dto.request.ItemProcessoRequestDto;
+import com.matheus.informacoes.importacoes.dto.response.EspecificacoesConfiguracaoResponseDto;
 import com.matheus.informacoes.importacoes.dto.response.ItemProcessoResponseDto;
+import com.matheus.informacoes.importacoes.service.EspecificacaoConfiguracaoService;
 import com.matheus.informacoes.importacoes.service.ItemProcessoService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
@@ -17,11 +20,12 @@ import java.util.List;
 public class ItemProcessoController {
 
     private final ItemProcessoService itemProcessoService;
+    private final EspecificacaoConfiguracaoService especificacaoConfiguracaoService;
 
-    @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
-    public ItemProcessoResponseDto criarItemProcesso(@Validated @RequestBody ItemProcessoRequestDto itemProcessoRequestDto) {
-        return itemProcessoService.criarItemProcesso(itemProcessoRequestDto);
+    @GetMapping("/{id}/rastreios")
+    @ResponseStatus(HttpStatus.OK)
+    public List<EspecificacoesConfiguracaoResponseDto> listarRastreios(@PathVariable Integer id) {
+        return especificacaoConfiguracaoService.listarPorItem(id);
     }
 
     @GetMapping
@@ -31,5 +35,23 @@ public class ItemProcessoController {
             @RequestParam(value = "id_produto", required = false) Integer idProduto) {
 
         return itemProcessoService.listar(idProcesso, idProduto);
+    }
+
+    @GetMapping("/{id}")
+    @ResponseStatus(HttpStatus.OK)
+    public ItemProcessoResponseDto buscarPorId(@PathVariable Integer id) {
+        return itemProcessoService.buscarPorId(id);
+    }
+
+    @PutMapping("/{id}")
+    @ResponseStatus(HttpStatus.OK)
+    public ItemProcessoResponseDto atualizar(@PathVariable Integer id, @Valid @RequestBody ItemProcessoRequestDto dto) {
+        return itemProcessoService.atualizar(id, dto);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deletar(@PathVariable Integer id) {
+        itemProcessoService.deletar(id);
     }
 }
