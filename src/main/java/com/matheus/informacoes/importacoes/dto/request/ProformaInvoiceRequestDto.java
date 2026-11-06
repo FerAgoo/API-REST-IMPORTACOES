@@ -15,5 +15,5 @@ public class ProformaInvoiceRequestDto {
     @NotBlank
     private String codigo;
     @NotNull
-    private Integer Invoice;
+    private Integer invoice;
 }
