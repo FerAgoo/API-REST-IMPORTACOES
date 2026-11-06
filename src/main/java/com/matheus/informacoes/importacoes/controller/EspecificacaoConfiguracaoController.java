@@ -8,6 +8,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/v1/especificacaoconfiguracao")
 @RequiredArgsConstructor
@@ -20,5 +22,15 @@ public class EspecificacaoConfiguracaoController {
     @ResponseStatus(HttpStatus.CREATED)
     public EspecificacoesConfiguracaoResponseDto criarEspecificacaoConfiguracao(@Validated @RequestBody EspecificacaoConfiguracaoRequestDto especificacaoConfiguracaoRequestDto){
         return especificacaoConfiguracaoService.criarEspecificacaoConfiguracao(especificacaoConfiguracaoRequestDto);
+    }
+
+    @GetMapping
+    @ResponseStatus(HttpStatus.OK)
+    public List<EspecificacoesConfiguracaoResponseDto> listar(
+            @RequestParam(value = "id_item", required = false) Integer idItem,
+            @RequestParam(value = "serie", required = false) String serie,
+            @RequestParam(value = "lote", required = false) String lote) {
+
+        return especificacaoConfiguracaoService.listar(idItem, serie, lote);
     }
 }
