@@ -1,5 +1,6 @@
 package com.matheus.informacoes.importacoes.controller;
 
+import com.matheus.informacoes.importacoes.dto.request.EspecificacaoConfiguracaoRequestDto;
 import com.matheus.informacoes.importacoes.dto.request.ItemProcessoRequestDto;
 import com.matheus.informacoes.importacoes.dto.response.EspecificacoesConfiguracaoResponseDto;
 import com.matheus.informacoes.importacoes.dto.response.ItemProcessoResponseDto;
@@ -21,6 +22,12 @@ public class ItemProcessoController {
 
     private final ItemProcessoService itemProcessoService;
     private final EspecificacaoConfiguracaoService especificacaoConfiguracaoService;
+
+    @PostMapping("/{id}/rastreios")
+    @ResponseStatus(HttpStatus.CREATED)
+    public EspecificacoesConfiguracaoResponseDto criarRastreio(@PathVariable Integer id, @Valid @RequestBody EspecificacaoConfiguracaoRequestDto dto) {
+        return especificacaoConfiguracaoService.criarEspecificacaoConfiguracao(id, dto);
+    }
 
     @GetMapping("/{id}/rastreios")
     @ResponseStatus(HttpStatus.OK)

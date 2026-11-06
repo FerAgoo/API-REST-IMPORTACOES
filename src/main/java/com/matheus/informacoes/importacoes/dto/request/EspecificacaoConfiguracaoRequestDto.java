@@ -27,7 +27,4 @@ public class EspecificacaoConfiguracaoRequestDto {
 
     @NotNull
     private String rcfgx;
-
-    @NotNull
-    private Integer itemProcessoId;
 }

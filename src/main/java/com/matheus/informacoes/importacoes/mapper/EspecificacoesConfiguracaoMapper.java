@@ -5,6 +5,7 @@ import com.matheus.informacoes.importacoes.dto.request.EspecificacaoConfiguracao
 import com.matheus.informacoes.importacoes.dto.response.EspecificacoesConfiguracaoResponseDto;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
 
 import java.util.List;
 
@@ -19,4 +20,8 @@ public interface EspecificacoesConfiguracaoMapper {
 
     @Mapping(source = "itemProcesso.iditem", target = "idItemProcesso")
     List<EspecificacoesConfiguracaoResponseDto> toResponseList(List<EspecificacoesConfiguracaoEntity> dto);
+
+    @Mapping(target = "idEspecificacoesConfiguracao", ignore = true)
+    @Mapping(target = "itemProcesso", ignore = true)
+    void updateEntity(EspecificacaoConfiguracaoRequestDto dto, @MappingTarget EspecificacoesConfiguracaoEntity entity);
 }

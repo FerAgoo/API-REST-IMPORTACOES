@@ -25,8 +25,8 @@ public class EspecificacaoConfiguracaoService {
     private final EspecificacoesConfiguracaoMapper mapper;
 
     @Transactional
-    public EspecificacoesConfiguracaoResponseDto criarEspecificacaoConfiguracao(EspecificacaoConfiguracaoRequestDto especificacaoConfiguracaoRequestDto) {
-        ItemProcessoEntity itemProcesso = itemProcessoRepository.findById(especificacaoConfiguracaoRequestDto.getItemProcessoId())
+    public EspecificacoesConfiguracaoResponseDto criarEspecificacaoConfiguracao(Integer idItem, EspecificacaoConfiguracaoRequestDto especificacaoConfiguracaoRequestDto) {
+        ItemProcessoEntity itemProcesso = itemProcessoRepository.findById(idItem)
                 .orElseThrow(() -> new NotFoundException("O Id do item/Processo informado não existe"));
 
         EspecificacoesConfiguracaoEntity entity = mapper.toEntity(especificacaoConfiguracaoRequestDto);
@@ -50,5 +50,29 @@ public class EspecificacaoConfiguracaoService {
 
         List<EspecificacoesConfiguracaoEntity> rastreios = especificacoesConfiguracaoRepository.findByItemProcesso_Iditem(idItem);
         return mapper.toResponseList(rastreios);
+    }
+
+    public EspecificacoesConfiguracaoResponseDto buscarPorId(Integer id) {
+        EspecificacoesConfiguracaoEntity rastreio = especificacoesConfiguracaoRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Especificação de configuração não encontrada"));
+
+        return mapper.toResponse(rastreio);
+    }
+
+    @Transactional
+    public EspecificacoesConfiguracaoResponseDto atualizar(Integer id, EspecificacaoConfiguracaoRequestDto dto) {
+        EspecificacoesConfiguracaoEntity rastreio = especificacoesConfiguracaoRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Especificação de configuração não encontrada"));
+
+        mapper.updateEntity(dto, rastreio);
+        return mapper.toResponse(especificacoesConfiguracaoRepository.save(rastreio));
+    }
+
+    @Transactional
+    public void deletar(Integer id) {
+        EspecificacoesConfiguracaoEntity rastreio = especificacoesConfiguracaoRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Especificação de configuração não encontrada"));
+
+        especificacoesConfiguracaoRepository.delete(rastreio);
     }
 }
