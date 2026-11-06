@@ -54,4 +54,12 @@ public class EspecificacaoTecnicaService {
                 .orElseThrow(() -> new NotFoundException("Especificacao tecnica nao encontrada"));
         return mapper.toResponse(especificacaoTecnica);
     }
+
+    @Transactional
+    public void deletar(Integer id) {
+        EspecificacaoTecnicaEntity especificacaoTecnica = especificacaoTecnicaRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Especificacao tecnica nao encontrada"));
+
+        especificacaoTecnicaRepository.delete(especificacaoTecnica);
+    }
 }

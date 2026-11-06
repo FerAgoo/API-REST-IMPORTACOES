@@ -33,4 +33,10 @@ public class EspecificacaoTecnicaController {
     public EspecificacaoTecnicaResponseDto getEspecificacaoTecnicaById(@PathVariable Integer id){
         return especificacaoTecnicaService.getEspecificacaoTecnicaById(id);
     }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deletar(@PathVariable Integer id) {
+        especificacaoTecnicaService.deletar(id);
+    }
 }
