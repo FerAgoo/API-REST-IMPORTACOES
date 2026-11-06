@@ -8,6 +8,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/v1/itemprocesso")
 @RequiredArgsConstructor
@@ -20,5 +22,14 @@ public class ItemProcessoController {
     @ResponseStatus(HttpStatus.CREATED)
     public ItemProcessoResponseDto criarItemProcesso(@Validated @RequestBody ItemProcessoRequestDto itemProcessoRequestDto) {
         return itemProcessoService.criarItemProcesso(itemProcessoRequestDto);
+    }
+
+    @GetMapping
+    @ResponseStatus(HttpStatus.OK)
+    public List<ItemProcessoResponseDto> listar(
+            @RequestParam(value = "id_processo", required = false) Integer idProcesso,
+            @RequestParam(value = "id_produto", required = false) Integer idProduto) {
+
+        return itemProcessoService.listar(idProcesso, idProduto);
     }
 }
