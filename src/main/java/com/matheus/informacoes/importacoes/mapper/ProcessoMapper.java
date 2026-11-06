@@ -3,7 +3,10 @@ package com.matheus.informacoes.importacoes.mapper;
 import com.matheus.informacoes.importacoes.database.model.ProcessoEntity;
 import com.matheus.informacoes.importacoes.dto.request.ProcessoRequestDto;
 import com.matheus.informacoes.importacoes.dto.response.ProcessoResponseDto;
+import com.matheus.informacoes.importacoes.dto.request.ProcessoPatchRequestDto;
+import org.mapstruct.BeanMapping;
 import org.mapstruct.Mapper;
+import org.mapstruct.NullValuePropertyMappingStrategy;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 import org.mapstruct.ReportingPolicy;
@@ -24,5 +27,13 @@ public interface ProcessoMapper {
 
     @Mapping(target = "fabricante", ignore = true)
     void updateEntity(ProcessoRequestDto dto, @MappingTarget ProcessoEntity entity);
+
+    @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
+    @Mapping(target = "idProcesso", ignore = true)
+    @Mapping(target = "fabricante", ignore = true)
+    @Mapping(target = "proformaInvoice", ignore = true)
+    @Mapping(target = "notaFiscal", ignore = true)
+    @Mapping(target = "itemProcesso", ignore = true)
+    void patchEntity(ProcessoPatchRequestDto dto, @MappingTarget ProcessoEntity entity);
 
 }

@@ -3,6 +3,7 @@ package com.matheus.informacoes.importacoes.service;
 import com.matheus.informacoes.importacoes.database.model.*;
 import com.matheus.informacoes.importacoes.database.repository.*;
 import com.matheus.informacoes.importacoes.database.specification.ProcessoSpecification;
+import com.matheus.informacoes.importacoes.dto.request.ProcessoPatchRequestDto;
 import com.matheus.informacoes.importacoes.dto.request.ProcessoRequestDto;
 import com.matheus.informacoes.importacoes.dto.response.*;
 import com.matheus.informacoes.importacoes.exception.ConflictException;
@@ -14,6 +15,7 @@ import com.matheus.informacoes.importacoes.mapper.ProformaInvoiceMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -107,6 +109,37 @@ public class ProcessoService {
         ProcessoEntity processoAtualizado = processoRepository.save(processo);
         ProcessoEntity savedEntity = processoRepository.save(processoAtualizado);
         return mapper.toResponse(savedEntity);
+    }
+
+    @Transactional
+    public ProcessoResponseDto atualizarParcialmente(Integer id, ProcessoPatchRequestDto dto) {
+        ProcessoEntity processo = processoRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Id do processo não encontrado"));
+
+        if (dto.getCodigoProcesso() != null) {
+            validarCodigoUnico(dto.getCodigoProcesso(), id);
+        }
+
+        mapper.patchEntity(dto, processo);
+
+        if (dto.getFabricante() != null) {
+            processo.setFabricante(buscarFabricante(dto.getFabricante()));
+        }
+
+        return mapper.toResponse(processoRepository.save(processo));
+    }
+
+    private FabricanteEntity buscarFabricante(Integer idFabricante) {
+        return fabricanteRepository.findById(idFabricante)
+                .orElseThrow(() -> new NotFoundException("Id do fabricante não encontrado"));
+    }
+
+    private void validarCodigoUnico(String codigoProcesso, Integer idProcessoAtual) {
+        processoRepository.findByCodigoProcesso(codigoProcesso)
+                .filter(existente -> !existente.getIdProcesso().equals(idProcessoAtual))
+                .ifPresent(existente -> {
+                    throw new ConflictException("Codigo do processo ja existe");
+                });
     }
 
     public ProcessoCompletoResponseDto getProcessoCompleto(Integer idProcesso) {

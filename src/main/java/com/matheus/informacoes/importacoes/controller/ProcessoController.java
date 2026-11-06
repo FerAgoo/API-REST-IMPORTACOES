@@ -1,5 +1,6 @@
 package com.matheus.informacoes.importacoes.controller;
 
+import com.matheus.informacoes.importacoes.dto.request.ProcessoPatchRequestDto;
 import com.matheus.informacoes.importacoes.dto.request.ProcessoRequestDto;
 import com.matheus.informacoes.importacoes.dto.response.*;
 import com.matheus.informacoes.importacoes.service.ProcessoService;
@@ -70,6 +71,12 @@ public class ProcessoController {
     @ResponseStatus(HttpStatus.OK)
     public List<NotaFiscalResponseDto> getNotafiscal(@PathVariable Integer id){
         return processoService.getNotas(id);
+    }
+
+    @PatchMapping("/{id}")
+    @ResponseStatus(HttpStatus.OK)
+    public ProcessoResponseDto atualizarParcialmente(@PathVariable Integer id, @RequestBody ProcessoPatchRequestDto dto) {
+        return processoService.atualizarParcialmente(id, dto);
     }
 
     @PutMapping("/{id}")
