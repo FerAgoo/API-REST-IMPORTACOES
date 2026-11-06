@@ -5,6 +5,7 @@ import com.matheus.informacoes.importacoes.dto.request.NotaFiscalRequestDto;
 import com.matheus.informacoes.importacoes.dto.response.NotaFiscalResponseDto;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
 import org.mapstruct.Mappings;
 
 import java.util.List;
@@ -28,4 +29,8 @@ public interface NotaFiscalMapper {
             @Mapping(source = "codigo", target = "Codigo")
     })
     List<NotaFiscalResponseDto> toResponseList(List<NotaFiscalEntity> entity);
+
+    @Mapping(target = "idNF", ignore = true)
+    @Mapping(target = "processo", ignore = true)
+    void updateEntity(NotaFiscalRequestDto dto, @MappingTarget NotaFiscalEntity entity);
 }

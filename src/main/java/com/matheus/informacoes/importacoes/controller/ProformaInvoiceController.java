@@ -20,15 +20,27 @@ public class ProformaInvoiceController {
 
     private final ProformaInvoiceService proformaInvoiceService;
 
-    @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
-    public ProformaInvoiceResponseDto criarProformaInvoice(@Valid @RequestBody ProformaInvoiceRequestDto proformaInvoiceRequestDto) {
-        return proformaInvoiceService.criarProformaInvoice(proformaInvoiceRequestDto);
-    }
-
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
     public List<ProformaInvoiceResponseDto> listar() {
         return proformaInvoiceService.listar();
+    }
+
+    @GetMapping("/{id}")
+    @ResponseStatus(HttpStatus.OK)
+    public ProformaInvoiceResponseDto buscarPorId(@PathVariable Integer id) {
+        return proformaInvoiceService.buscarPorId(id);
+    }
+
+    @PutMapping("/{id}")
+    @ResponseStatus(HttpStatus.OK)
+    public ProformaInvoiceResponseDto atualizar(@PathVariable Integer id, @Valid @RequestBody ProformaInvoiceRequestDto dto) {
+        return proformaInvoiceService.atualizar(id, dto);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deletar(@PathVariable Integer id) {
+        proformaInvoiceService.deletar(id);
     }
 }

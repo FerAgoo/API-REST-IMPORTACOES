@@ -5,6 +5,7 @@ import com.matheus.informacoes.importacoes.dto.request.ProformaInvoiceRequestDto
 import com.matheus.informacoes.importacoes.dto.response.ProformaInvoiceResponseDto;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
 import org.mapstruct.Mappings;
 
 import java.util.List;
@@ -25,4 +26,8 @@ public interface ProformaInvoiceMapper {
             @Mapping(source = "processo.idProcesso", target = "idProcesso")
     })
     List<ProformaInvoiceResponseDto> toResponseList(List<ProformaInvoiceEntity> entities);
+
+    @Mapping(target = "idProforma", ignore = true)
+    @Mapping(target = "processo", ignore = true)
+    void updateEntity(ProformaInvoiceRequestDto dto, @MappingTarget ProformaInvoiceEntity entity);
 }

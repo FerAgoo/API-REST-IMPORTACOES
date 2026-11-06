@@ -6,7 +6,6 @@ import com.matheus.informacoes.importacoes.database.repository.IProcessoReposito
 import com.matheus.informacoes.importacoes.database.repository.IProformaInvoiceRepository;
 import com.matheus.informacoes.importacoes.dto.request.ProformaInvoiceRequestDto;
 import com.matheus.informacoes.importacoes.dto.response.ProformaInvoiceResponseDto;
-import com.matheus.informacoes.importacoes.exception.BadRequestException;
 import com.matheus.informacoes.importacoes.exception.ConflictException;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
 import com.matheus.informacoes.importacoes.mapper.ProformaInvoiceMapper;
@@ -26,7 +25,7 @@ public class ProformaInvoiceService {
     private final ProformaInvoiceMapper mapper;
 
     @Transactional
-    public ProformaInvoiceResponseDto criarProformaInvoice(ProformaInvoiceRequestDto proformaInvoiceRequestDto) throws BadRequestException, NotFoundException {
+    public ProformaInvoiceResponseDto criarProformaInvoice(Integer idProcesso, ProformaInvoiceRequestDto proformaInvoiceRequestDto) {
         ProformaInvoiceEntity proformaInvoice = proformaInvoiceRepository.findByCodigo(proformaInvoiceRequestDto.getCodigo())
                 .orElse(null);
 
@@ -34,7 +33,7 @@ public class ProformaInvoiceService {
             throw new ConflictException("Já existe uma Proforma Invoice com esse Codigo");
         }
 
-        ProcessoEntity processo = processoRepository.findById(proformaInvoiceRequestDto.getIdProcesso())
+        ProcessoEntity processo = processoRepository.findById(idProcesso)
                 .orElseThrow(() -> new NotFoundException("Processo não encontrado"));
 
         ProformaInvoiceEntity entity = mapper.toEntity(proformaInvoiceRequestDto);
@@ -45,5 +44,39 @@ public class ProformaInvoiceService {
 
     public List<ProformaInvoiceResponseDto> listar() {
         return mapper.toResponseList(proformaInvoiceRepository.findAll());
+    }
+
+    public ProformaInvoiceResponseDto buscarPorId(Integer id) {
+        ProformaInvoiceEntity proformaInvoice = proformaInvoiceRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Proforma Invoice não encontrada"));
+
+        return mapper.toResponse(proformaInvoice);
+    }
+
+    @Transactional
+    public ProformaInvoiceResponseDto atualizar(Integer id, ProformaInvoiceRequestDto dto) {
+        ProformaInvoiceEntity proformaInvoice = proformaInvoiceRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Proforma Invoice não encontrada"));
+
+        validarCodigoUnico(dto.getCodigo(), id);
+
+        mapper.updateEntity(dto, proformaInvoice);
+        return mapper.toResponse(proformaInvoiceRepository.save(proformaInvoice));
+    }
+
+    @Transactional
+    public void deletar(Integer id) {
+        ProformaInvoiceEntity proformaInvoice = proformaInvoiceRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Proforma Invoice não encontrada"));
+
+        proformaInvoiceRepository.delete(proformaInvoice);
+    }
+
+    private void validarCodigoUnico(String codigo, Integer idProformaAtual) {
+        proformaInvoiceRepository.findByCodigo(codigo)
+                .filter(existente -> !existente.getIdProforma().equals(idProformaAtual))
+                .ifPresent(existente -> {
+                    throw new ConflictException("Já existe uma Proforma Invoice com esse Codigo");
+                });
     }
 }

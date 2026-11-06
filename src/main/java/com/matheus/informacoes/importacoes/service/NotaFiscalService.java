@@ -13,6 +13,8 @@ import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Service
 @AllArgsConstructor
 @Transactional(readOnly = true)
@@ -23,8 +25,8 @@ public class NotaFiscalService {
     private final NotaFiscalMapper mapper;
 
     @Transactional
-    public NotaFiscalResponseDto criarNotaFiscal(NotaFiscalRequestDto notaFiscalRequestDto) {
-        ProcessoEntity processo = processoRepository.findById(notaFiscalRequestDto.getIdProcesso())
+    public NotaFiscalResponseDto criarNotaFiscal(Integer idProcesso, NotaFiscalRequestDto notaFiscalRequestDto) {
+        ProcessoEntity processo = processoRepository.findById(idProcesso)
                 .orElseThrow(() -> new NotFoundException("Processo não encontrado"));
 
         NotaFiscalEntity notafiscal = notaFiscalRepository.findBycodigo(notaFiscalRequestDto.getCodigo())
@@ -38,5 +40,43 @@ public class NotaFiscalService {
         entity.setProcesso(processo);
         NotaFiscalEntity savedEntity = notaFiscalRepository.save(entity);
         return mapper.toResponse(savedEntity);
+    }
+
+    public List<NotaFiscalResponseDto> listar() {
+        return mapper.toResponseList(notaFiscalRepository.findAll());
+    }
+
+    public NotaFiscalResponseDto buscarPorId(Integer id) {
+        NotaFiscalEntity notaFiscal = notaFiscalRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Nota fiscal não encontrada"));
+
+        return mapper.toResponse(notaFiscal);
+    }
+
+    @Transactional
+    public NotaFiscalResponseDto atualizar(Integer id, NotaFiscalRequestDto dto) {
+        NotaFiscalEntity notaFiscal = notaFiscalRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Nota fiscal não encontrada"));
+
+        validarCodigoUnico(dto.getCodigo(), id);
+
+        mapper.updateEntity(dto, notaFiscal);
+        return mapper.toResponse(notaFiscalRepository.save(notaFiscal));
+    }
+
+    @Transactional
+    public void deletar(Integer id) {
+        NotaFiscalEntity notaFiscal = notaFiscalRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Nota fiscal não encontrada"));
+
+        notaFiscalRepository.delete(notaFiscal);
+    }
+
+    private void validarCodigoUnico(String codigo, Integer idNotaFiscalAtual) {
+        notaFiscalRepository.findBycodigo(codigo)
+                .filter(existente -> !existente.getIdNF().equals(idNotaFiscalAtual))
+                .ifPresent(existente -> {
+                    throw new ConflictException("Codigo da NF já existente");
+                });
     }
 }

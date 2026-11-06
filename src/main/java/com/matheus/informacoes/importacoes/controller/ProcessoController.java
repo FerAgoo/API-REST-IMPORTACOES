@@ -1,11 +1,15 @@
 package com.matheus.informacoes.importacoes.controller;
 
 import com.matheus.informacoes.importacoes.dto.request.ItemProcessoRequestDto;
+import com.matheus.informacoes.importacoes.dto.request.NotaFiscalRequestDto;
 import com.matheus.informacoes.importacoes.dto.request.ProcessoPatchRequestDto;
 import com.matheus.informacoes.importacoes.dto.request.ProcessoRequestDto;
+import com.matheus.informacoes.importacoes.dto.request.ProformaInvoiceRequestDto;
 import com.matheus.informacoes.importacoes.dto.response.*;
 import com.matheus.informacoes.importacoes.service.ItemProcessoService;
+import com.matheus.informacoes.importacoes.service.NotaFiscalService;
 import com.matheus.informacoes.importacoes.service.ProcessoService;
+import com.matheus.informacoes.importacoes.service.ProformaInvoiceService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -22,6 +26,8 @@ public class ProcessoController {
 
     private final ProcessoService processoService;
     private final ItemProcessoService itemProcessoService;
+    private final ProformaInvoiceService proformaInvoiceService;
+    private final NotaFiscalService notaFiscalService;
 
     @PostMapping("/{id}/itens")
     @ResponseStatus(HttpStatus.CREATED)
@@ -63,6 +69,12 @@ public class ProcessoController {
         return processoService.getItensProcesso(id);
     }
 
+    @PostMapping("/{id}/invoice")
+    @ResponseStatus(HttpStatus.CREATED)
+    public ProformaInvoiceResponseDto criarProformaInvoice(@PathVariable Integer id, @Valid @RequestBody ProformaInvoiceRequestDto dto) {
+        return proformaInvoiceService.criarProformaInvoice(id, dto);
+    }
+
     @GetMapping("/{id}/invoice")
     @ResponseStatus(HttpStatus.OK)
     public List<ProformaInvoiceResponseDto> getProformaInvoice(@PathVariable Integer id) {
@@ -73,6 +85,12 @@ public class ProcessoController {
     @ResponseStatus(HttpStatus.OK)
     public ProcessoCompletoResponseDto getProcessoCompleto(@PathVariable Integer id) {
         return processoService.getProcessoCompleto(id);
+    }
+
+    @PostMapping("/{id}/notafiscal")
+    @ResponseStatus(HttpStatus.CREATED)
+    public NotaFiscalResponseDto criarNotaFiscal(@PathVariable Integer id, @Valid @RequestBody NotaFiscalRequestDto dto) {
+        return notaFiscalService.criarNotaFiscal(id, dto);
     }
 
     @GetMapping("/{id}/notafiscal")

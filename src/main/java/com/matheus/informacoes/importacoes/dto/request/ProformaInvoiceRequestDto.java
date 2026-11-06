@@ -16,6 +16,4 @@ public class ProformaInvoiceRequestDto {
     private String codigo;
     @NotNull
     private Integer Invoice;
-    @NotNull
-    private Integer idProcesso;
 }
