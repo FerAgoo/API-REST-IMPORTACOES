@@ -79,6 +79,12 @@ public class ProcessoController {
         return processoService.atualizarParcialmente(id, dto);
     }
 
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deletar(@PathVariable Integer id) {
+        processoService.deletar(id);
+    }
+
     @PutMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
     public ProcessoResponseDto atualizarProcesso(@PathVariable Integer id, @RequestBody ProcessoRequestDto processoRequestDto) {

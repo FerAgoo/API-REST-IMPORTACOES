@@ -6,6 +6,7 @@ import com.matheus.informacoes.importacoes.database.specification.ProcessoSpecif
 import com.matheus.informacoes.importacoes.dto.request.ProcessoPatchRequestDto;
 import com.matheus.informacoes.importacoes.dto.request.ProcessoRequestDto;
 import com.matheus.informacoes.importacoes.dto.response.*;
+import com.matheus.informacoes.importacoes.exception.BadRequestException;
 import com.matheus.informacoes.importacoes.exception.ConflictException;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
 import com.matheus.informacoes.importacoes.mapper.ItemProcessoMapper;
@@ -127,6 +128,24 @@ public class ProcessoService {
         }
 
         return mapper.toResponse(processoRepository.save(processo));
+    }
+
+    @Transactional
+    public void deletar(Integer id) {
+        ProcessoEntity processo = processoRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Id do processo não encontrado"));
+
+        if (possuiVinculos(processo)) {
+            throw new BadRequestException("Não é possível excluir um processo com itens ou documentos vinculados");
+        }
+
+        processoRepository.delete(processo);
+    }
+
+    private boolean possuiVinculos(ProcessoEntity processo) {
+        return !processo.getItemProcesso().isEmpty()
+                || !processo.getProformaInvoice().isEmpty()
+                || !processo.getNotaFiscal().isEmpty();
     }
 
     private FabricanteEntity buscarFabricante(Integer idFabricante) {
