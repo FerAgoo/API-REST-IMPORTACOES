@@ -47,7 +47,7 @@ public class DatasheetEntity {
     @Column
     private String dsPesoM2;
 
-    @OneToOne(cascade = CascadeType.ALL)
+    @OneToOne
     @JoinColumn(name = "id_produto")
     private ProdutosEntity produtos;
 }

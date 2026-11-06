@@ -15,6 +15,7 @@ import com.matheus.informacoes.importacoes.dto.response.DatasheetResponseDto;
 import com.matheus.informacoes.importacoes.dto.response.EspecificacaoTecnicaResponseDto;
 import com.matheus.informacoes.importacoes.dto.response.ProdutosCompletoResponseDto;
 import com.matheus.informacoes.importacoes.dto.response.ProdutosResponseDto;
+import com.matheus.informacoes.importacoes.exception.BadRequestException;
 import com.matheus.informacoes.importacoes.exception.ConflictException;
 import com.matheus.informacoes.importacoes.exception.NotFoundException;
 import com.matheus.informacoes.importacoes.mapper.DatasheetMapper;
@@ -135,6 +136,20 @@ public class ProdutosService {
         }
 
         return mapper.toResponse(produtoRepository.save(produto));
+    }
+
+    @Transactional
+    public void deletar(Integer id) {
+        ProdutosEntity produto = produtoRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Produto não encontrado"));
+
+        if (!produto.getItemProcesso().isEmpty()) {
+            throw new BadRequestException("Não é possível excluir um produto vinculado a itens de processo");
+        }
+
+        especificacaoTecnicaRepository.findByProdutos_IdProduto(id).ifPresent(especificacaoTecnicaRepository::delete);
+        datasheetRepository.findByProdutos_IdProduto(id).ifPresent(datasheetRepository::delete);
+        produtoRepository.delete(produto);
     }
 
     private FabricanteEntity buscarFabricante(Integer idFabricante) {

@@ -86,6 +86,12 @@ public class ProdutosController {
         return produtosService.atualizarParcialmente(id, dto);
     }
 
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deletar(@PathVariable Integer id) {
+        produtosService.deletar(id);
+    }
+
     @PutMapping("/{id}/especificacaotecnica")
     public EspecificacaoTecnicaResponseDto criarOuAtualizar(@PathVariable Integer id, @Valid @RequestBody EspecificacaoTecnicaRequestDto dto) {
         return especificacaoTecnicaService.criarOuAtualizar(id, dto);

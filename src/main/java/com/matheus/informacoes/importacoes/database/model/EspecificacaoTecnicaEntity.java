@@ -52,7 +52,7 @@ public class EspecificacaoTecnicaEntity {
     @Column
     private String materialGabinete;
 
-    @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    @OneToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "id_produto")
     private ProdutosEntity produtos;
 
