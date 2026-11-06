@@ -36,4 +36,5 @@ public class ItemProcessoService {
         ItemProcessoEntity savedEntity = itemProcessoRepository.save(entity);
         return mapper.toResponse(savedEntity);
     }
+
 }
