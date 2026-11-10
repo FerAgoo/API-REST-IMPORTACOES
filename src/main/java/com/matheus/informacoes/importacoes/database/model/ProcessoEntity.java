@@ -3,6 +3,7 @@ package com.matheus.informacoes.importacoes.database.model;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -29,6 +30,19 @@ public class ProcessoEntity {
     @Column(nullable = false)
     private String trade;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, columnDefinition = "varchar(20) default 'ABERTO'")
+    private StatusProcesso status;
+
+    @Column
+    private LocalDate dataEmbarque;
+
+    @Column
+    private LocalDate previsaoChegada;
+
+    @Column
+    private LocalDate dataChegada;
+
     @ManyToOne
     @JoinColumn(name = "id_Fabricante")
     private FabricanteEntity fabricante;
@@ -42,5 +56,10 @@ public class ProcessoEntity {
     @OneToMany(mappedBy = "processo")
     private Set<ItemProcessoEntity> itemProcesso = new HashSet<>();
 
-
+    @PrePersist
+    void definirStatusInicial() {
+        if (status == null) {
+            status = StatusProcesso.ABERTO;
+        }
+    }
 }

@@ -26,6 +26,7 @@ public interface ProcessoMapper {
     List<ProcessoResponseDto> toResponseList(List<ProcessoEntity> entity);
 
     @Mapping(target = "fabricante", ignore = true)
+    @Mapping(target = "status", nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
     void updateEntity(ProcessoRequestDto dto, @MappingTarget ProcessoEntity entity);
 
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)

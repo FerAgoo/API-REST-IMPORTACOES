@@ -1,6 +1,9 @@
 package com.matheus.informacoes.importacoes.dto.response;
 
+import com.matheus.informacoes.importacoes.database.model.StatusProcesso;
 import lombok.*;
+
+import java.time.LocalDate;
 
 @Getter
 @Setter
@@ -15,4 +18,8 @@ public class ProcessoResponseDto {
     String modal;
     String trade;
     String nomeFabricante;
+    StatusProcesso status;
+    LocalDate dataEmbarque;
+    LocalDate previsaoChegada;
+    LocalDate dataChegada;
 }

@@ -18,6 +18,7 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -49,6 +50,7 @@ public class ProcessoService {
 
         ProcessoEntity entity = mapper.toEntity(processoRequestDto);
         entity.setFabricante(fabricante);
+        validarDatas(entity);
         ProcessoEntity savedEntity = processoRepository.save(entity);
         return mapper.toResponse(savedEntity);
     }
@@ -110,6 +112,7 @@ public class ProcessoService {
 
         mapper.updateEntity(processoRequestDto, processo);
         processo.setFabricante(fabricante);
+        validarDatas(processo);
         return mapper.toResponse(processoRepository.save(processo));
     }
 
@@ -128,6 +131,7 @@ public class ProcessoService {
             processo.setFabricante(buscarFabricante(dto.getFabricante()));
         }
 
+        validarDatas(processo);
         return mapper.toResponse(processoRepository.save(processo));
     }
 
@@ -152,6 +156,22 @@ public class ProcessoService {
     private FabricanteEntity buscarFabricante(Integer idFabricante) {
         return fabricanteRepository.findById(idFabricante)
                 .orElseThrow(() -> new NotFoundException("Id do fabricante não encontrado"));
+    }
+
+    private void validarDatas(ProcessoEntity processo) {
+        LocalDate embarque = processo.getDataEmbarque();
+
+        if (embarque == null) {
+            return;
+        }
+
+        if (processo.getDataChegada() != null && processo.getDataChegada().isBefore(embarque)) {
+            throw new BadRequestException("A data de chegada não pode ser anterior à data de embarque");
+        }
+
+        if (processo.getPrevisaoChegada() != null && processo.getPrevisaoChegada().isBefore(embarque)) {
+            throw new BadRequestException("A previsão de chegada não pode ser anterior à data de embarque");
+        }
     }
 
     private void validarCodigoUnico(String codigoProcesso, Integer idProcessoAtual) {
