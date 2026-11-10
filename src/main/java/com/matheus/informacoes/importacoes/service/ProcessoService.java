@@ -3,6 +3,7 @@ package com.matheus.informacoes.importacoes.service;
 import com.matheus.informacoes.importacoes.database.model.*;
 import com.matheus.informacoes.importacoes.database.repository.*;
 import com.matheus.informacoes.importacoes.database.specification.ProcessoSpecification;
+import com.matheus.informacoes.importacoes.dto.request.ProcessoFiltro;
 import com.matheus.informacoes.importacoes.dto.request.ProcessoPatchRequestDto;
 import com.matheus.informacoes.importacoes.dto.request.ProcessoRequestDto;
 import com.matheus.informacoes.importacoes.dto.response.*;
@@ -94,8 +95,12 @@ public class ProcessoService {
         return notaFiscalMapper.toResponseList(notaFiscal);
     }
 
-    public List<ProcessoResponseDto> listar(Integer idFabricante, String modal, String trade) {
-        Specification<ProcessoEntity> spec = ProcessoSpecification.comFiltros(idFabricante, modal, trade);
+    public List<ProcessoResponseDto> listar(ProcessoFiltro filtro) {
+        if (filtro.possuiPeriodoInvertido()) {
+            throw new BadRequestException("A data inicial do período não pode ser posterior à data final");
+        }
+
+        Specification<ProcessoEntity> spec = ProcessoSpecification.comFiltros(filtro);
 
         List<ProcessoEntity> processos = processoRepository.findAll(spec);
 

@@ -1,7 +1,9 @@
 package com.matheus.informacoes.importacoes.controller;
 
+import com.matheus.informacoes.importacoes.database.model.StatusProcesso;
 import com.matheus.informacoes.importacoes.dto.request.ItemProcessoRequestDto;
 import com.matheus.informacoes.importacoes.dto.request.NotaFiscalRequestDto;
+import com.matheus.informacoes.importacoes.dto.request.ProcessoFiltro;
 import com.matheus.informacoes.importacoes.dto.request.ProcessoPatchRequestDto;
 import com.matheus.informacoes.importacoes.dto.request.ProcessoRequestDto;
 import com.matheus.informacoes.importacoes.dto.request.ProformaInvoiceRequestDto;
@@ -12,10 +14,12 @@ import com.matheus.informacoes.importacoes.service.ProcessoService;
 import com.matheus.informacoes.importacoes.service.ProformaInvoiceService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -58,9 +62,13 @@ public class ProcessoController {
     public List<ProcessoResponseDto> listar(
             @RequestParam(value = "id_Fabricante", required = false) Integer idFabricante,
             @RequestParam(value = "modal", required = false) String modal,
-            @RequestParam(value = "trade", required = false) String trade) {
+            @RequestParam(value = "trade", required = false) String trade,
+            @RequestParam(value = "status", required = false) StatusProcesso status,
+            @RequestParam(value = "chegada_de", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate chegadaDe,
+            @RequestParam(value = "chegada_ate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate chegadaAte) {
 
-        return processoService.listar(idFabricante, modal, trade);
+        ProcessoFiltro filtro = new ProcessoFiltro(idFabricante, modal, trade, status, chegadaDe, chegadaAte);
+        return processoService.listar(filtro);
     }
 
     @GetMapping("/{id}/itens")
