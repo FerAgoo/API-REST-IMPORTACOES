@@ -126,7 +126,7 @@ public class ProcessoController {
 
     @PutMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
-    public ProcessoResponseDto atualizarProcesso(@PathVariable Integer id, @RequestBody ProcessoRequestDto processoRequestDto) {
+    public ProcessoResponseDto atualizarProcesso(@PathVariable Integer id, @Valid @RequestBody ProcessoRequestDto processoRequestDto) {
         return processoService.atualizar(processoRequestDto, id);
     }
 }

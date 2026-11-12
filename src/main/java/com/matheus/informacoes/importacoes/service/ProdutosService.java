@@ -115,7 +115,10 @@ public class ProdutosService {
         ProdutosEntity produtos = produtoRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Produto não encontrado"));
 
+        validarCodigoUnico(produtosRequestDto.getCodigoAtual(), id);
+
         mapper.updateEntity(produtosRequestDto, produtos);
+        produtos.setFabricante(buscarFabricante(produtosRequestDto.getId_fabricante()));
 
         return mapper.toResponse(produtoRepository.save(produtos));
     }

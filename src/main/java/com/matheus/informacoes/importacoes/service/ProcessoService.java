@@ -115,6 +115,8 @@ public class ProcessoService {
         FabricanteEntity fabricante = fabricanteRepository.findById(processoRequestDto.getFabricante())
                 .orElseThrow(() -> new NotFoundException("Id do fabricante não encontrado"));
 
+        validarCodigoUnico(processoRequestDto.getCodigoProcesso(), id);
+
         mapper.updateEntity(processoRequestDto, processo);
         processo.setFabricante(fabricante);
         validarDatas(processo);
