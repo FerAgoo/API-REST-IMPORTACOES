@@ -1,5 +1,9 @@
 package com.matheus.informacoes.importacoes.controller;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
+import org.springdoc.core.annotations.ParameterObject;
 import com.matheus.informacoes.importacoes.dto.request.DatasheetRequestDto;
 import com.matheus.informacoes.importacoes.dto.response.DatasheetResponseDto;
 import com.matheus.informacoes.importacoes.service.DatasheetService;
@@ -10,7 +14,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
@@ -22,8 +25,10 @@ public class DatasheetController {
 
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
-    public List<DatasheetResponseDto> getDatasheets(){
-        return datasheetService.getDatasheet();
+    public Page<DatasheetResponseDto> getDatasheets(
+            @ParameterObject @PageableDefault(size = 20, sort = "idDatasheet") Pageable pageable) {
+
+        return datasheetService.getDatasheet(pageable);
     }
 
     @GetMapping("/{id}")

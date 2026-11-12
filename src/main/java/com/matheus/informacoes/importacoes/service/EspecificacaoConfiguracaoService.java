@@ -1,5 +1,7 @@
 package com.matheus.informacoes.importacoes.service;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import com.matheus.informacoes.importacoes.database.model.EspecificacoesConfiguracaoEntity;
 import com.matheus.informacoes.importacoes.database.model.ItemProcessoEntity;
 import com.matheus.informacoes.importacoes.database.repository.IEspecificacoesConfiguracaoRepository;
@@ -35,12 +37,10 @@ public class EspecificacaoConfiguracaoService {
         return mapper.toResponse(savedEntity);
     }
 
-    public List<EspecificacoesConfiguracaoResponseDto> listar(Integer idItem, String serie, String lote) {
+    public Page<EspecificacoesConfiguracaoResponseDto> listar(Integer idItem, String serie, String lote, Pageable pageable) {
         Specification<EspecificacoesConfiguracaoEntity> spec = EspecificacaoConfiguracaoSpecification.comFiltros(idItem, serie, lote);
 
-        List<EspecificacoesConfiguracaoEntity> rastreios = especificacoesConfiguracaoRepository.findAll(spec);
-
-        return mapper.toResponseList(rastreios);
+        return especificacoesConfiguracaoRepository.findAll(spec, pageable).map(mapper::toResponse);
     }
 
     public List<EspecificacoesConfiguracaoResponseDto> listarPorItem(Integer idItem) {

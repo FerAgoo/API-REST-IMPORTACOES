@@ -1,5 +1,7 @@
 package com.matheus.informacoes.importacoes.service;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import com.matheus.informacoes.importacoes.database.model.DatasheetEntity;
 import com.matheus.informacoes.importacoes.database.model.ProdutosEntity;
 import com.matheus.informacoes.importacoes.database.repository.IDatasheetRepository;
@@ -13,8 +15,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.ArrayList;
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -44,9 +44,8 @@ public class DatasheetService {
         return mapper.toResponse(savedEntity);
     }
 
-    public List<DatasheetResponseDto> getDatasheet(){
-        List<DatasheetEntity> datasheetList = datasheetRepository.findAll();
-        return mapper.toResponseList(datasheetList);
+    public Page<DatasheetResponseDto> getDatasheet(Pageable pageable) {
+        return datasheetRepository.findAll(pageable).map(mapper::toResponse);
     }
 
     public DatasheetResponseDto getDatasheetById(Integer id){

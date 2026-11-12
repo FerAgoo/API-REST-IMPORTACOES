@@ -1,5 +1,7 @@
 package com.matheus.informacoes.importacoes.service;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import com.matheus.informacoes.importacoes.database.model.ItemProcessoEntity;
 import com.matheus.informacoes.importacoes.database.model.ProcessoEntity;
 import com.matheus.informacoes.importacoes.database.model.ProdutosEntity;
@@ -17,7 +19,6 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -67,12 +68,10 @@ public class ItemProcessoService {
                 .orElseThrow(() -> new NotFoundException("O produto não existe"));
     }
 
-    public List<ItemProcessoResponseDto> listar(Integer idProcesso, Integer idProduto) {
+    public Page<ItemProcessoResponseDto> listar(Integer idProcesso, Integer idProduto, Pageable pageable) {
         Specification<ItemProcessoEntity> spec = ItemProcessoSpecification.comFiltros(idProcesso, idProduto);
 
-        List<ItemProcessoEntity> itens = itemProcessoRepository.findAll(spec);
-
-        return mapper.toResponseList(itens);
+        return itemProcessoRepository.findAll(spec, pageable).map(mapper::toResponse);
     }
 
     public ItemProcessoResponseDto buscarPorId(Integer id) {

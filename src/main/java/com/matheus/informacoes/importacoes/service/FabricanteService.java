@@ -1,5 +1,7 @@
 package com.matheus.informacoes.importacoes.service;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import com.matheus.informacoes.importacoes.database.model.FabricanteEntity;
 import com.matheus.informacoes.importacoes.database.model.ProcessoEntity;
 import com.matheus.informacoes.importacoes.database.repository.IFabricanteRepository;
@@ -47,8 +49,8 @@ public class FabricanteService {
         return mapper.toResponse(savedEntity);
     }
 
-    public List<FabricanteResponseDto> findAllFabricante() {
-        return mapper.toResponseList(fabricanteRepository.findAll());
+    public Page<FabricanteResponseDto> findAllFabricante(Pageable pageable) {
+        return fabricanteRepository.findAll(pageable).map(mapper::toResponse);
     }
 
     public FabricanteResponseDto findByIdFabricante(Integer id) {

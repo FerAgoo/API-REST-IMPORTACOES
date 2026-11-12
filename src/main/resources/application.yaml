@@ -2,9 +2,14 @@ spring:
   application:
     name: importacoes
   datasource:
-    url: jdbc:mysql://localhost:3306/qualidade?createDatabaseIfNotExist=true
+    url: jdbc:mysql://localhost:3306/Consulta?createDatabaseIfNotExist=true
     username: ${DATABASE_USERNAME}
     password: ${DATABASE_PASSWORD}
+  data:
+    web:
+      pageable:
+        max-page-size: 100
+        serialization-mode: via_dto
   jpa:
     show-sql: true
     hibernate:

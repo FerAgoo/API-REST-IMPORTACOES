@@ -1,5 +1,9 @@
 package com.matheus.informacoes.importacoes.controller;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
+import org.springdoc.core.annotations.ParameterObject;
 import com.matheus.informacoes.importacoes.database.model.StatusProcesso;
 import com.matheus.informacoes.importacoes.dto.request.ItemProcessoRequestDto;
 import com.matheus.informacoes.importacoes.dto.request.NotaFiscalRequestDto;
@@ -59,16 +63,17 @@ public class ProcessoController {
 
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
-    public List<ProcessoResponseDto> listar(
+    public Page<ProcessoResponseDto> listar(
             @RequestParam(value = "id_Fabricante", required = false) Integer idFabricante,
             @RequestParam(value = "modal", required = false) String modal,
             @RequestParam(value = "trade", required = false) String trade,
             @RequestParam(value = "status", required = false) StatusProcesso status,
             @RequestParam(value = "chegada_de", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate chegadaDe,
-            @RequestParam(value = "chegada_ate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate chegadaAte) {
+            @RequestParam(value = "chegada_ate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate chegadaAte,
+            @ParameterObject @PageableDefault(size = 20, sort = "idProcesso") Pageable pageable) {
 
         ProcessoFiltro filtro = new ProcessoFiltro(idFabricante, modal, trade, status, chegadaDe, chegadaAte);
-        return processoService.listar(filtro);
+        return processoService.listar(filtro, pageable);
     }
 
     @GetMapping("/{id}/itens")

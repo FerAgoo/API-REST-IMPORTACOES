@@ -1,6 +1,10 @@
 package com.matheus.informacoes.importacoes.controller;
 
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
+import org.springdoc.core.annotations.ParameterObject;
 import com.matheus.informacoes.importacoes.dto.request.DatasheetRequestDto;
 import com.matheus.informacoes.importacoes.dto.request.EspecificacaoTecnicaRequestDto;
 import com.matheus.informacoes.importacoes.dto.request.ProdutosPatchRequestDto;
@@ -20,7 +24,6 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 
-import java.util.List;
 
 @RestController
 @RequestMapping("/v1/produtos")
@@ -41,12 +44,13 @@ public class ProdutosController {
 
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
-    public List<ProdutosResponseDto> listar(
+    public Page<ProdutosResponseDto> listar(
             @RequestParam(value = "id_fabricante", required = false) Integer idFabricante,
             @RequestParam(value = "tipo", required = false) String tipo,
-            @RequestParam(value = "codigo_atual", required = false) String codigoAtual) {
+            @RequestParam(value = "codigo_atual", required = false) String codigoAtual,
+            @ParameterObject @PageableDefault(size = 20, sort = "idProduto") Pageable pageable) {
 
-        return produtosService.listar(idFabricante, tipo, codigoAtual);
+        return produtosService.listar(idFabricante, tipo, codigoAtual, pageable);
     }
 
     @GetMapping("/{id}")

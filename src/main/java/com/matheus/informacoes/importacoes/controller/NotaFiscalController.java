@@ -1,5 +1,9 @@
 package com.matheus.informacoes.importacoes.controller;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
+import org.springdoc.core.annotations.ParameterObject;
 import com.matheus.informacoes.importacoes.dto.request.NotaFiscalRequestDto;
 import com.matheus.informacoes.importacoes.dto.response.NotaFiscalResponseDto;
 import com.matheus.informacoes.importacoes.service.NotaFiscalService;
@@ -9,7 +13,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 
 @RestController
 @RequestMapping("/v1/notafiscal")
@@ -21,8 +24,10 @@ public class NotaFiscalController {
 
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
-    public List<NotaFiscalResponseDto> listar() {
-        return notaFiscalService.listar();
+    public Page<NotaFiscalResponseDto> listar(
+            @ParameterObject @PageableDefault(size = 20, sort = "idNF") Pageable pageable) {
+
+        return notaFiscalService.listar(pageable);
     }
 
     @GetMapping("/{id}")

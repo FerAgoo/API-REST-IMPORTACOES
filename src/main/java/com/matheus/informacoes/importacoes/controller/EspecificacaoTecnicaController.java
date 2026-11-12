@@ -1,5 +1,9 @@
 package com.matheus.informacoes.importacoes.controller;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
+import org.springdoc.core.annotations.ParameterObject;
 import com.matheus.informacoes.importacoes.dto.request.EspecificacaoTecnicaRequestDto;
 import com.matheus.informacoes.importacoes.dto.response.EspecificacaoTecnicaResponseDto;
 import com.matheus.informacoes.importacoes.exception.BadRequestException;
@@ -11,7 +15,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 
 @RestController
 @RequestMapping("/v1/especificacaotecnica")
@@ -24,8 +27,10 @@ public class EspecificacaoTecnicaController {
 
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
-    public List<EspecificacaoTecnicaResponseDto> getEspecificacoes() {
-        return especificacaoTecnicaService.getEspecificacaoTecnica();
+    public Page<EspecificacaoTecnicaResponseDto> getEspecificacoes(
+            @ParameterObject @PageableDefault(size = 20, sort = "idEspecificacaoTecnica") Pageable pageable) {
+
+        return especificacaoTecnicaService.getEspecificacaoTecnica(pageable);
     }
 
     @GetMapping("/{id}")

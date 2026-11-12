@@ -1,5 +1,7 @@
 package com.matheus.informacoes.importacoes.service;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import com.matheus.informacoes.importacoes.database.model.DatasheetEntity;
 import com.matheus.informacoes.importacoes.database.model.EspecificacaoTecnicaEntity;
 import com.matheus.informacoes.importacoes.database.model.FabricanteEntity;
@@ -26,7 +28,6 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
 
 @Service
 @AllArgsConstructor
@@ -65,12 +66,10 @@ public class ProdutosService {
                 .orElseThrow(() -> new NotFoundException("O id informado não existe")));
     }
 
-    public List<ProdutosResponseDto> listar(Integer idFabricante, String tipo, String codigoAtual) {
+    public Page<ProdutosResponseDto> listar(Integer idFabricante, String tipo, String codigoAtual, Pageable pageable) {
         Specification<ProdutosEntity> spec = ProdutoSpecification.comFiltros(idFabricante, tipo, codigoAtual);
 
-        List<ProdutosEntity> produtos = produtoRepository.findAll(spec);
-
-        return mapper.toResponseList(produtos);
+        return produtoRepository.findAll(spec, pageable).map(mapper::toResponse);
     }
     public EspecificacaoTecnicaResponseDto getEspecificacaoTecnica(Integer id){
         ProdutosEntity produto = produtoRepository.findById(id)

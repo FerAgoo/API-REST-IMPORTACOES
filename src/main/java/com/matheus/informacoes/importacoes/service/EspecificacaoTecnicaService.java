@@ -1,5 +1,7 @@
 package com.matheus.informacoes.importacoes.service;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import com.matheus.informacoes.importacoes.database.model.EspecificacaoTecnicaEntity;
 import com.matheus.informacoes.importacoes.database.model.ProdutosEntity;
 import com.matheus.informacoes.importacoes.database.repository.IEspecificacaoTecnicaRepository;
@@ -15,7 +17,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.PathVariable;
 
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -45,9 +46,8 @@ public class EspecificacaoTecnicaService {
         return mapper.toResponse(savedEntity);
     }
 
-    public List<EspecificacaoTecnicaResponseDto> getEspecificacaoTecnica(){
-        List<EspecificacaoTecnicaEntity> especificacaoTecnica = especificacaoTecnicaRepository.findAll();
-        return mapper.toResponseList(especificacaoTecnica);
+    public Page<EspecificacaoTecnicaResponseDto> getEspecificacaoTecnica(Pageable pageable) {
+        return especificacaoTecnicaRepository.findAll(pageable).map(mapper::toResponse);
     }
 
     public EspecificacaoTecnicaResponseDto getEspecificacaoTecnicaById(Integer id){

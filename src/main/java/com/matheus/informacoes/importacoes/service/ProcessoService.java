@@ -1,5 +1,7 @@
 package com.matheus.informacoes.importacoes.service;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import com.matheus.informacoes.importacoes.database.model.*;
 import com.matheus.informacoes.importacoes.database.repository.*;
 import com.matheus.informacoes.importacoes.database.specification.ProcessoSpecification;
@@ -95,16 +97,14 @@ public class ProcessoService {
         return notaFiscalMapper.toResponseList(notaFiscal);
     }
 
-    public List<ProcessoResponseDto> listar(ProcessoFiltro filtro) {
+    public Page<ProcessoResponseDto> listar(ProcessoFiltro filtro, Pageable pageable) {
         if (filtro.possuiPeriodoInvertido()) {
             throw new BadRequestException("A data inicial do período não pode ser posterior à data final");
         }
 
         Specification<ProcessoEntity> spec = ProcessoSpecification.comFiltros(filtro);
 
-        List<ProcessoEntity> processos = processoRepository.findAll(spec);
-
-        return mapper.toResponseList(processos);
+        return processoRepository.findAll(spec, pageable).map(mapper::toResponse);
     }
 
     @Transactional

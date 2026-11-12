@@ -1,6 +1,10 @@
 package com.matheus.informacoes.importacoes.controller;
 
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
+import org.springdoc.core.annotations.ParameterObject;
 import com.matheus.informacoes.importacoes.dto.request.FabricanteRequestDto;
 import com.matheus.informacoes.importacoes.dto.response.FabricanteResponseDto;
 import com.matheus.informacoes.importacoes.dto.response.ProcessoResponseDto;
@@ -29,8 +33,10 @@ public class FabricanteController {
 
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
-    public List<FabricanteResponseDto> getAll(){
-        return fabricanteService.findAllFabricante();
+    public Page<FabricanteResponseDto> getAll(
+            @ParameterObject @PageableDefault(size = 20, sort = "idFabricante") Pageable pageable) {
+
+        return fabricanteService.findAllFabricante(pageable);
     }
 
     @GetMapping("/{id}")

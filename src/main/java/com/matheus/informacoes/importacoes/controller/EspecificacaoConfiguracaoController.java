@@ -1,5 +1,9 @@
 package com.matheus.informacoes.importacoes.controller;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
+import org.springdoc.core.annotations.ParameterObject;
 import com.matheus.informacoes.importacoes.dto.request.EspecificacaoConfiguracaoRequestDto;
 import com.matheus.informacoes.importacoes.dto.response.EspecificacoesConfiguracaoResponseDto;
 import com.matheus.informacoes.importacoes.service.EspecificacaoConfiguracaoService;
@@ -9,7 +13,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 
 @RestController
 @RequestMapping("/v1/especificacaoconfiguracao")
@@ -21,12 +24,13 @@ public class EspecificacaoConfiguracaoController {
 
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
-    public List<EspecificacoesConfiguracaoResponseDto> listar(
+    public Page<EspecificacoesConfiguracaoResponseDto> listar(
             @RequestParam(value = "id_item", required = false) Integer idItem,
             @RequestParam(value = "serie", required = false) String serie,
-            @RequestParam(value = "lote", required = false) String lote) {
+            @RequestParam(value = "lote", required = false) String lote,
+            @ParameterObject @PageableDefault(size = 20, sort = "idEspecificacoesConfiguracao") Pageable pageable) {
 
-        return especificacaoConfiguracaoService.listar(idItem, serie, lote);
+        return especificacaoConfiguracaoService.listar(idItem, serie, lote, pageable);
     }
 
     @GetMapping("/{id}")

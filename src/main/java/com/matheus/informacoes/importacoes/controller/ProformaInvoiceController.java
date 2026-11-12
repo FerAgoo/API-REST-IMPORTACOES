@@ -1,5 +1,9 @@
 package com.matheus.informacoes.importacoes.controller;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
+import org.springdoc.core.annotations.ParameterObject;
 import com.matheus.informacoes.importacoes.dto.request.ProformaInvoiceRequestDto;
 import com.matheus.informacoes.importacoes.dto.response.ProformaInvoiceResponseDto;
 import com.matheus.informacoes.importacoes.service.ProformaInvoiceService;
@@ -9,7 +13,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 
 @RestController
 @RequestMapping("/v1/proformainvoice")
@@ -22,8 +25,10 @@ public class ProformaInvoiceController {
 
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
-    public List<ProformaInvoiceResponseDto> listar() {
-        return proformaInvoiceService.listar();
+    public Page<ProformaInvoiceResponseDto> listar(
+            @ParameterObject @PageableDefault(size = 20, sort = "idProforma") Pageable pageable) {
+
+        return proformaInvoiceService.listar(pageable);
     }
 
     @GetMapping("/{id}")

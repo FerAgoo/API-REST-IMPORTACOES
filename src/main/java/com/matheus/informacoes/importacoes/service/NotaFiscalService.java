@@ -1,5 +1,7 @@
 package com.matheus.informacoes.importacoes.service;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import com.matheus.informacoes.importacoes.database.model.NotaFiscalEntity;
 import com.matheus.informacoes.importacoes.database.model.ProcessoEntity;
 import com.matheus.informacoes.importacoes.database.repository.INotaFiscalRepository;
@@ -13,7 +15,6 @@ import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
 
 @Service
 @AllArgsConstructor
@@ -42,8 +43,8 @@ public class NotaFiscalService {
         return mapper.toResponse(savedEntity);
     }
 
-    public List<NotaFiscalResponseDto> listar() {
-        return mapper.toResponseList(notaFiscalRepository.findAll());
+    public Page<NotaFiscalResponseDto> listar(Pageable pageable) {
+        return notaFiscalRepository.findAll(pageable).map(mapper::toResponse);
     }
 
     public NotaFiscalResponseDto buscarPorId(Integer id) {

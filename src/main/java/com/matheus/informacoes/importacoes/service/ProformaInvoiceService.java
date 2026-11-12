@@ -1,5 +1,7 @@
 package com.matheus.informacoes.importacoes.service;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import com.matheus.informacoes.importacoes.database.model.ProcessoEntity;
 import com.matheus.informacoes.importacoes.database.model.ProformaInvoiceEntity;
 import com.matheus.informacoes.importacoes.database.repository.IProcessoRepository;
@@ -13,7 +15,6 @@ import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
 
 @Service
 @AllArgsConstructor
@@ -42,8 +43,8 @@ public class ProformaInvoiceService {
         return mapper.toResponse(savedEntity);
     }
 
-    public List<ProformaInvoiceResponseDto> listar() {
-        return mapper.toResponseList(proformaInvoiceRepository.findAll());
+    public Page<ProformaInvoiceResponseDto> listar(Pageable pageable) {
+        return proformaInvoiceRepository.findAll(pageable).map(mapper::toResponse);
     }
 
     public ProformaInvoiceResponseDto buscarPorId(Integer id) {

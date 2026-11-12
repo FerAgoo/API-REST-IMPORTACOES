@@ -25,6 +25,31 @@ Este projeto é uma API REST desenvolvida em **Java (Spring Boot)** para o geren
 ## Módulos e Endpoints da API
 A aplicação expõe os seguintes recursos e métodos HTTP sob o prefixo `/v1`:
 
+### Paginação
+Todas as listagens de coleção (`GET /v1/processo`, `/v1/fabricante`, `/v1/produtos`, `/v1/itemprocesso`, `/v1/proformainvoice`, `/v1/notafiscal`, `/v1/especificacaotecnica`, `/v1/especificacaoconfiguracao` e `/v1/datasheet`) são paginadas e aceitam os parâmetros:
+
+- `page` - número da página, começando em `0` (padrão: `0`).
+- `size` - itens por página (padrão: `20`, máximo: `100`).
+- `sort` - campo e direção, no formato `campo,asc` ou `campo,desc`. Pode ser repetido. O padrão é o id do recurso em ordem crescente.
+
+> Exemplo: `GET /v1/processo?status=ABERTO&page=0&size=10&sort=dataChegada,desc`
+
+A resposta traz os itens em `content` e os metadados em `page`:
+
+```json
+{
+  "content": [],
+  "page": {
+    "size": 10,
+    "number": 0,
+    "totalElements": 42,
+    "totalPages": 5
+  }
+}
+```
+
+Um campo de ordenação inexistente retorna `400`. As listagens aninhadas (ex.: `/v1/processo/{id}/itens`) continuam retornando a lista completa.
+
 ### 1. Processos (`/v1/processo`)
 - `POST /v1/processo` - Cadastro de um novo processo de importação.
 - `GET /v1/processo` - Listagem de processos (com filtros opcionais: `id_Fabricante`, `modal`, `trade`).

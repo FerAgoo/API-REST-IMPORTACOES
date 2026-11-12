@@ -1,5 +1,9 @@
 package com.matheus.informacoes.importacoes.controller;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
+import org.springdoc.core.annotations.ParameterObject;
 import com.matheus.informacoes.importacoes.dto.request.EspecificacaoConfiguracaoRequestDto;
 import com.matheus.informacoes.importacoes.dto.request.ItemProcessoRequestDto;
 import com.matheus.informacoes.importacoes.dto.response.EspecificacoesConfiguracaoResponseDto;
@@ -37,11 +41,12 @@ public class ItemProcessoController {
 
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
-    public List<ItemProcessoResponseDto> listar(
+    public Page<ItemProcessoResponseDto> listar(
             @RequestParam(value = "id_processo", required = false) Integer idProcesso,
-            @RequestParam(value = "id_produto", required = false) Integer idProduto) {
+            @RequestParam(value = "id_produto", required = false) Integer idProduto,
+            @ParameterObject @PageableDefault(size = 20, sort = "iditem") Pageable pageable) {
 
-        return itemProcessoService.listar(idProcesso, idProduto);
+        return itemProcessoService.listar(idProcesso, idProduto, pageable);
     }
 
     @GetMapping("/{id}")
