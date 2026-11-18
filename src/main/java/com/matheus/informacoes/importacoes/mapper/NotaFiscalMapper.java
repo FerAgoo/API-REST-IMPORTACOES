@@ -18,15 +18,13 @@ public interface NotaFiscalMapper {
 
     @Mappings({
             @Mapping(source = "processo.codigoProcesso", target = "codigoProcesso"),
-            @Mapping(source = "processo.idProcesso", target = "idProcesso"),
-            @Mapping(source = "codigo", target = "Codigo")
+            @Mapping(source = "processo.idProcesso", target = "idProcesso")
     })
     NotaFiscalResponseDto toResponse(NotaFiscalEntity entity);
 
     @Mappings({
             @Mapping(source = "processo.codigoProcesso", target = "codigoProcesso"),
-            @Mapping(source = "processo.idProcesso", target = "idProcesso"),
-            @Mapping(source = "codigo", target = "Codigo")
+            @Mapping(source = "processo.idProcesso", target = "idProcesso")
     })
     List<NotaFiscalResponseDto> toResponseList(List<NotaFiscalEntity> entity);
 

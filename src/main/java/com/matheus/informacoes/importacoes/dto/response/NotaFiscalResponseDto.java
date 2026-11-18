@@ -11,7 +11,7 @@ import lombok.*;
 
 public class NotaFiscalResponseDto {
     Integer idNF;
-    String Codigo;
+    String codigo;
     Integer idProcesso;
     String codigoProcesso;
 }

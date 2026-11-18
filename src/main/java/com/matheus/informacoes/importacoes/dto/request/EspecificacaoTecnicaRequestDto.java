@@ -37,8 +37,4 @@ public class EspecificacaoTecnicaRequestDto {
     private Integer contraste;
 
     private String materialGabinete;
-
-    @NotNull
-    private Integer idProduto;
-
 }

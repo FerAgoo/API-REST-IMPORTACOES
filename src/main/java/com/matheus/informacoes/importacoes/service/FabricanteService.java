@@ -64,9 +64,19 @@ public class FabricanteService {
         FabricanteEntity fabricante = fabricanteRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Fabricante não encontrado"));
 
+        validarNomeUnico(fabricanteRequestDto.getNome(), id);
+
         mapper.updateEntityFromDto(fabricanteRequestDto, fabricante);
 
         return mapper.toResponse(fabricanteRepository.save(fabricante));
+    }
+
+    private void validarNomeUnico(String nome, Integer idFabricanteAtual) {
+        fabricanteRepository.findByNome(nome)
+                .filter(existente -> !existente.getIdFabricante().equals(idFabricanteAtual))
+                .ifPresent(existente -> {
+                    throw new ConflictException("Fabricante ja cadastrado");
+                });
     }
 
     @Transactional
