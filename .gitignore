@@ -32,3 +32,7 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Interface (local, fora do repositório) ###
+/frontend/
+/src/main/resources/static/
