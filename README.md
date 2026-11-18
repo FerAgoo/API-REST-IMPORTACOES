@@ -2,7 +2,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Java-17-%23ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java">
-  <img src="https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=spring&logoColor=white" alt="Spring Boot">
+  <img src="https://img.shields.io/badge/Spring_Boot-4.1-6DB33F?style=for-the-badge&logo=spring&logoColor=white" alt="Spring Boot">
   <img src="https://img.shields.io/badge/MySQL-005C84?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL">
   <img src="https://img.shields.io/badge/Apache_Maven-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white" alt="Maven">
   <img src="https://img.shields.io/badge/Swagger-85EA2D?style=for-the-badge&logo=swagger&logoColor=black" alt="Swagger">
@@ -10,20 +10,35 @@
 </p>
 
 ## Sobre o Projeto
-Este projeto é uma API REST desenvolvida em **Java (Spring Boot)** para o gerenciamento completo de processos e informações relacionadas a importações. O sistema centraliza dados essenciais para o fluxo de importação, permitindo o controle de processos, fabricantes, produtos, itens de processo, proforma invoices, notas fiscais, especificações técnicas, especificações de configuração e datasheets.
+Este projeto é uma API REST desenvolvida em **Java (Spring Boot)** para centralizar as informações de importação de painéis de LED e rastrear a configuração técnica de cada lote.
+
+O sistema liga cada processo de importação ao seu fabricante, aos produtos importados, às proforma invoices e às notas fiscais. Para cada item importado, registra a configuração de fábrica de cada lote: modelo da receiver, scan, versão de firmware, versão do NovaLCT e arquivo de configuração `.rcfgx`. Assim, a partir de um lote ou de uma série, é possível chegar ao produto, ao processo de origem e à configuração técnica correspondente.
 
 ## Tecnologias Utilizadas
 - **Java 17** [![Java](https://img.shields.io/badge/Java-17-%23ED8B00?style=flat&logo=openjdk&logoColor=white)](https://www.oracle.com/java/)
-- **Spring Boot** [![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat&logo=spring&logoColor=white)](https://spring.io/projects/spring-boot)
+- **Spring Boot 4.1** [![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat&logo=spring&logoColor=white)](https://spring.io/projects/spring-boot)
   - Spring Web MVC
-  - Spring Data JPA
+  - Spring Data JPA (com Specifications para filtros dinâmicos)
+  - Bean Validation (Hibernate Validator)
 - **MySQL** [![MySQL](https://img.shields.io/badge/MySQL-005C84?style=flat&logo=mysql&logoColor=white)](https://www.mysql.com/)
 - **Apache Maven** [![Maven](https://img.shields.io/badge/Apache_Maven-C71A36?style=flat&logo=apachemaven&logoColor=white)](https://maven.apache.org/)
+- **MapStruct** - conversão entre entidades e DTOs.
 - **SpringDoc OpenAPI (Swagger UI)** [![Swagger](https://img.shields.io/badge/Swagger-85EA2D?style=flat&logo=swagger&logoColor=black)](https://swagger.io/)
 - **Project Lombok** [![Lombok](https://img.shields.io/badge/Lombok-BC3020?style=flat&logo=lombok&logoColor=white)](https://projectlombok.org/)
 
 ## Módulos e Endpoints da API
-A aplicação expõe os seguintes recursos e métodos HTTP sob o prefixo `/v1`:
+A aplicação expõe os seguintes recursos e métodos HTTP sob o prefixo `/v1`.
+
+Os recursos que pertencem a outro são criados a partir do recurso pai:
+
+| Recurso | Criação |
+|---|---|
+| Item de processo | `POST /v1/processo/{id}/itens` |
+| Proforma invoice | `POST /v1/processo/{id}/invoice` |
+| Nota fiscal | `POST /v1/processo/{id}/notafiscal` |
+| Especificação de configuração (lote) | `POST /v1/itemprocesso/{id}/rastreios` |
+| Especificação técnica | `PUT /v1/produtos/{id}/especificacaotecnica` |
+| Datasheet | `PUT /v1/produtos/{id}/datasheet` |
 
 ### Paginação
 Todas as listagens de coleção (`GET /v1/processo`, `/v1/fabricante`, `/v1/produtos`, `/v1/itemprocesso`, `/v1/proformainvoice`, `/v1/notafiscal`, `/v1/especificacaotecnica`, `/v1/especificacaoconfiguracao` e `/v1/datasheet`) são paginadas e aceitam os parâmetros:
@@ -52,27 +67,34 @@ Um campo de ordenação inexistente retorna `400`. As listagens aninhadas (ex.: 
 
 ### 1. Processos (`/v1/processo`)
 - `POST /v1/processo` - Cadastro de um novo processo de importação.
-- `GET /v1/processo` - Listagem de processos (com filtros opcionais: `id_Fabricante`, `modal`, `trade`).
+- `GET /v1/processo` - Listagem de processos (com filtros opcionais: `id_Fabricante`, `modal`, `trade`, `status`, `chegada_de`, `chegada_ate`).
 - `GET /v1/processo/{id}` - Consulta de processo por ID.
 - `GET /v1/processo/codigo/{codigoProcesso}` - Consulta de processo por código.
-- `GET /v1/processo/{id}/itens` - Lista os itens vinculados ao processo.
-- `GET /v1/processo/{id}/invoice` - Lista as faturas pró-forma do processo.
-- `GET /v1/processo/{id}/notafiscal` - Lista as notas fiscais do processo.
 - `GET /v1/processo/{id}/completo` - Retorna o processo com seus itens, faturas pró-forma e notas fiscais em uma única resposta.
-- `PUT /v1/processo/{id}` - Atualização de um processo existente.
+- `PUT /v1/processo/{id}` - Atualização completa de um processo.
+- `PATCH /v1/processo/{id}` - Atualização parcial: apenas os campos enviados são alterados.
+- `DELETE /v1/processo/{id}` - Remoção de um processo sem itens, invoices ou notas fiscais vinculados.
+- `POST /v1/processo/{id}/itens` - Adiciona um item ao processo.
+- `GET /v1/processo/{id}/itens` - Lista os itens vinculados ao processo.
+- `POST /v1/processo/{id}/invoice` - Adiciona uma fatura pró-forma ao processo.
+- `GET /v1/processo/{id}/invoice` - Lista as faturas pró-forma do processo.
+- `POST /v1/processo/{id}/notafiscal` - Adiciona uma nota fiscal ao processo.
+- `GET /v1/processo/{id}/notafiscal` - Lista as notas fiscais do processo.
 
-> Os filtros `modal` e `trade` não diferenciam maiúsculas de minúsculas. Os filtros podem ser combinados; sem nenhum filtro, todos os processos são retornados.
+> Os filtros `modal` e `trade` não diferenciam maiúsculas de minúsculas. `chegada_de` e `chegada_ate` filtram pela data de chegada, no formato `AAAA-MM-DD`. Os filtros podem ser combinados; sem nenhum filtro, todos os processos são retornados.
 >
-> Exemplo: `GET /v1/processo?id_Fabricante=1&modal=aereo`
+> Valores aceitos para `status`: `ABERTO`, `EMBARCADO`, `DESEMBARACO`, `LIBERADO` e `CANCELADO`. Um processo criado sem status começa como `ABERTO`.
+>
+> Exemplo: `GET /v1/processo?id_Fabricante=1&status=EMBARCADO&chegada_de=2026-01-01&chegada_ate=2026-06-30`
 
 ### 2. Fabricantes (`/v1/fabricante`)
 - `POST /v1/fabricante` - Cadastro de um novo fabricante.
-- `GET /v1/fabricante` - Listagem de todos os fabricantes.
+- `GET /v1/fabricante` - Listagem de fabricantes.
 - `GET /v1/fabricante/{id}` - Busca de fabricante por ID.
 - `GET /v1/fabricante/{id}/produtos` - Lista produtos vinculados ao fabricante.
 - `GET /v1/fabricante/{id}/processos` - Lista processos vinculados ao fabricante.
 - `PUT /v1/fabricante/{id}` - Atualização de um fabricante existente.
-- `DELETE /v1/fabricante/{id}` - Remoção de um fabricante.
+- `DELETE /v1/fabricante/{id}` - Remoção de um fabricante sem produtos ou processos vinculados.
 
 ### 3. Produtos (`/v1/produtos`)
 - `POST /v1/produtos` - Cadastro de um novo produto.
@@ -81,33 +103,84 @@ Um campo de ordenação inexistente retorna `400`. As listagens aninhadas (ex.: 
 - `GET /v1/produtos/{id}/especificacao` - Consulta a especificação técnica do produto.
 - `GET /v1/produtos/{id}/datasheet` - Consulta o datasheet do produto.
 - `GET /v1/produtos/{id}/completo` - Retorna o produto com especificação técnica e datasheet em uma única resposta.
-- `PUT /v1/produtos/{id}` - Atualização de um produto existente.
+- `PUT /v1/produtos/{id}` - Atualização completa de um produto.
+- `PATCH /v1/produtos/{id}` - Atualização parcial: apenas os campos enviados são alterados.
+- `DELETE /v1/produtos/{id}` - Remoção de um produto sem itens de processo vinculados. A especificação técnica e o datasheet do produto são removidos junto.
 - `PUT /v1/produtos/{id}/especificacaotecnica` - Cria ou atualiza a especificação técnica do produto.
 - `PUT /v1/produtos/{id}/datasheet` - Cria ou atualiza o datasheet do produto.
 
 ### 4. Itens de Processo (`/v1/itemprocesso`)
-- `POST /v1/itemprocesso` - Cadastro e gerenciamento de item de processo.
+- `GET /v1/itemprocesso` - Listagem de itens (com filtros opcionais: `id_processo`, `id_produto`).
+- `GET /v1/itemprocesso/{id}` - Busca de item por ID.
+- `PUT /v1/itemprocesso/{id}` - Atualização de um item existente.
+- `DELETE /v1/itemprocesso/{id}` - Remoção de um item sem especificações de configuração vinculadas.
+- `POST /v1/itemprocesso/{id}/rastreios` - Registra a especificação de configuração de um lote do item.
+- `GET /v1/itemprocesso/{id}/rastreios` - Lista as especificações de configuração do item.
+
+> O cadastro é feito por `POST /v1/processo/{id}/itens`.
 
 ### 5. Proforma Invoice (`/v1/proformainvoice`)
-- `POST /v1/proformainvoice` - Cadastro de fatura pró-forma.
+- `GET /v1/proformainvoice` - Listagem de faturas pró-forma.
+- `GET /v1/proformainvoice/{id}` - Busca de fatura pró-forma por ID.
+- `PUT /v1/proformainvoice/{id}` - Atualização de uma fatura pró-forma existente.
+- `DELETE /v1/proformainvoice/{id}` - Remoção de uma fatura pró-forma.
+
+> O cadastro é feito por `POST /v1/processo/{id}/invoice`.
 
 ### 6. Nota Fiscal (`/v1/notafiscal`)
-- `POST /v1/notafiscal` - Cadastro de nota fiscal de importação.
+- `GET /v1/notafiscal` - Listagem de notas fiscais.
+- `GET /v1/notafiscal/{id}` - Busca de nota fiscal por ID.
+- `PUT /v1/notafiscal/{id}` - Atualização de uma nota fiscal existente.
+- `DELETE /v1/notafiscal/{id}` - Remoção de uma nota fiscal.
+
+> O cadastro é feito por `POST /v1/processo/{id}/notafiscal`.
 
 ### 7. Especificação Técnica (`/v1/especificacaotecnica`)
-- `GET /v1/especificacaotecnica` - Listagem de todas as especificações técnicas.
+- `GET /v1/especificacaotecnica` - Listagem de especificações técnicas.
 - `GET /v1/especificacaotecnica/{id}` - Busca de especificação técnica por ID.
+- `DELETE /v1/especificacaotecnica/{id}` - Remoção de uma especificação técnica.
 
 > O cadastro e a atualização são feitos por `PUT /v1/produtos/{id}/especificacaotecnica`.
 
 ### 8. Especificação de Configuração (`/v1/especificacaoconfiguracao`)
-- `POST /v1/especificacaoconfiguracao` - Registro de especificação de configuração.
+- `GET /v1/especificacaoconfiguracao` - Listagem de especificações de configuração (com filtros opcionais: `id_item`, `serie`, `lote`).
+- `GET /v1/especificacaoconfiguracao/{id}` - Busca de especificação de configuração por ID.
+- `PUT /v1/especificacaoconfiguracao/{id}` - Atualização de uma especificação de configuração existente.
+- `DELETE /v1/especificacaoconfiguracao/{id}` - Remoção de uma especificação de configuração.
+
+> O cadastro é feito por `POST /v1/itemprocesso/{id}/rastreios`. Os filtros `serie` e `lote` não diferenciam maiúsculas de minúsculas, mas exigem o valor completo.
+>
+> Exemplo: `GET /v1/especificacaoconfiguracao?lote=L2409-A`
 
 ### 9. Datasheet (`/v1/datasheet`)
-- `GET /v1/datasheet` - Listagem de todos os datasheets.
+- `GET /v1/datasheet` - Listagem de datasheets.
 - `GET /v1/datasheet/{id}` - Busca de datasheet por ID.
+- `DELETE /v1/datasheet/{id}` - Remoção de um datasheet.
 
 > O cadastro e a atualização são feitos por `PUT /v1/produtos/{id}/datasheet`.
+
+---
+
+## Tratamento de Erros
+Os erros são retornados em um formato padronizado:
+
+```json
+{
+  "message": "Dados inválidos",
+  "status": 400,
+  "erros": [
+    { "campo": "codigoProcesso", "mensagem": "não deve estar em branco" }
+  ]
+}
+```
+
+O campo `erros` só aparece em falhas de validação do corpo da requisição.
+
+| Status | Quando ocorre |
+|---|---|
+| `400` | Corpo inválido ou malformado, parâmetro com tipo ou formato errado, campo de ordenação inexistente, período de chegada invertido, data de chegada ou previsão anterior ao embarque, ou exclusão de um registro que ainda possui vínculos. |
+| `404` | Registro não encontrado, inclusive quando um id informado no corpo (fabricante, produto) não existe. |
+| `409` | Código já cadastrado: código do processo, código do produto, nome do fabricante, código da proforma invoice ou da nota fiscal. |
 
 ---
 
@@ -127,7 +200,7 @@ O projeto utiliza variáveis de ambiente para autenticação no banco de dados M
 - `DATABASE_USERNAME`: Usuário do MySQL (ex: `root`)
 - `DATABASE_PASSWORD`: Senha do MySQL
 
-O banco de dados padrão configurado é `qualidade` (`jdbc:mysql://localhost:3306/qualidade?createDatabaseIfNotExist=true`), com criação automática de tabelas (`ddl-auto: update`).
+O banco de dados padrão configurado é `Consulta` (`jdbc:mysql://localhost:3306/Consulta?createDatabaseIfNotExist=true`), criado automaticamente na primeira execução, com criação automática de tabelas (`ddl-auto: update`).
 
 ---
 
